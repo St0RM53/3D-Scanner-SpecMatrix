@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Scanner SpecMatrix v3.5.0 — Multidimensional Commercial 3D Scanner Database</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #090D16;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .chip-nowrap {
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    /* Strict native table-cell geometry so columns 1-13 never drift */
+    #scannerTable {
+      width: 1724px;
+      min-width: 1724px;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+    #scannerTable th,
+    #scannerTable td {
+      display: table-cell;
+      box-sizing: border-box;
+      vertical-align: middle;
+    }
+    @media (min-width: 1024px) {
+      #filterSidebar { position: sticky; top: var(--hdr-h, 65px); height: calc(100vh - var(--hdr-h, 65px)); overflow-y: auto; }
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090D16; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
+  </style>
+</head>
+<body class="min-h-screen w-full flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Full-Width Sticky Header -->
+  <header class="sticky top-0 z-30 w-full bg-[#090D16]/95 backdrop-blur border-b border-slate-800 px-4 sm:px-5 py-3">
+    <div class="w-full flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand + Version v3.0.0 Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">3D Scanner SpecMatrix</h1>
+            <button id="btnOpenChangelog" title="View Version History & Changelog"
+              class="chip-nowrap gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              v3.5.0
+              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.5.0)</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database • Dual USD/EUR • Multi-Light AND/OR • Per-scanner fact-check status</p>
+        </div>
+      </div>
+
+      <!-- Currency Switcher & Live Counters -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Currency Toggle -->
+        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 text-xs" role="group" aria-label="Currency Display">
+          <button type="button" data-curr="USD" class="curr-btn chip-nowrap px-2.5 py-1 rounded-lg font-semibold bg-cyan-500 text-slate-950 transition">USD ($)</button>
+          <button type="button" data-curr="EUR" class="curr-btn chip-nowrap px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:text-white transition">EUR (€)</button>
+          <button type="button" data-curr="BOTH" class="curr-btn chip-nowrap px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:text-white transition">Both</button>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="flex items-center gap-2 sm:gap-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-1.5 text-xs">
+          <div class="chip-nowrap">
+            <span class="text-slate-400">DB:</span>
+            <span id="statTotal" class="mono font-bold text-white ml-1">0</span>
+          </div>
+          <span class="text-slate-700">|</span>
+          <div class="chip-nowrap">
+            <span class="text-slate-400">Matching:</span>
+            <span id="statMatching" class="mono font-bold text-cyan-400 ml-1">0</span>
+          </div>
+          <span class="text-slate-700">|</span>
+          <div class="chip-nowrap">
+            <span class="text-slate-400">Filters:</span>
+            <span id="statFilters" class="mono font-bold text-amber-400 ml-1">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnLoadExample" class="chip-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Load Example Filter
+        </button>
+
+        <button id="btnResetAll" class="chip-nowrap px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          Reset All
+        </button>
+
+        <button id="btnCompareSelected" disabled class="chip-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-500 text-white transition">
+          Compare (<span id="compareBadgeCount" class="mono mx-0.5">0</span>/4)
+        </button>
+
+        <button id="btnClearCompare" disabled title="Clear compare selection" class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 disabled:text-slate-600 text-slate-200 border border-slate-700 transition">Clear</button>
+
+        <button id="btnExportJson" class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition">
+          JSON
+        </button>
+
+        <button id="btnExportCsv" class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">
+          CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Fluid Workspace -->
+  <div class="flex-1 w-full flex flex-col lg:flex-row">
+
+    <!-- Left Multidimensional Filter Sidebar -->
+    <aside id="filterSidebar" class="w-full lg:w-[360px] xl:w-[385px] shrink-0 bg-[#0F1522] border-b lg:border-b-0 lg:border-r border-slate-800 p-4 space-y-4">
+      
+      <!-- Keyword Search -->
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Keyword Search</label>
+        <div class="relative">
+          <input type="text" id="fSearch" placeholder="Brand, model, software, Creaform, USB..."
+            class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+          <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- MULTI-SELECT LIGHT SOURCE & JOINT OPTICAL FILTERS -->
+      <div class="rounded-xl bg-slate-900/90 border border-cyan-500/35 p-3.5 space-y-3 shadow-inner">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            Light Sources & Optical Modes
+          </h2>
+          <!-- AND / OR Toggle for Multi-Light Selection -->
+          <div class="flex items-center bg-slate-950 border border-slate-700 rounded-lg p-0.5 text-[10px] font-bold" title="OR: Scanner has ANY checked light source. AND: Scanner possesses ALL checked light sources (e.g., Blue Laser + IR).">
+            <button type="button" data-lmode="OR" class="lmode-btn chip-nowrap px-2 py-0.5 rounded bg-cyan-500 text-slate-950 transition">Any (OR)</button>
+            <button type="button" data-lmode="AND" class="lmode-btn chip-nowrap px-2 py-0.5 rounded text-slate-400 hover:text-white transition">All (AND)</button>
+          </div>
+        </div>
+
+        <!-- Multi-Select Light Source Pills -->
+        <div>
+          <div class="grid grid-cols-2 gap-1.5" id="lightSourceCheckboxes">
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="f-light accent-blue-500" value="Blue Laser" />
+              <span class="text-blue-300 font-medium truncate">Blue Laser</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="f-light accent-rose-500" value="IR Laser" />
+              <span class="text-rose-300 font-medium truncate">IR Laser</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="f-light accent-red-500" value="Red Laser" />
+              <span class="text-red-300 font-medium truncate">Red Laser</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="f-light accent-purple-500" value="IR VCSEL" />
+              <span class="text-purple-300 font-medium truncate">IR VCSEL</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="f-light accent-fuchsia-500" value="NIR Structured Light" />
+              <span class="text-fuchsia-300 font-medium truncate">NIR Struct. Light</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="f-light accent-sky-500" value="Blue LED" />
+              <span class="text-sky-300 font-medium truncate">Blue LED</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none col-span-2">
+              <input type="checkbox" class="f-light accent-slate-300" value="White LED" />
+              <span class="text-slate-200 font-medium">White LED Structured Light</span>
+            </label>
+          </div>
+          <p class="text-[10px] text-slate-400 mt-1 leading-tight">
+            Tip: Check <strong>Blue Laser</strong> + <strong>IR VCSEL</strong> or <strong>NIR Struct. Light</strong> with <strong>All (AND)</strong> to find hybrid dual-source scanners.
+          </p>
+        </div>
+
+        <!-- Min Laser Lines & Deep-Hole 1-Line -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Laser Lines</label>
+            <input type="number" id="fMinLines" min="0" max="100" placeholder="e.g. 10"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Deep-Hole 1-Line</label>
+            <select id="fSingleLine" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="ANY">Any</option>
+              <option value="YES">Yes (Has 1-Line Mode)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Min H-FOV & Min V-FOV -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min H-FOV (deg °)</label>
+            <input type="number" id="fMinHFov" min="0" max="120" step="0.5" placeholder="e.g. 40"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min V-FOV (deg °)</label>
+            <input type="number" id="fMinVFov" min="0" max="120" step="0.5" placeholder="e.g. 30"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <!-- Min Point Rate & Min FPS -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Point Rate (pts/s)</label>
+            <input type="number" id="fMinPointRate" min="0" step="100000" placeholder="e.g. 1000000"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Frame Rate (fps)</label>
+            <input type="number" id="fMinFps" min="0" max="300" placeholder="e.g. 60"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <!-- Max Accuracy & Max Point Spacing -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Max Accuracy &le; (mm)</label>
+            <input type="number" id="fMaxAccuracy" min="0" max="5" step="0.005" placeholder="e.g. 0.03"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Max Spacing &le; (mm)</label>
+            <input type="number" id="fMaxSpacing" min="0" max="5" step="0.01" placeholder="e.g. 0.05"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <!-- Min Object Size & Max Object Size -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Object &le; (mm) <span class="text-slate-500">mode limit</span></label>
+            <input type="number" id="fMaxMinObj" min="1" max="1000" placeholder="e.g. 10"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Max Object &ge; (mm) <span class="text-slate-500">software limit</span></label>
+            <input type="number" id="fMinMaxObj" min="10" max="20000" step="100" placeholder="e.g. 4000"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer" title="Many vendors list a minimum object size but no maximum. Unknown is not treated as passing unless this is ticked.">
+          <input type="checkbox" id="fIncludeUnspecObj" class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-600 accent-cyan-500" />
+          Include modes with no listed min/max object size (n/s)
+        </label>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">Data fact-check status</label>
+          <select id="fVerify" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option value="ALL">All (incl. unverified)</option>
+            <option value="PARTIAL">Checked + partially checked</option>
+            <option value="CHECKED">Fully checked only (no open conflicts)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PRICING, OS, GPU, SOFTWARE & CONNECTIVITY -->
+      <div class="space-y-3 pt-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Pricing, OS, GPU & Connectivity</h2>
+
+        <!-- Dynamic Currency Max Price + Industrial Tier Toggle -->
+        <div class="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label id="maxPriceLabel" class="text-[11px] font-medium text-slate-300">Max Price (USD $)</label>
+            <input type="number" id="fMaxPrice" min="100" max="100000" step="100" placeholder="No limit"
+              class="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs mono text-right text-emerald-400 font-bold focus:outline-none focus:border-cyan-500" />
+          </div>
+          <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
+            <input type="checkbox" id="fIncludeTba" checked class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-600 accent-cyan-500" />
+            <span>Include Quote / TBA Pricing</span>
+          </label>
+          <label class="flex items-center gap-2 text-[11px] text-amber-300/90 cursor-pointer">
+            <input type="checkbox" id="fShowIndustrial" class="w-3.5 h-3.5 rounded bg-slate-800 border-slate-600 accent-amber-500" />
+            <span>Show Scanners &gt; $20,000 USD (Industrial Reference)</span>
+          </label>
+        </div>
+
+        <!-- OS & macOS Compatibility -->
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">OS & macOS Compatibility</label>
+          <select id="fOsCompat" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option value="ANY">Any Operating System</option>
+            <option value="MAC">macOS Supported (Native / Apple Silicon)</option>
+            <option value="WIN_ONLY">Windows PC Only</option>
+            <option value="MOBILE">iOS / Android Mobile App Supported</option>
+          </select>
+        </div>
+
+        <!-- Nuanced GPU / Acceleration Requirement (GPU, not CPU) -->
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">GPU / Acceleration Requirement</label>
+          <select id="fGpuReq" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option value="ANY">Any GPU Architecture</option>
+            <option value="CUDA_REQ">NVIDIA CUDA Required (No AMD/Intel)</option>
+            <option value="DEDICATED_GPU">Dedicated GPU Recommended (NVIDIA / AMD / Apple Silicon)</option>
+            <option value="INTEGRATED_OK">Integrated GPU / CPU Sufficient</option>
+          </select>
+        </div>
+
+        <!-- Software Ecosystem -->
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">Software Ecosystem</label>
+          <select id="fSoftware" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option value="ANY">All Software Suites</option>
+            <option value="Bambu">Bambu Scan / Bambu Studio</option>
+            <option value="ELEGOO">ELEGOO SCAN</option>
+            <option value="Creaform">Creaform VXelements / Peel.OS / Peel.CAD</option>
+            <option value="Creality">CrealityScan / CR Studio</option>
+            <option value="Revopoint">Revo Scan 5-6 / Revo Metro / Revo Design</option>
+            <option value="SHINING 3D">EXStar / EinScan / FreeScan / Geomagic</option>
+            <option value="3DMakerpro">JMStudio</option>
+            <option value="3DeVOK">3DeVOK Studio</option>
+            <option value="Artec">Artec Studio</option>
+            <option value="Matter and Form">MFStudio / Onboard Browser OS</option>
+            <option value="Scantech / Thor3D">iReal 3D / Calibry Nest</option>
+          </select>
+        </div>
+
+        <!-- Power Type & Min Cable Length -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Power Architecture</label>
+            <select id="fPowerType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="ANY">Any Power</option>
+              <option value="USB_BUS">USB Bus-Powered</option>
+              <option value="BATTERY">Battery / Wireless</option>
+              <option value="AC_BRICK">External AC/DC Brick</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Cable (m)</label>
+            <input type="number" id="fMinCable" min="0" max="20" step="0.5" placeholder="e.g. 2"
+              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <!-- RGB Texture Camera & Wireless / Standalone -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">RGB Texture Cam</label>
+            <select id="fRgb" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="ANY">All</option>
+              <option value="YES">Yes</option>
+              <option value="NO">No (Mono)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Standalone Scan</label>
+            <select id="fStandalone" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="ANY">All</option>
+              <option value="YES">Yes (On-Device)</option>
+              <option value="NO">No (PC/Mobile)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Status Checkboxes -->
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">Lifecycle Status</label>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="chip-nowrap gap-1.5 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" class="f-status accent-emerald-500" value="Active" checked />
+              <span class="text-emerald-400">Active</span>
+            </label>
+            <label class="chip-nowrap gap-1.5 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" class="f-status accent-cyan-500" value="Announced" checked />
+              <span class="text-cyan-400">Announced</span>
+            </label>
+            <label class="chip-nowrap gap-1.5 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" class="f-status accent-amber-500" value="Discontinued" checked />
+              <span class="text-amber-400">Discontinued</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Form Factor Checkboxes -->
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">Form Factor</label>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="chip-nowrap gap-1.5 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" class="f-form accent-cyan-500" value="Handheld" checked />
+              <span>Handheld</span>
+            </label>
+            <label class="chip-nowrap gap-1.5 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" class="f-form accent-cyan-500" value="Standalone Handheld" checked />
+              <span>Standalone</span>
+            </label>
+            <label class="chip-nowrap gap-1.5 text-xs bg-slate-900 border border-slate-700 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" class="f-form accent-cyan-500" value="Desktop Turntable" checked />
+              <span>Desktop</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Manufacturer Pills -->
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="text-[11px] font-medium text-slate-300">Manufacturers (<span id="brandCountLabel">13</span>)</label>
+            <button id="btnToggleBrands" class="text-[11px] text-cyan-400 hover:underline">Toggle All</button>
+          </div>
+          <div id="brandPills" class="flex flex-wrap gap-1"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Full-Width Results Area -->
+    <main class="flex-1 w-full p-4 sm:p-5 min-w-0 space-y-4">
+      
+      <!-- Sort & Active Filter Chips Bar -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-3 bg-[#0F1522] border border-slate-800 rounded-xl p-3">
+        <div id="activeChips" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="text-xs text-slate-400">Sort by:</label>
+          <select id="fSort" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+            <option value="featured">Featured & Latest (2026)</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="accuracy_asc">Best Accuracy (Lowest mm)</option>
+            <option value="rate_desc">Peak Point Rate (pts/s)</option>
+            <option value="lines_desc">Max Laser Lines</option>
+            <option value="hfov_desc">Max H-FOV (deg °)</option>
+            <option value="vol_desc">Max Object Size (listed, largest first)</option>
+            <option value="minobj_asc">Min Object Size (smallest first)</option>
+            <option value="cable_desc">Longest Included Cable (m)</option>
+            <option value="weight_asc">Lightest Weight (g)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden rounded-xl bg-[#0F1522] border border-slate-800 p-12 text-center">
+        <h3 class="text-base font-bold text-white">No scanners match all combined mode, OS, GPU & pricing constraints</h3>
+        <p class="text-xs text-slate-400 mt-1 max-w-xl mx-auto">
+          Try relaxing one of your joint optical mode filters, switching Light Source match mode from <strong>All (AND)</strong> to <strong>Any (OR)</strong>, or enabling <strong>Show Scanners &gt; $20,000</strong>.
+        </p>
+        <button id="btnEmptyReset" class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition">
+          Reset All Filters
+        </button>
+      </div>
+
+      <!-- Main Full-Width Scanner Matrix Table with Synchronized Top & Bottom Horizontal Scrollbars -->
+      <div id="tableWrapper" class="w-full bg-[#0F1522] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+        <!-- Synchronized Top Horizontal Scrollbar (shown automatically when horizontal overflow exists) -->
+        <div id="topScrollBar" class="w-full overflow-x-auto bg-slate-950/90 border-b border-slate-800" aria-label="Top horizontal table scroll">
+          <div id="topScrollSpacer" class="h-3"></div>
+        </div>
+
+        <!-- Bottom Primary Table Scroll Container -->
+        <div id="bottomScrollBar" class="w-full overflow-x-auto">
+          <table id="scannerTable" class="text-left border-collapse" style="table-layout: fixed; width: 100%; min-width: 1724px;">
+            <colgroup id="scannerColgroup">
+              <col data-base-w="44" style="width: 44px;">
+              <col data-base-w="34" style="width: 34px;">
+              <col data-base-w="230" style="width: 230px;">
+              <col data-base-w="110" style="width: 110px;">
+              <col data-base-w="220" style="width: 220px;">
+              <col data-base-w="196" style="width: 196px;">
+              <col data-base-w="210" style="width: 210px;">
+              <col data-base-w="180" style="width: 180px;">
+              <col data-base-w="100" style="width: 100px;">
+              <col data-base-w="115" style="width: 115px;">
+              <col data-base-w="75" style="width: 75px;">
+              <col data-base-w="105" style="width: 105px;">
+              <col data-base-w="105" style="width: 105px;">
+            </colgroup>
+            <thead>
+              <tr class="bg-slate-900 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3 pl-3 pr-1.5 text-center">Cmp</th>
+                <th class="py-3 px-1.5"></th>
+                <th class="py-3 px-3">Brand & Model</th>
+                <th class="py-3 px-3 text-right">Price</th>
+                <th class="py-3 px-3">OS & GPU Req.</th>
+                <th class="py-3 px-3">Software Suites</th>
+                <th class="py-3 px-3">USB / Power / Cable</th>
+                <th class="py-3 px-3 text-center">Features</th>
+                <th class="py-3 px-3 text-right">Best Acc.</th>
+                <th class="py-3 px-3 text-right">Peak Rate</th>
+                <th class="py-3 px-3 text-center">Lines</th>
+                <th class="py-3 px-3 text-right">Max H-FOV</th>
+                <th class="py-3 px-3 text-right" title="Object cube edge: min (mode limit) – max (software limit, n/s = not specified)">Obj. Min–Max</th>
+              </tr>
+            </thead>
+            <tbody id="scannerTbody" class="divide-y divide-slate-800/80 text-xs">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Version Changelog Modal (v1.0 -> v3.3) -->
+  <div id="changelogModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0F1522] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.5.0)</h3>
+          <p class="text-xs text-slate-400">Complete schema, dataset coverage, UI responsiveness, and OEM verification audit log</p>
+        </div>
+        <button id="btnCloseChangelog" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-fuchsia-300 text-sm">Version v3.5.0 (Current)</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-01</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Source-backed data pass:</strong> 353 corrections across 57 scanners from the archived OEM pages/manuals (including OCR of the CR-Scan Lizard datasheet and Creality manuals). <code>legacy_max_obj_mm</code> retired from every mode.</li>
+            <li><strong>New scanner-level fields surfaced:</strong> depth of field, measurement resolution, mesh resolution, controls and RGB/colour resolution, shown in the expanded drawer and included in the CSV export.</li>
+            <li><strong>FOV rule:</strong> horizontal is the larger capture dimension; derived FOVs recalculated and labelled.</li>
+            <li><strong>Removed:</strong> HandySCAN 3D SILVER Series (discontinued, no reliable source).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.4.2</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-29</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Scanner-by-scanner data pass started, manufacturer pages first.</strong> Rebuilt from OEM specs: <em>Bambu S1</em> (per-mode point rates, capture areas, system requirements; Windows-only and NVIDIA-only confirmed via Bambu's official announcement; unpublished cable/USB/lux cleared) and <em>Elegoo M1 Ultra</em> (per-mode rates, areas, volumetric, NIR accuracy, dimensions, power, macOS 14+ / M2, software ELEGOO Scan, price confirmed $1,699, status Announced).</li>
+            <li><strong>Data split out:</strong> the scanner dataset now lives in <code>scanners.json</code> next to this page (loaded at start-up; file picker fallback if the page is opened from disk).</li>
+            <li>Unknown cable length now shows <code>n/s</code> instead of "Wireless" and is excluded from the Min Cable filter.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-emerald-300 text-sm">Version v3.4.1</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-29</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare:</strong> button hint when fewer than 2 are ticked, toast at the 4-item cap, new Clear button (selections hidden by filters can now be cleared), Esc / backdrop click closes both modals.</li>
+            <li><strong>Industrial toggle fixed:</strong> Max Price now defaults to "no limit", so ticking <em>Show Scanners &gt; $20,000</em> really shows them. The industrial threshold is defined on USD list price.</li>
+            <li><strong>Currency:</strong> switching USD/EUR converts an entered Max Price using the median EUR/USD ratio of the dataset.</li>
+            <li><strong>Security:</strong> all data and user strings interpolated into <code>innerHTML</code> are now escaped (incl. search chips).</li>
+            <li><strong>Data:</strong> EinScan H2 mode light source corrected to White LED. New <code>verification.conflicts</code> flag: "checked" rows with open price/status/spec conflicts show &#9888; and are excluded from "Fully checked only". Eagle (LiDAR) tagged <code>is_lidar</code> and excluded from Best Accuracy / Max H-FOV sorts.</li>
+            <li><strong>Reset All</strong> now also resets currency, sort, AND/OR mode and compare selection. JSON export now contains matching modes only (same as CSV).</li>
+            <li><strong>Layout:</strong> column widths total 1724 px (CSS/fallback fixed), sidebar sticky offset follows real header height, one render per control change, changelog markup repaired.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.4.0</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-29</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Max Vol. column fixed:</strong> it was showing the largest single-axis object edge (a cube edge in mm), not a volume. Replaced by <em>Object Min&ndash;Max (cube edge)</em>. New per-mode fields <code>min_obj_mm</code> (mode/optics limit) and <code>max_obj_mm</code> (software limit, <code>null</code> = not specified). Old values kept as <code>legacy_max_obj_mm</code> (62 of 144 were a 4000 mm placeholder).</li>
+            <li><strong>Fact-check layer:</strong> every scanner has <code>verification</code> (checked / partial / unverified, sources, notes). 17 scanners were fully re-checked and 7 partially spot-checked against OEM/retailer pages (59 remain unverified); unsupported numbers were removed instead of kept. Sidebar filter + row badges + provenance card.</li>
+            <li><strong>Unknown &ne; zero:</strong> filters no longer treat missing values as passing; new toggle to include modes with unspecified object limits.</li>
+            <li><strong>Published capture areas</strong> now shown in the drawer (distance may be &ldquo;n/s&rdquo;); FOV only calculated when both area and distance exist.</li>
+            <li><strong>Fixes:</strong> CSV export (quotes escaped, mode-level rows, 28 columns, UTF-8 BOM), HTML-escaped tooltips, compare modal shows object range and fact-check status.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-emerald-300 text-sm">Version v3.3.1</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-29</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Fixed Row &amp; Expand Drawer Toggle:</strong> Restored reliable click handling on scanner rows and expand buttons via a single delegated listener on <code>#scannerTbody</code> (<code>toggleExpand(id)</code>), ignoring clicks on compare checkboxes, links, or interactive controls inside expanded drawers.</li>
+            <li><strong>Preserved v3.3.0 Full-Width Table &amp; Scrollbars:</strong> Retains dynamic 13-column <code>ResizeObserver</code> scaling across <code>#tableWrapper</code>, strict <code>table-layout: fixed</code> column alignment across all 13 columns, and synchronized top/bottom horizontal scrollbars.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.3.0</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-29</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-300 list-disc list-inside">
+            <li><strong>Dynamic Full-Width Column Scaling:</strong> Scales all 13 columns via <code>ResizeObserver</code> on <code>#tableWrapper</code> when viewport width exceeds the minimum fixed width so columns fill wide/ultrawide screens with zero trailing blank space.</li>
+            <li><strong>Synchronized Top &amp; Bottom Horizontal Scrollbars:</strong> Added bidirectional scroll synchronization and automatic overflow visibility between top and bottom horizontal scrollbars.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-emerald-300 text-sm">Version v3.0.0</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-29</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Full-Width Fluid Viewport:</strong> Removed <code>max-w-[1720px]</code> constraint so the matrix spans 100% of ultrawide and desktop browser windows cleanly without horizontal badge wrapping (<code>white-space: nowrap</code> on all badges).</li>
+            <li><strong>Dual Currency Support (USD &amp; EUR):</strong> Added <code>price_usd</code> and <code>price_eur</code> across all 78 scanners, a live header currency switcher (<code>USD ($)</code> / <code>EUR (€)</code> / <code>Both</code>), and dynamic currency-aware Max Price filtering. Updated <strong>Bambu Lab S1</strong> to official launch pricing (<strong>$1,699 USD / €1,699 EUR</strong>).</li>
+            <li><strong>Multi-Select Light Source Filter with <code>Any (OR)</code> / <code>All (AND)</code>:</strong> Filter simultaneously across 7 light sources (e.g. check <em>Blue Laser</em> + <em>NIR Structured Light</em> with <em>All (AND)</em> to isolate hybrid scanners).</li>
+            <li><strong>OS, macOS &amp; Standalone Post-Processing Distinction:</strong> Added explicit macOS support badges/filters and separated <em>On-Device Standalone Scanning</em> from <em>Host PC/Mac Post-Processing &amp; CAD Export</em>.</li>
+            <li><strong>Nuanced GPU / CUDA Architecture Categories:</strong> Replaced binary CUDA flag with <em>NVIDIA CUDA Required (No AMD/Intel)</em>, <em>Dedicated GPU Recommended (NVIDIA / AMD / Apple Silicon)</em>, and <em>Integrated GPU / CPU Sufficient</em>.</li>
+            <li><strong>USB Interface, Power Supply &amp; Cable Length Specs:</strong> Added <code>usb_interface</code>, <code>power_supply</code>, <code>cable_length_m</code>, and <code>cable_notes</code> with Power Architecture &amp; Min Cable Length filters.</li>
+            <li><strong>Creaform Lineup &amp; 78 Scanners Total:</strong> Added <strong>Creaform Peel 2 / 2.CAD</strong>, <strong>Peel 3 / 3.CAD</strong>, <strong>HandySCAN 3D SILVER Series</strong>, plus an optional toggle for <strong>Industrial Reference Scanners &gt; $20,000</strong> (<em>HandySCAN BLACK+ Elite</em>, <em>Go!SCAN SPARK</em>, <em>Artec Leo</em>, <em>EinScan Libre</em>).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v2.1.0</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-28</span>
+          </div>
+          <ul class="mt-2 space-y-1 text-slate-400 list-disc list-inside">
+            <li>Expanded dataset to 68 scanners including Elegoo M1 Ultra, Creality Sermoon P1/P1S/S1/X1, Revopoint POP 4 / MetroY Ultra / Trackit, and SHINING 3D Einstar Rockit / EinScan Rigil.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-slate-300 text-sm">Version v2.0.0 &rarr; v1.0.0</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-11-28</span>
+          </div>
+          <ul class="mt-2 space-y-1 text-slate-400 list-disc list-inside">
+            <li>v2.0.0: Migrated from flat spreadsheet rows to nested multidimensional JSON mode arrays with joint optical evaluation.</li>
+            <li>v1.0.0: Initial tabular release with trigonometric H-FOV and V-FOV derivations from capture area @ working distance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs text-slate-100 shadow-xl" role="status"></div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#0F1522] border border-slate-700 rounded-2xl max-w-7xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-white">Side-by-Side Scanner & Optical Mode Comparison</h3>
+          <p class="text-xs text-slate-400">Comparing USD/EUR pricing, OS/macOS, GPU/CUDA, USB/power/cable length, and all optical modes</p>
+        </div>
+        <button id="btnCloseCompare" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="compareBody" class="p-5 overflow-auto flex-1"></div>
+    </div>
+  </div>
+
+<script type="module">
+/**
+ * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.5.0) — fact-check status tracked per scanner (verification.level)
+ * Includes dual currency (price_usd, price_eur), macOS support, standalone vs host post-processing,
+ * nuanced GPU acceleration requirement, USB/power/cable length, and multi-software arrays.
+ */
+const SCANNERS_URL = "scanners.json";
+async function loadScanners() {
+  try {
+    const res = await fetch(SCANNERS_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } catch (err) {
+    // Browsers usually block fetch() on file:// pages, so offer a manual file picker instead.
+    console.warn("Could not fetch " + SCANNERS_URL + ":", err);
+    return await new Promise(resolve => {
+      const box = document.createElement("div");
+      box.className = "m-6 p-5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 text-sm max-w-xl";
+      box.innerHTML = '<p class="font-semibold mb-1">Scanner data not loaded</p>' +
+        '<p class="mb-3">Could not load <code>scanners.json</code> automatically (this happens when the page is opened straight from disk). ' +
+        'Pick the file manually, or serve this folder over HTTP (e.g. <code>python3 -m http.server</code>).</p>' +
+        '<input type="file" accept=".json,application/json" class="text-xs">';
+      document.body.prepend(box);
+      box.querySelector("input").addEventListener("change", async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try { resolve(JSON.parse(await f.text())); box.remove(); }
+        catch (e2) { alert("Not valid JSON: " + e2.message); }
+      });
+    });
+  }
+}
+const SCANNERS = await loadScanners();;
+
+// =========================================================================
+// APPLICATION STATE
+// =========================================================================
+const EUR_PER_USD = (() => {
+  const r = SCANNERS.filter(s => s.price_usd && s.price_eur).map(s => s.price_eur / s.price_usd).sort((a, b) => a - b);
+  return r[Math.floor(r.length / 2)] || 0.96;
+})();
+const ALL_BRANDS = [...new Set(SCANNERS.map(s => s.brand))];
+
+const state = {
+  currency: "USD",          // "USD" | "EUR" | "BOTH"
+  lightMatchMode: "OR",     // "OR" | "AND"
+  selectedLights: new Set(),
+  search: "",
+  minLines: null,
+  singleLine: "ANY",
+  minHFov: null,
+  minVFov: null,
+  minPointRate: null,
+  minFps: null,
+  maxAccuracy: null,
+  maxSpacing: null,
+  maxMinObj: null,
+  minMaxObj: null,
+  includeUnspecObj: false,
+  verify: "ALL",
+  maxPrice: null,
+  includeTba: true,
+  showIndustrial: false,
+  osCompat: "ANY",
+  gpuReq: "ANY",
+  software: "ANY",
+  powerType: "ANY",
+  minCable: null,
+  rgb: "ANY",
+  standalone: "ANY",
+  statuses: new Set(["Active", "Announced", "Discontinued"]),
+  forms: new Set(["Handheld", "Standalone Handheld", "Desktop Turntable"]),
+  brands: new Set(ALL_BRANDS),
+  sort: "featured",
+  expandedIds: new Set(),
+  compareIds: new Set()
+};
+
+// =========================================================================
+// FORMATTERS & HELPERS
+// =========================================================================
+function fmtNum(n) {
+  if (n === null || n === undefined) return "—";
+  return n.toLocaleString("en-US");
+}
+
+function fmtRate(pts) {
+  if (!pts) return "—";
+  if (pts >= 1000000) return (pts / 1000000).toFixed(2).replace(/\.00$/, "") + "M pts/s";
+  return (pts / 1000).toFixed(0) + "K pts/s";
+}
+
+function fmtLinesSummary(s) {
+  const maxL = Math.max(0, ...s.modes.map(m => m.laser_lines || 0));
+  const hasSingle = s.modes.some(m => m.single_line_deep_hole);
+  if (maxL > 1 && hasSingle) return `${maxL}L + 1L`;
+  if (maxL > 0) return `${maxL}L`;
+  if (hasSingle) return `1L`;
+  return `—`;
+}
+
+function esc(v) {
+  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+}
+function applyCurrencyUi() {
+  document.querySelectorAll(".curr-btn").forEach(b => {
+    const active = b.dataset.curr === state.currency;
+    b.classList.toggle("bg-cyan-500", active);
+    b.classList.toggle("text-slate-950", active);
+    b.classList.toggle("text-slate-300", !active);
+  });
+  const lbl = document.getElementById("maxPriceLabel");
+  if (lbl) lbl.textContent = state.currency === "EUR" ? "Max Price (EUR €)" : "Max Price (USD $)";
+}
+function applyLightModeUi() {
+  document.querySelectorAll(".lmode-btn").forEach(b => {
+    const active = b.dataset.lmode === state.lightMatchMode;
+    b.classList.toggle("bg-cyan-500", active);
+    b.classList.toggle("text-slate-950", active);
+    b.classList.toggle("text-slate-400", !active);
+  });
+}
+function fmtCable(s, sp = "") { return s.cable_length_m == null ? "n/s" : s.cable_length_m > 0 ? s.cable_length_m + sp + "m" : "Wireless"; }
+function fmtMm(v) { return (v === null || v === undefined) ? "—" : `${+Number(v).toFixed(3)} mm`; }
+// Object range = cube edge in mm. min = mode/optics limit, max = software/vendor limit (null = not specified, "n/s").
+function fmtObjRange(minV, maxV) {
+  if (minV == null && maxV == null) return "—";
+  return `${minV == null ? "n/s" : fmtNum(minV)} – ${maxV == null ? "n/s" : fmtNum(maxV)} mm`;
+}
+function fmtWD(md) {
+  if (md.min_work_dist_mm == null && md.max_work_dist_mm == null) return "—";
+  if (md.min_work_dist_mm === md.max_work_dist_mm) return `${md.min_work_dist_mm} mm`;
+  return `${md.min_work_dist_mm ?? "?"}–${md.max_work_dist_mm ?? "?"} mm`;
+}
+function fmtFov(md) { return md.h_fov_deg == null ? "—" : `${md.h_fov_deg}° × ${md.v_fov_deg ?? "?"}°`; }
+function fmtAreas(md) {
+  const a = md.capture_areas || [];
+  if (!a.length) return `<span class="text-slate-500">not published</span>`;
+  return a.map(x => `${x.w}×${x.h} @ ${x.d == null ? "dist n/s" : x.d + " mm"}`).join("<br>");
+}
+function fmtAreasPlain(md) { return (md.capture_areas || []).map(x => `${x.w}x${x.h}@${x.d == null ? "n/s" : x.d}`).join("; "); }
+function verifBadge(s) {
+  const l = (s.verification && s.verification.level) || "unverified";
+  const map = {
+    checked: ["✓ checked", "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"],
+    partial: ["◐ partial", "bg-amber-500/15 text-amber-300 border-amber-500/40"],
+    unverified: ["? unverified", "bg-slate-800 text-slate-400 border-slate-600"]
+  };
+  let [t, c] = map[l] || map.unverified;
+  if (l === "checked" && s.verification && s.verification.conflicts) { t = "✓ checked ⚠ conflicts"; c = "bg-amber-500/15 text-amber-300 border-amber-500/40"; }
+  const tip = (s.verification && s.verification.notes) || "No independent fact-check yet.";
+  return `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold border ${c}" title="${esc(tip)}">${t}</span>`;
+}
+function provenanceHtml(s) {
+  const v = s.verification || { level: "unverified", sources: [], notes: "" };
+  const src = (v.sources || []).map(u => `<a class="text-cyan-400 underline break-all" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 80))}</a>`).join("<br>");
+  return `<div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3 text-xs">
+    <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Data provenance</div>
+    <div class="mt-1">${verifBadge(s)} <span class="text-slate-400">${v.checked_on ? "checked " + esc(v.checked_on) : ""}</span></div>
+    ${v.notes ? `<div class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">${esc(v.notes)}</div>` : ""}
+    ${src ? `<div class="text-[11px] mt-1.5 leading-relaxed">${src}</div>` : ""}
+  </div>`;
+}
+
+function fmtPriceHtml(s) {
+  if (s.price_usd === null && s.price_eur === null) {
+    return `<span class="text-slate-400 italic text-[11px] chip-nowrap">Quote / TBA</span>`;
+  }
+  const usdStr = s.price_usd !== null ? `$${fmtNum(s.price_usd)}` : "TBA";
+  const eurStr = s.price_eur !== null ? `€${fmtNum(s.price_eur)}` : "TBA";
+  if (state.currency === "USD") {
+    return `<span class="mono font-bold text-emerald-400 chip-nowrap">${usdStr}</span>`;
+  }
+  if (state.currency === "EUR") {
+    return `<span class="mono font-bold text-sky-400 chip-nowrap">${eurStr}</span>`;
+  }
+  return `<div class="flex flex-col items-end leading-tight">
+    <span class="mono font-bold text-emerald-400 chip-nowrap">${usdStr}</span>
+    <span class="mono text-[10px] text-sky-400 chip-nowrap">${eurStr}</span>
+  </div>`;
+}
+
+function fmtPricePlain(s) {
+  if (s.price_usd === null && s.price_eur === null) return "Quote / TBA";
+  if (state.currency === "USD") return `$${fmtNum(s.price_usd)}`;
+  if (state.currency === "EUR") return `€${fmtNum(s.price_eur)}`;
+  return `$${fmtNum(s.price_usd)} / €${fmtNum(s.price_eur)}`;
+}
+
+function lightBadgeClass(src) {
+  if (src.includes("Blue Laser")) return "bg-blue-500/15 text-blue-300 border-blue-500/40";
+  if (src.includes("Red Laser")) return "bg-red-500/15 text-red-300 border-red-500/40";
+  if (src.includes("IR Laser")) return "bg-rose-500/15 text-rose-300 border-rose-500/40";
+  if (src.includes("Blue LED")) return "bg-sky-500/15 text-sky-300 border-sky-500/40";
+  if (src.includes("White LED")) return "bg-slate-200/15 text-slate-200 border-slate-400/40";
+  return "bg-purple-500/15 text-purple-300 border-purple-500/40";
+}
+
+function statusBadgeClass(st) {
+  if (st === "Active") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+  if (st === "Announced") return "bg-cyan-500/15 text-cyan-300 border-cyan-500/35";
+  return "bg-amber-500/15 text-amber-300 border-amber-500/35";
+}
+
+function gpuBadgeHtml(s) {
+  if (s.gpuCategory === "CUDA_REQ") {
+    return `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/35" title="${esc(s.gpuNotes)}">NVIDIA CUDA Req</span>`;
+  }
+  if (s.gpuCategory === "DEDICATED_GPU") {
+    return `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/35" title="${esc(s.gpuNotes)}">dGPU / Apple Silicon</span>`;
+  }
+  return `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35" title="${esc(s.gpuNotes)}">iGPU / CPU OK</span>`;
+}
+
+// =========================================================================
+// JOINT OPTICAL MODE + MULTI-LIGHT EVALUATOR
+// =========================================================================
+function evaluateModeMatch(mode, singleLightFilter = null) {
+  if (singleLightFilter && mode.light_source !== singleLightFilter) return false;
+  if (state.minLines !== null && (mode.laser_lines ?? 0) < state.minLines) return false;
+  if (state.singleLine === "YES" && !mode.single_line_deep_hole) return false;
+  if (state.minHFov !== null && (mode.h_fov_deg == null || mode.h_fov_deg < state.minHFov)) return false;
+  if (state.minVFov !== null && (mode.v_fov_deg == null || mode.v_fov_deg < state.minVFov)) return false;
+  if (state.minPointRate !== null && (mode.max_point_rate_pts_s == null || mode.max_point_rate_pts_s < state.minPointRate)) return false;
+  if (state.minFps !== null && (mode.max_fps == null || mode.max_fps < state.minFps)) return false;
+  if (state.maxAccuracy !== null && (mode.accuracy_mm == null || mode.accuracy_mm > state.maxAccuracy)) return false;
+  if (state.maxSpacing !== null && (mode.min_point_spacing_mm == null || mode.min_point_spacing_mm > state.maxSpacing)) return false;
+  // Unknown is not zero: unspecified object limits only pass when the toggle is on.
+  if (state.maxMinObj !== null && (mode.min_obj_mm == null ? !state.includeUnspecObj : mode.min_obj_mm > state.maxMinObj)) return false;
+  if (state.minMaxObj !== null && (mode.max_obj_mm == null ? !state.includeUnspecObj : mode.max_obj_mm < state.minMaxObj)) return false;
+  return true;
+}
+
+function getScannerMatches(scanner) {
+  // 1. Scanner-level filters
+  if (!state.brands.has(scanner.brand)) return null;
+  if (!state.statuses.has(scanner.status)) return null;
+  if (!state.forms.has(scanner.formFactor)) return null;
+  const vlevel = (scanner.verification && scanner.verification.level) || "unverified";
+  if (state.verify === "CHECKED" && (vlevel !== "checked" || (scanner.verification && scanner.verification.conflicts))) return null;
+  if (state.verify === "PARTIAL" && vlevel === "unverified") return null;
+
+  // Industrial reference threshold (> $20,000 USD)
+  if (!state.showIndustrial && scanner.price_usd !== null && scanner.price_usd > 20000) return null;
+
+  // Currency-aware price filter
+  const activePrice = state.currency === "EUR" ? scanner.price_eur : scanner.price_usd;
+  if (activePrice === null) {
+    if (!state.includeTba) return null;
+  } else {
+    if (state.maxPrice !== null && activePrice > state.maxPrice) return null;
+  }
+
+  // OS Compatibility
+  if (state.osCompat === "MAC" && !scanner.macosSupport) return null;
+  if (state.osCompat === "WIN_ONLY" && (scanner.macosSupport || scanner.mobileAppSupport || scanner.standalone_scan)) return null;
+  if (state.osCompat === "MOBILE" && !scanner.mobileAppSupport) return null;
+
+  // GPU Requirement
+  if (state.gpuReq !== "ANY" && scanner.gpuCategory !== state.gpuReq) return null;
+
+  // Software Ecosystem
+  if (state.software !== "ANY" && scanner.softwareGroup !== state.software) return null;
+
+  // Power Type & Min Cable Length
+  if (state.powerType !== "ANY" && scanner.power_type !== state.powerType) return null;
+  if (state.minCable !== null && (scanner.cable_length_m == null || scanner.cable_length_m < state.minCable)) return null;
+
+  // Features
+  if (state.rgb === "YES" && !scanner.rgbCamera) return null;
+  if (state.rgb === "NO" && scanner.rgbCamera) return null;
+  if (state.standalone === "YES" && !scanner.standalone_scan) return null;
+  if (state.standalone === "NO" && scanner.standalone_scan) return null;
+
+  // Keyword Search
+  if (state.search.trim() !== "") {
+    const q = state.search.toLowerCase();
+    const hay = [
+      scanner.brand,
+      scanner.model,
+      scanner.software.join(" "),
+      scanner.osNotes,
+      scanner.gpuNotes,
+      scanner.usb_interface,
+      scanner.power_supply,
+      scanner.cable_notes,
+      scanner.connectivity,
+      ...scanner.modes.map(m => `${m.light_source} ${m.mode_name}`)
+    ].join(" ").toLowerCase();
+    if (!hay.includes(q)) return null;
+  }
+
+  // 2. Multi-Select Light Source & Joint Mode Evaluation
+  const selectedLightsArr = [...state.selectedLights];
+  if (selectedLightsArr.length === 0) {
+    const matchingModes = scanner.modes.filter(m => evaluateModeMatch(m, null));
+    if (matchingModes.length === 0) return null;
+    return matchingModes;
+  }
+
+  if (state.lightMatchMode === "OR") {
+    const matchingModes = scanner.modes.filter(m =>
+      selectedLightsArr.includes(m.light_source) && evaluateModeMatch(m, null)
+    );
+    if (matchingModes.length === 0) return null;
+    return matchingModes;
+  } else {
+    // AND mode: Scanner must possess at least one valid mode for EVERY selected light source!
+    const allMatchedModes = new Set();
+    for (const lightReq of selectedLightsArr) {
+      const modesForThisLight = scanner.modes.filter(m => evaluateModeMatch(m, lightReq));
+      if (modesForThisLight.length === 0) return null;
+      modesForThisLight.forEach(m => allMatchedModes.add(m));
+    }
+    return [...allMatchedModes];
+  }
+}
+
+// =========================================================================
+// SUMMARY METRICS & ACTIVE FILTER COUNTER
+// =========================================================================
+function getSummaryMetrics(s) {
+  const accs = s.modes.map(m => m.accuracy_mm).filter(v => v !== null);
+  const rates = s.modes.map(m => m.max_point_rate_pts_s).filter(v => v !== null);
+  const lines = s.modes.map(m => m.laser_lines);
+  const hfovs = s.modes.map(m => m.h_fov_deg).filter(v => v !== null);
+  const nl = s.modes.filter(m => !m.is_lidar);
+  const sAccs = nl.map(m => m.accuracy_mm).filter(v => v != null);
+  const sHf = nl.map(m => m.h_fov_deg).filter(v => v != null);
+  const minObjs = s.modes.map(m => m.min_obj_mm).filter(v => v != null);
+  const maxObjs = s.modes.map(m => m.max_obj_mm).filter(v => v != null);
+
+  return {
+    bestAcc: accs.length ? Math.min(...accs) : 999,
+    peakRate: rates.length ? Math.max(...rates) : 0,
+    maxLines: lines.length ? Math.max(...lines) : 0,
+    maxHFov: hfovs.length ? Math.max(...hfovs) : 0,
+    sortAcc: sAccs.length ? Math.min(...sAccs) : 999,
+    sortHFov: sHf.length ? Math.max(...sHf) : 0,
+    minObj: minObjs.length ? Math.min(...minObjs) : null,
+    maxObj: maxObjs.length ? Math.max(...maxObjs) : null
+  };
+}
+
+function countActiveFilters() {
+  let c = 0;
+  if (state.search.trim()) c++;
+  if (state.selectedLights.size > 0) c++;
+  if (state.minLines !== null) c++;
+  if (state.singleLine !== "ANY") c++;
+  if (state.minHFov !== null) c++;
+  if (state.minVFov !== null) c++;
+  if (state.minPointRate !== null) c++;
+  if (state.minFps !== null) c++;
+  if (state.maxAccuracy !== null) c++;
+  if (state.maxSpacing !== null) c++;
+  if (state.maxMinObj !== null) c++;
+  if (state.minMaxObj !== null) c++;
+  if (state.verify !== "ALL") c++;
+  if (state.maxPrice !== null) c++;
+  if (!state.includeTba) c++;
+  if (state.showIndustrial) c++;
+  if (state.osCompat !== "ANY") c++;
+  if (state.gpuReq !== "ANY") c++;
+  if (state.software !== "ANY") c++;
+  if (state.powerType !== "ANY") c++;
+  if (state.minCable !== null) c++;
+  if (state.rgb !== "ANY") c++;
+  if (state.standalone !== "ANY") c++;
+  if (state.statuses.size < 3) c++;
+  if (state.forms.size < 3) c++;
+  if (state.brands.size < ALL_BRANDS.length) c++;
+  return c;
+}
+
+// =========================================================================
+// RENDERING
+// =========================================================================
+function renderBrandPills() {
+  const container = document.getElementById("brandPills");
+  document.getElementById("brandCountLabel").textContent = ALL_BRANDS.length;
+  container.innerHTML = ALL_BRANDS.map(b => {
+    const active = state.brands.has(b);
+    return `<button type="button" data-brand="${esc(b)}"
+      class="brand-pill chip-nowrap px-2 py-0.5 rounded text-[11px] font-medium border transition ${
+        active
+          ? "bg-cyan-500/20 text-cyan-200 border-cyan-500/45"
+          : "bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300"
+      }">${esc(b)}</button>`;
+  }).join("");
+
+  container.querySelectorAll(".brand-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const b = btn.dataset.brand;
+      if (state.brands.has(b)) state.brands.delete(b);
+      else state.brands.add(b);
+      renderBrandPills();
+      renderApp();
+    });
+  });
+}
+
+function renderActiveChips() {
+  const chips = [];
+  if (state.search.trim()) chips.push(`Search: "${state.search}"`);
+  if (state.selectedLights.size > 0) {
+    chips.push(`Lights (${state.lightMatchMode}): ${[...state.selectedLights].join(state.lightMatchMode === "AND" ? " + " : " / ")}`);
+  }
+  if (state.minLines !== null) chips.push(`Lines >= ${state.minLines}`);
+  if (state.singleLine === "YES") chips.push(`Deep-Hole 1-Line`);
+  if (state.minHFov !== null) chips.push(`H-FOV >= ${state.minHFov}°`);
+  if (state.minVFov !== null) chips.push(`V-FOV >= ${state.minVFov}°`);
+  if (state.minPointRate !== null) chips.push(`Rate >= ${fmtRate(state.minPointRate)}`);
+  if (state.minFps !== null) chips.push(`FPS >= ${state.minFps}`);
+  if (state.maxAccuracy !== null) chips.push(`Acc <= ${state.maxAccuracy}mm`);
+  if (state.maxSpacing !== null) chips.push(`Spacing <= ${state.maxSpacing}mm`);
+  if (state.maxMinObj !== null) chips.push(`Min Obj <= ${state.maxMinObj}mm`);
+  if (state.minMaxObj !== null) chips.push(`Max Obj >= ${state.minMaxObj}mm${state.includeUnspecObj ? " (+n/s)" : ""}`);
+  if (state.verify !== "ALL") chips.push(state.verify === "CHECKED" ? "Fully checked only" : "Checked + partial");
+  if (state.maxPrice !== null) {
+    const sym = state.currency === "EUR" ? "€" : "$";
+    chips.push(`Price <= ${sym}${fmtNum(state.maxPrice)}`);
+  }
+  if (state.showIndustrial) chips.push(`Incl. Industrial > $20k`);
+  if (state.osCompat !== "ANY") chips.push(`OS: ${state.osCompat}`);
+  if (state.gpuReq !== "ANY") chips.push(`GPU: ${state.gpuReq}`);
+  if (state.software !== "ANY") chips.push(`Software: ${state.software}`);
+  if (state.powerType !== "ANY") chips.push(`Power: ${state.powerType}`);
+  if (state.minCable !== null) chips.push(`Cable >= ${state.minCable}m`);
+  if (state.rgb !== "ANY") chips.push(`RGB: ${state.rgb}`);
+  if (state.standalone !== "ANY") chips.push(`Standalone: ${state.standalone}`);
+  if (state.brands.size < ALL_BRANDS.length) chips.push(`Brands: ${state.brands.size}/${ALL_BRANDS.length}`);
+
+  const el = document.getElementById("activeChips");
+  if (chips.length === 0) {
+    el.innerHTML = `<span class="text-xs text-slate-400">Showing all scanners &le; $20,000 USD (${state.currency} pricing active). Click any row to inspect optical modes, USB/power/cables, and post-processing requirements.</span>`;
+  } else {
+    el.innerHTML = chips.map(c =>
+      `<span class="chip-nowrap px-2 py-0.5 rounded-md text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">${esc(c)}</span>`
+    ).join("");
+  }
+}
+
+function renderApp() {
+  document.getElementById("statTotal").textContent = SCANNERS.length;
+  document.getElementById("statFilters").textContent = countActiveFilters();
+
+  // Filter
+  const matched = [];
+  for (const s of SCANNERS) {
+    const validModes = getScannerMatches(s);
+    if (validModes) {
+      matched.push({ scanner: s, validModes, metrics: getSummaryMetrics(s) });
+    }
+  }
+
+  // Sort
+  matched.sort((a, b) => {
+    const sa = a.scanner, sb = b.scanner;
+    const ma = a.metrics, mb = b.metrics;
+    const pa = state.currency === "EUR" ? sa.price_eur : sa.price_usd;
+    const pb = state.currency === "EUR" ? sb.price_eur : sb.price_usd;
+
+    switch (state.sort) {
+      case "price_asc":
+        return (pa ?? 999999) - (pb ?? 999999);
+      case "price_desc":
+        return (pb ?? -1) - (pa ?? -1);
+      case "accuracy_asc":
+        return ma.sortAcc - mb.sortAcc;
+      case "rate_desc":
+        return mb.peakRate - ma.peakRate;
+      case "lines_desc":
+        return mb.maxLines - ma.maxLines;
+      case "hfov_desc":
+        return mb.sortHFov - ma.sortHFov;
+      case "vol_desc":
+        return (mb.maxObj ?? -1) - (ma.maxObj ?? -1);
+      case "minobj_asc":
+        return (ma.minObj ?? 999999) - (mb.minObj ?? 999999);
+      case "cable_desc":
+        return (sb.cable_length_m ?? -1) - (sa.cable_length_m ?? -1);
+      case "weight_asc":
+        return (sa.weightGrams ?? 99999) - (sb.weightGrams ?? 99999);
+      default:
+        return (sb.year - sa.year) || ((pa ?? 99999) - (pb ?? 99999));
+    }
+  });
+
+  document.getElementById("statMatching").textContent = matched.length;
+  renderActiveChips();
+
+  const tbody = document.getElementById("scannerTbody");
+  const empty = document.getElementById("emptyState");
+  const tableWrap = document.getElementById("tableWrapper");
+
+  if (matched.length === 0) {
+    empty.classList.remove("hidden");
+    tableWrap.classList.add("hidden");
+    return;
+  } else {
+    empty.classList.add("hidden");
+    tableWrap.classList.remove("hidden");
+  }
+
+  let rowsHtml = "";
+  for (const item of matched) {
+    const { scanner: s, validModes, metrics: m } = item;
+    const isExpanded = state.expandedIds.has(s.id);
+    const isCompared = state.compareIds.has(s.id);
+    const uniqueLights = [...new Set(s.modes.map(md => md.light_source))];
+    const accText = m.bestAcc < 999 ? `${m.bestAcc.toFixed(3).replace(/0+$/, "").replace(/\.$/, "")} mm` : "—";
+    const rateText = m.peakRate > 0 ? fmtRate(m.peakRate) : `${Math.max(0, ...s.modes.map(md => md.max_fps || 0))} fps`;
+    const linesText = fmtLinesSummary(s);
+    const hfovText = m.maxHFov > 0 ? `${m.maxHFov.toFixed(1)}°` : "—";
+    const volText = fmtObjRange(m.minObj, m.maxObj);
+
+    rowsHtml += `
+      <tr class="scanner-row hover:bg-slate-800/50 transition cursor-pointer ${isExpanded ? "bg-slate-800/40" : ""}" data-id="${s.id}">
+        <td class="py-2.5 px-2 text-center" onclick="event.stopPropagation()">
+          <input type="checkbox" class="cmp-check w-3.5 h-3.5 rounded accent-blue-500 cursor-pointer" data-id="${s.id}" ${isCompared ? "checked" : ""} />
+        </td>
+        <td class="py-2.5 px-1.5 text-center text-slate-400">
+          <svg class="w-4 h-4 inline-block transition-transform ${isExpanded ? "rotate-90 text-cyan-400" : ""}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </td>
+        <td class="py-2.5 px-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-white">${esc(s.brand)} ${esc(s.model)}</span>
+            <span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold border ${statusBadgeClass(s.status)}">${s.status}</span>
+            <span class="mono text-[10px] text-slate-500">${s.year}</span>
+            ${verifBadge(s)}
+          </div>
+          <div class="flex flex-wrap items-center gap-1 mt-1">
+            ${uniqueLights.map(l => `<span class="chip-nowrap px-1.5 py-0.2 rounded text-[10px] font-medium border ${lightBadgeClass(l)}">${esc(l)}</span>`).join("")}
+            <span class="chip-nowrap text-[10px] text-slate-400 ml-1">${validModes.length}/${s.modes.length} mode${s.modes.length > 1 ? "s" : ""}</span>
+          </div>
+        </td>
+        <td class="py-2.5 px-3 text-right">${fmtPriceHtml(s)}</td>
+        <td class="py-2.5 px-3">
+          <div class="flex flex-wrap items-center gap-1">
+            ${s.macosSupport
+              ? `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40" title="${s.macos_coming_soon ? "macOS support announced, not yet available" : ""}">Win + macOS${s.macos_coming_soon ? " (soon)" : ""}</span>`
+              : `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Windows Only</span>`
+            }
+            ${gpuBadgeHtml(s)}
+          </div>
+          <div class="text-[10px] text-slate-400 mt-1 truncate" title="${esc(s.post_processing_host)}">
+            ${esc((s.standalone_scan ? "⚡ " : "") + s.post_processing_host)}
+          </div>
+        </td>
+        <td class="py-2.5 px-3">
+          <div class="flex flex-wrap gap-1">
+            ${s.software.map(sw => `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] bg-slate-800/90 text-slate-200 border border-slate-700">${esc(sw)}</span>`).join("")}
+          </div>
+        </td>
+        <td class="py-2.5 px-3">
+          <div class="text-[11px] text-slate-200 font-medium truncate" title="${esc(s.usb_interface)}">${esc(s.usb_interface)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5 chip-nowrap">
+            Cable: <span class="mono text-cyan-300 font-semibold">${fmtCable(s)}</span> • ${s.power_type === "USB_BUS" ? "USB Bus" : s.power_type === "BATTERY" ? "Battery/PD" : "AC/DC Brick"}
+          </div>
+        </td>
+        <td class="py-2.5 px-3 text-center">
+          <div class="inline-flex flex-wrap items-center justify-center gap-1">
+            ${s.rgbCamera ? `<span class="chip-nowrap px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 border border-pink-500/35 text-[10px] font-medium">RGB</span>` : ""}
+            ${s.wirelessCapable ? `<span class="chip-nowrap px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/35 text-[10px] font-medium">Wi-Fi</span>` : ""}
+            ${s.standalone_scan ? `<span class="chip-nowrap px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[10px] font-medium">Standalone</span>` : ""}
+            ${s.modes.some(md => md.single_line_deep_hole) ? `<span class="chip-nowrap px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 text-[10px] font-medium">1-Line</span>` : ""}
+            ${s.modes.some(md => md.is_lidar) ? `<span class="chip-nowrap px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/35 text-[10px] font-medium" title="Room-scale LiDAR: accuracy and FOV are not comparable with close-range scanners">LiDAR</span>` : ""}
+          </div>
+        </td>
+        <td class="py-2.5 px-3 text-right mono font-semibold text-cyan-300 chip-nowrap">${accText}</td>
+        <td class="py-2.5 px-3 text-right mono text-slate-200 chip-nowrap">${rateText}</td>
+        <td class="py-2.5 px-3 text-center mono font-bold text-blue-300 chip-nowrap">${linesText}</td>
+        <td class="py-2.5 px-3 text-right mono text-amber-300 font-semibold chip-nowrap">${hfovText}</td>
+        <td class="py-2.5 px-3 text-right mono text-slate-300 chip-nowrap"><span title="Cube edge. Min = smallest object a mode can capture (optics/mode limit). Max = software/vendor limit; n/s = not specified.">${volText}</span></td>
+      </tr>
+    `;
+
+    // Expanded Optical Mode & Hardware Architecture Drawer
+    if (isExpanded) {
+      rowsHtml += `
+        <tr class="bg-[#0B101B]">
+          <td colspan="13" class="p-4 border-b border-slate-800">
+            <div class="rounded-xl bg-slate-900/95 border border-slate-700/80 p-4 space-y-4">
+              
+              <!-- Hardware, OS, GPU & Cable Architecture Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+                  <div class="text-[10px] uppercase tracking-wider font-bold text-indigo-400">OS & Post-Processing Workflow</div>
+                  <div class="font-semibold text-white mt-1">${esc(s.osNotes)}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Workflow: <span class="text-cyan-300">${esc(s.post_processing_host)}</span></div>
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    ${s.software.map(sw => `<span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-200 border border-slate-700">${esc(sw)}</span>`).join("")}
+                  </div>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+                  <div class="text-[10px] uppercase tracking-wider font-bold text-amber-400">GPU & Acceleration Architecture</div>
+                  <div class="mt-1">${gpuBadgeHtml(s)}</div>
+                  <div class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">${esc(s.gpuNotes)}</div>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+                  <div class="text-[10px] uppercase tracking-wider font-bold text-cyan-400">USB, Power Supply & Cable Length</div>
+                  <div class="font-semibold text-white mt-1">${esc(s.usb_interface)}</div>
+                  <div class="text-[11px] text-slate-300 mt-1">Power: <span class="text-emerald-300">${esc(s.power_supply)}</span></div>
+                  <div class="text-[11px] text-slate-400 mt-1">Cable: <span class="mono text-cyan-300 font-bold">${fmtCable(s, " ")}</span> — ${esc(s.cable_notes)}</div>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+                  <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Physical, Calibration & Dual Price</div>
+                  <div class="font-semibold text-white mt-1">USD: <span class="mono text-emerald-400">${s.price_usd ? "$" + fmtNum(s.price_usd) : "TBA"}</span> • EUR: <span class="mono text-sky-400">${s.price_eur ? "€" + fmtNum(s.price_eur) : "TBA"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Weight: <span class="mono text-white">${s.weightGrams ? s.weightGrams + " g" : "—"}</span> (${esc(s.dimensionsMm)} mm)</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Outdoor: <span class="mono">${s.outdoorLux ? fmtNum(s.outdoorLux) + " lux" : "—"}</span> • ${esc(s.calibrationType)}</div>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+                  <div class="text-[10px] uppercase tracking-wider font-bold text-fuchsia-400">Additional Optical Specs</div>
+                  <div class="text-[11px] text-slate-300 mt-1">Depth of field: <span class="mono text-white">${s.depthOfFieldMm == null ? "—" : fmtNum(s.depthOfFieldMm) + " mm"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Measurement res.: <span class="mono text-white">${s.measurementResolutionMm == null ? "—" : fmtNum(s.measurementResolutionMm) + " mm"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Mesh res.: <span class="mono text-white">${s.meshResolutionMm == null ? "—" : fmtNum(s.meshResolutionMm) + " mm"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Controls: <span class="text-white">${s.controls ? esc(s.controls) : "—"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">RGB / colour res.: <span class="text-white">${s.rgbCameraResolution ? esc(s.rgbCameraResolution) : "—"}</span></div>
+                </div>
+              </div>
+
+              ${provenanceHtml(s)}
+              <!-- Mode-by-Mode Optical Breakdown Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                      <th class="py-2 px-2">Match</th>
+                      <th class="py-2 px-2">Optical Mode</th>
+                      <th class="py-2 px-2">Light Source</th>
+                      <th class="py-2 px-2 text-center">Lines</th>
+                      <th class="py-2 px-2 text-right">Accuracy</th>
+                      <th class="py-2 px-2 text-right">Volumetric</th>
+                      <th class="py-2 px-2 text-right">Spacing</th>
+                      <th class="py-2 px-2 text-right">Point Rate</th>
+                      <th class="py-2 px-2 text-right">FPS</th>
+                      <th class="py-2 px-2 text-right">Work Dist</th>
+                      <th class="py-2 px-2 text-right">H-FOV &times; V-FOV</th>
+                      <th class="py-2 px-2">FOV Derivation</th>
+                      <th class="py-2 px-2 text-right">Published Area(s)</th>
+                      <th class="py-2 px-2 text-right" title="Mode/optics limit">Min Obj</th>
+                      <th class="py-2 px-2 text-right" title="Software/vendor limit; n/s = not specified">Max Obj</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/60">
+                    ${s.modes.map(md => {
+                      const modeMatched = validModes.includes(md);
+                      const volStr = md.volumetric_base_mm !== null ? `${md.volumetric_base_mm} + ${md.volumetric_drift_mm_m} mm/m` : "—";
+                      return `
+                        <tr class="${modeMatched ? "bg-cyan-500/10" : "opacity-55"}">
+                          <td class="py-2 px-2">
+                            ${modeMatched
+                              ? `<span class="chip-nowrap px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">MATCH</span>`
+                              : `<span class="text-[10px] text-slate-500">—</span>`}
+                          </td>
+                          <td class="py-2 px-2 font-semibold text-white">
+                            ${esc(md.mode_name)}
+                            ${md.single_line_deep_hole ? `<span class="chip-nowrap ml-1 px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">Deep-Hole</span>` : ""}
+                          </td>
+                          <td class="py-2 px-2">
+                            <span class="chip-nowrap px-1.5 py-0.5 rounded text-[10px] border ${lightBadgeClass(md.light_source)}">${esc(md.light_source)}</span>
+                          </td>
+                          <td class="py-2 px-2 text-center mono text-blue-300 font-bold">${md.laser_lines > 0 ? md.laser_lines : "—"}</td>
+                          <td class="py-2 px-2 text-right mono text-cyan-300 font-semibold">${fmtMm(md.accuracy_mm)}${md.acc_note ? ` <span class="text-amber-400 cursor-help" title="${esc(md.acc_note)}">ⓘ</span>` : ""}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-300">${volStr}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-300">${fmtMm(md.min_point_spacing_mm)}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-200">${md.max_point_rate_pts_s == null ? "—" : fmtRate(md.max_point_rate_pts_s)}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-200">${md.max_fps == null ? "—" : md.max_fps + " fps"}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-300">${fmtWD(md)}</td>
+                          <td class="py-2 px-2 text-right mono font-bold text-amber-300">${fmtFov(md)}</td>
+                          <td class="py-2 px-2 text-[11px] text-slate-400">${esc(md.fov_source)}${md.note ? `<div class="text-slate-500 mt-0.5">${esc(md.note)}</div>` : ""}</td>
+                          <td class="py-2 px-2 text-right mono text-[11px] text-slate-300">${fmtAreas(md)}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-300">${md.min_obj_mm == null ? "n/s" : fmtNum(md.min_obj_mm) + " mm"}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-300">${md.max_obj_mm == null ? "n/s" : fmtNum(md.max_obj_mm) + " mm"}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+  }
+
+  tbody.innerHTML = rowsHtml;
+
+  // Bind compare checkboxes
+  tbody.querySelectorAll(".cmp-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const id = cb.dataset.id;
+      if (cb.checked) {
+        if (state.compareIds.size >= 4) {
+          cb.checked = false;
+          showToast("Compare is limited to 4 scanners. Untick one first.");
+          return;
+        }
+        state.compareIds.add(id);
+      } else {
+        state.compareIds.delete(id);
+      }
+      updateCompareButton();
+    });
+  });
+
+  updateCompareButton();
+}
+
+// =========================================================================
+// ROW EXPAND TOGGLE HANDLER (DELEGATED)
+// =========================================================================
+function toggleExpandRow(id) {
+  if (!id) return;
+  if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+  else state.expandedIds.add(id);
+  renderApp();
+}
+
+function bindRowExpandDelegation() {
+  const tbody = document.getElementById("scannerTbody");
+  if (!tbody || tbody.dataset.expandBound === "1") return;
+  tbody.dataset.expandBound = "1";
+
+  tbody.addEventListener("click", (event) => {
+    if (event.target.closest("input, button, select, textarea, a, label")) return;
+    const row = event.target.closest("tr.scanner-row");
+    if (!row || !tbody.contains(row)) return;
+    toggleExpandRow(row.dataset.id);
+  });
+}
+
+function updateCompareButton() {
+  const btn = document.getElementById("btnCompareSelected");
+  const countEl = document.getElementById("compareBadgeCount");
+  if (!btn || !countEl) return;
+  countEl.textContent = state.compareIds.size;
+  btn.disabled = state.compareIds.size < 2;
+  btn.title = btn.disabled ? "Tick 2–4 scanners in the Cmp column to enable comparison" : "Compare selected scanners";
+  const clr = document.getElementById("btnClearCompare");
+  if (clr) clr.disabled = state.compareIds.size === 0;
+}
+
+function syncUiFromState() {
+  const searchEl = document.getElementById("fSearch");
+  if (searchEl) searchEl.value = state.search;
+  const maxPriceEl = document.getElementById("fMaxPrice");
+  if (maxPriceEl) maxPriceEl.value = state.maxPrice ?? "";
+  const includeTbaEl = document.getElementById("fIncludeTba");
+  if (includeTbaEl) includeTbaEl.checked = state.includeTba;
+  const showIndEl = document.getElementById("fShowIndustrial");
+  if (showIndEl) showIndEl.checked = state.showIndustrial;
+  renderBrandPills();
+}
+
+const initApp = () => {
+  const btnChangelog = document.getElementById("btnOpenChangelog");
+  const changelogModal = document.getElementById("changelogModal");
+  const btnCloseChangelog = document.getElementById("btnCloseChangelog");
+  if (btnChangelog && changelogModal) {
+    btnChangelog.addEventListener("click", () => changelogModal.classList.remove("hidden"));
+  }
+  if (btnCloseChangelog && changelogModal) {
+    btnCloseChangelog.addEventListener("click", () => changelogModal.classList.add("hidden"));
+  }
+
+  document.querySelectorAll(".curr-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const prev = state.currency, next = btn.dataset.curr;
+      if (state.maxPrice !== null && prev !== next) {
+        if (prev !== "EUR" && next === "EUR") state.maxPrice = Math.round(state.maxPrice * EUR_PER_USD / 50) * 50;
+        else if (prev === "EUR" && next !== "EUR") state.maxPrice = Math.round(state.maxPrice / EUR_PER_USD / 50) * 50;
+        const mp = document.getElementById("fMaxPrice");
+        if (mp) mp.value = state.maxPrice;
+      }
+      state.currency = next;
+      applyCurrencyUi();
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll(".lmode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.lightMatchMode = btn.dataset.lmode;
+      applyLightModeUi();
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll(".f-light").forEach(cb => {
+    cb.addEventListener("change", () => {
+      if (cb.checked) state.selectedLights.add(cb.value);
+      else state.selectedLights.delete(cb.value);
+      renderApp();
+    });
+  });
+
+  const bindInput = (id, fn) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // text/number inputs fire "input"; selects fire "change" (avoids double renders)
+    el.addEventListener(el.tagName === "INPUT" ? "input" : "change", () => {
+      fn(el.value);
+      renderApp();
+    });
+  };
+
+  bindInput("fSearch", v => { state.search = v; });
+  bindInput("fMinLines", v => { state.minLines = v === "" ? null : Number(v); });
+  bindInput("fSingleLine", v => { state.singleLine = v; });
+  bindInput("fMinHFov", v => { state.minHFov = v === "" ? null : Number(v); });
+  bindInput("fMinVFov", v => { state.minVFov = v === "" ? null : Number(v); });
+  bindInput("fMinPointRate", v => { state.minPointRate = v === "" ? null : Number(v); });
+  bindInput("fMinFps", v => { state.minFps = v === "" ? null : Number(v); });
+  bindInput("fMaxAccuracy", v => { state.maxAccuracy = v === "" ? null : Number(v); });
+  bindInput("fMaxSpacing", v => { state.maxSpacing = v === "" ? null : Number(v); });
+  bindInput("fMaxMinObj", v => { state.maxMinObj = v === "" ? null : Number(v); });
+  bindInput("fMinMaxObj", v => { state.minMaxObj = v === "" ? null : Number(v); });
+  bindInput("fMaxPrice", v => { state.maxPrice = v === "" ? null : Number(v); });
+  bindInput("fOsCompat", v => { state.osCompat = v; });
+  bindInput("fGpuReq", v => { state.gpuReq = v; });
+  bindInput("fSoftware", v => { state.software = v; });
+  bindInput("fPowerType", v => { state.powerType = v; });
+  bindInput("fMinCable", v => { state.minCable = v === "" ? null : Number(v); });
+  bindInput("fRgb", v => { state.rgb = v; });
+  bindInput("fStandalone", v => { state.standalone = v; });
+  bindInput("fSort", v => { state.sort = v; });
+  bindInput("fVerify", v => { state.verify = v; });
+  const fUnk = document.getElementById("fIncludeUnspecObj");
+  if (fUnk) fUnk.addEventListener("change", () => { state.includeUnspecObj = fUnk.checked; renderApp(); });
+
+  const fIncludeTba = document.getElementById("fIncludeTba");
+  if (fIncludeTba) {
+    fIncludeTba.addEventListener("change", () => {
+      state.includeTba = fIncludeTba.checked;
+      renderApp();
+    });
+  }
+
+  const fShowIndustrial = document.getElementById("fShowIndustrial");
+  if (fShowIndustrial) {
+    fShowIndustrial.addEventListener("change", () => {
+      state.showIndustrial = fShowIndustrial.checked;
+      renderApp();
+    });
+  }
+
+  document.querySelectorAll(".f-status").forEach(cb => {
+    cb.addEventListener("change", () => {
+      if (cb.checked) state.statuses.add(cb.value);
+      else state.statuses.delete(cb.value);
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll(".f-form").forEach(cb => {
+    cb.addEventListener("change", () => {
+      if (cb.checked) state.forms.add(cb.value);
+      else state.forms.delete(cb.value);
+      renderApp();
+    });
+  });
+
+  const btnToggleBrands = document.getElementById("btnToggleBrands");
+  if (btnToggleBrands) {
+    btnToggleBrands.addEventListener("click", () => {
+      if (state.brands.size === ALL_BRANDS.length) state.brands.clear();
+      else ALL_BRANDS.forEach(b => state.brands.add(b));
+      renderBrandPills();
+      renderApp();
+    });
+  }
+
+  const btnResetAll = document.getElementById("btnResetAll");
+  const btnEmptyReset = document.getElementById("btnEmptyReset");
+  const resetHandler = () => {
+    state.search = "";
+    state.selectedLights.clear();
+    state.minLines = null;
+    state.singleLine = "ANY";
+    state.minHFov = null;
+    state.minVFov = null;
+    state.minPointRate = null;
+    state.minFps = null;
+    state.maxAccuracy = null;
+    state.maxSpacing = null;
+    state.maxMinObj = null;
+    state.minMaxObj = null;
+    state.includeUnspecObj = false;
+    state.verify = "ALL";
+    state.maxPrice = null;
+    state.includeTba = true;
+    state.showIndustrial = false;
+    state.osCompat = "ANY";
+    state.gpuReq = "ANY";
+    state.software = "ANY";
+    state.powerType = "ANY";
+    state.minCable = null;
+    state.rgb = "ANY";
+    state.standalone = "ANY";
+    state.statuses = new Set(["Active", "Announced", "Discontinued"]);
+    state.forms = new Set(["Handheld", "Standalone Handheld", "Desktop Turntable"]);
+    state.brands = new Set(ALL_BRANDS);
+    state.currency = "USD";
+    state.lightMatchMode = "OR";
+    state.sort = "featured";
+    state.compareIds.clear();
+    const so = document.getElementById("fSort"); if (so) so.value = "featured";
+    applyCurrencyUi();
+    applyLightModeUi();
+    document.querySelectorAll("aside input[type='number']").forEach(inp => { inp.value = ""; });
+    document.querySelectorAll("aside select").forEach(sel => { sel.selectedIndex = 0; });
+    document.querySelectorAll(".f-light").forEach(cb => { cb.checked = false; });
+    document.querySelectorAll(".f-status, .f-form").forEach(cb => { cb.checked = true; });
+    const fu = document.getElementById("fIncludeUnspecObj"); if (fu) fu.checked = false;
+    syncUiFromState();
+    renderApp();
+  };
+  if (btnResetAll) btnResetAll.addEventListener("click", resetHandler);
+  if (btnEmptyReset) btnEmptyReset.addEventListener("click", resetHandler);
+
+  const btnLoadExample = document.getElementById("btnLoadExample");
+  if (btnLoadExample) {
+    btnLoadExample.addEventListener("click", () => {
+      resetHandler();
+      state.selectedLights.add("Blue Laser");
+      state.selectedLights.add("NIR Structured Light");
+      state.lightMatchMode = "AND";
+      state.osCompat = "MAC";
+      document.querySelectorAll(".f-light").forEach(cb => {
+        cb.checked = state.selectedLights.has(cb.value);
+      });
+      document.querySelectorAll(".lmode-btn").forEach(b => {
+        const active = b.dataset.lmode === "AND";
+        b.classList.toggle("bg-cyan-500", active);
+        b.classList.toggle("text-slate-950", active);
+        b.classList.toggle("text-slate-400", !active);
+      });
+      const osSel = document.getElementById("fOsCompat");
+      if (osSel) osSel.value = "MAC";
+      renderApp();
+    });
+  }
+
+  const btnCompare = document.getElementById("btnCompareSelected");
+  const compareModal = document.getElementById("compareModal");
+  const btnCloseCompare = document.getElementById("btnCloseCompare");
+  const compareBody = document.getElementById("compareBody");
+
+  if (btnCompare && compareModal && compareBody) {
+    btnCompare.addEventListener("click", () => {
+      const selected = SCANNERS.filter(s => state.compareIds.has(s.id));
+      if (selected.length < 2) return;
+      const cols = selected.map(s => {
+        const bestAcc = Math.min(...s.modes.map(m => m.accuracy_mm ?? 999));
+        const peakRate = Math.max(...s.modes.map(m => m.max_point_rate_pts_s ?? 0));
+        const maxLines = Math.max(...s.modes.map(m => m.laser_lines ?? 0));
+        const maxHFov = Math.max(...s.modes.map(m => m.h_fov_deg ?? 0));
+        return `
+          <div class="min-w-[260px] flex-1 bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2.5 text-xs">
+            <div class="border-b border-slate-800 pb-2">
+              <div class="text-[10px] font-bold uppercase text-cyan-400">${esc(s.brand)}</div>
+              <div class="text-sm font-extrabold text-white">${esc(s.model)}</div>
+              <div class="mono font-bold text-emerald-400 mt-1">${fmtPricePlain(s)}</div>
+            </div>
+            <div><span class="text-slate-400">OS:</span> <span class="text-slate-200">${esc(s.osNotes)}</span></div>
+            <div><span class="text-slate-400">GPU:</span> <span class="text-slate-200">${gpuBadgeHtml(s)}</span></div>
+            <div><span class="text-slate-400">USB / Cable:</span> <span class="text-slate-200">${esc(s.usb_interface)} (${fmtCable(s)})</span></div>
+            <div><span class="text-slate-400">Power:</span> <span class="text-slate-200">${esc(s.power_supply)}</span></div>
+            <div class="pt-2 border-t border-slate-800 space-y-1 mono">
+              <div>Best Acc: <span class="text-cyan-300">${bestAcc < 999 ? bestAcc + " mm" : "—"}</span></div>
+              <div>Peak Rate: <span class="text-slate-200">${peakRate > 0 ? fmtRate(peakRate) : "—"}</span></div>
+              <div>Max Lines: <span class="text-blue-300">${maxLines > 0 ? maxLines + "L" : "—"}</span></div>
+              <div>Max H-FOV: <span class="text-amber-300">${maxHFov > 0 ? maxHFov + "°" : "—"}</span></div>
+              <div>Weight: <span class="text-slate-200">${s.weightGrams ? s.weightGrams + " g" : "—"}</span></div>
+              <div>Object (min–max): <span class="text-slate-200">${fmtObjRange(getSummaryMetrics(s).minObj, getSummaryMetrics(s).maxObj)}</span></div>
+              <div>Fact-check: ${verifBadge(s)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      compareBody.innerHTML = `<div class="flex gap-4 overflow-x-auto pb-2">${cols}</div>`;
+      compareModal.classList.remove("hidden");
+    });
+  }
+
+  if (btnCloseCompare && compareModal) {
+    btnCloseCompare.addEventListener("click", () => compareModal.classList.add("hidden"));
+  }
+
+  const downloadFile = (filename, content, mime) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const btnExportJson = document.getElementById("btnExportJson");
+  if (btnExportJson) {
+    btnExportJson.addEventListener("click", () => {
+      const rows = SCANNERS.map(s => { const vm = getScannerMatches(s); return vm ? { ...s, modes: vm } : null; }).filter(Boolean);
+      downloadFile("scanners-specmatrix.json", JSON.stringify(rows, null, 2), "application/json");
+    });
+  }
+
+  const btnExportCsv = document.getElementById("btnExportCsv");
+  if (btnExportCsv) {
+    btnExportCsv.addEventListener("click", () => {
+      const cell = v => { if (v === null || v === undefined) return ""; const t = String(v); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+      const headers = ["Brand","Model","Status","Year","Fact_check","Price_USD","Price_EUR","macOS","Standalone","Weight_g","Mode","Light_source","Laser_lines","Accuracy_mm","Volumetric_base_mm","Volumetric_drift_mm_per_m","Min_point_spacing_mm","Max_points_per_s","Max_fps","Work_dist_min_mm","Work_dist_max_mm","H_FOV_deg","V_FOV_deg","FOV_source","Published_areas_WxH_at_D","Min_object_mm_cube_edge","Max_object_mm_cube_edge_software","Depth_of_field_mm","Measurement_resolution_mm","Mesh_resolution_mm","Controls","RGB_camera_resolution","Mode_notes"];
+      const lines = [headers.join(",")];
+      for (const s of SCANNERS) {
+        const vm = getScannerMatches(s);
+        if (!vm) continue;
+        for (const md of vm) {
+          lines.push([s.brand, s.model, s.status, s.year, (s.verification && s.verification.level) || "unverified", s.price_usd, s.price_eur, s.macosSupport, s.standalone_scan, s.weightGrams,
+            md.mode_name, md.light_source, md.laser_lines, md.accuracy_mm, md.volumetric_base_mm, md.volumetric_drift_mm_m, md.min_point_spacing_mm, md.max_point_rate_pts_s, md.max_fps,
+            md.min_work_dist_mm, md.max_work_dist_mm, md.h_fov_deg, md.v_fov_deg, md.fov_source, fmtAreasPlain(md), md.min_obj_mm, md.max_obj_mm,
+            s.depthOfFieldMm, s.measurementResolutionMm, s.meshResolutionMm, s.controls, s.rgbCameraResolution, md.note].map(cell).join(","));
+        }
+      }
+      downloadFile("scanners-specmatrix-modes.csv", "\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    });
+  }
+
+  // Synchronized Top & Bottom Horizontal Scrollbars + Dynamic Column Scaling
+  const topScroll = document.getElementById("topScrollBar");
+  const bottomScroll = document.getElementById("bottomScrollBar");
+  const topSpacer = document.getElementById("topScrollSpacer");
+  const tableEl = document.getElementById("scannerTable");
+  const tableWrap = document.getElementById("tableWrapper");
+
+  const syncScrollMetrics = () => {
+    if (!topScroll || !bottomScroll || !topSpacer || !tableEl) return;
+    const scrollW = Math.max(tableEl.scrollWidth, bottomScroll.scrollWidth);
+    topSpacer.style.width = `${scrollW}px`;
+    const hasOverflow = scrollW > bottomScroll.clientWidth + 1;
+    topScroll.classList.toggle("hidden", !hasOverflow);
+  };
+
+  let syncingFromTop = false;
+  let syncingFromBottom = false;
+
+  if (topScroll && bottomScroll) {
+    topScroll.addEventListener("scroll", () => {
+      if (syncingFromBottom) return;
+      syncingFromTop = true;
+      bottomScroll.scrollLeft = topScroll.scrollLeft;
+      syncingFromTop = false;
+    });
+    bottomScroll.addEventListener("scroll", () => {
+      if (syncingFromTop) return;
+      syncingFromBottom = true;
+      topScroll.scrollLeft = bottomScroll.scrollLeft;
+      syncingFromBottom = false;
+    });
+  }
+
+  const updateColumnWidths = () => {
+    if (!tableEl || !tableWrap) return;
+    const cols = [...tableEl.querySelectorAll("colgroup col[data-base-w]")];
+    if (!cols.length) return;
+    const baseTotal = cols.reduce((acc, c) => acc + Number(c.dataset.baseW || 100), 0);
+    const availW = tableWrap.clientWidth || 1724;
+    const targetW = Math.max(baseTotal, availW);
+    const scale = targetW / baseTotal;
+    tableEl.style.width = `${targetW}px`;
+    tableEl.style.minWidth = `${targetW}px`;
+    cols.forEach(c => {
+      const w = Math.round(Number(c.dataset.baseW) * scale);
+      c.style.width = `${w}px`;
+    });
+    syncScrollMetrics();
+  };
+
+  if (typeof ResizeObserver !== "undefined" && tableWrap) {
+    const ro = new ResizeObserver(() => updateColumnWidths());
+    ro.observe(tableWrap);
+  }
+  window.addEventListener("resize", updateColumnWidths);
+
+  // Modal UX: Esc + backdrop click close
+  const modalIds = ["changelogModal", "compareModal"];
+  modalIds.forEach(id => {
+    const m = document.getElementById(id);
+    if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") modalIds.forEach(id => { const m = document.getElementById(id); if (m) m.classList.add("hidden"); });
+  });
+  const btnClear = document.getElementById("btnClearCompare");
+  if (btnClear) btnClear.addEventListener("click", () => { state.compareIds.clear(); renderApp(); });
+
+  // Sticky sidebar offset follows the real header height
+  const hdr = document.querySelector("header");
+  const setHdr = () => { if (hdr) document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); };
+  setHdr();
+  window.addEventListener("resize", setHdr);
+  if (typeof ResizeObserver !== "undefined" && hdr) new ResizeObserver(setHdr).observe(hdr);
+
+  syncUiFromState();
+  bindRowExpandDelegation();
+  renderApp();
+  updateColumnWidths();
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
+else initApp();
+</script>
+</body>
+</html>
