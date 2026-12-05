@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Scanner SpecMatrix v3.5.24 — Multidimensional Commercial 3D Scanner Database</title>
+  <title>3D Scanner SpecMatrix v3.5.90 — Multidimensional Commercial 3D Scanner Database</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +55,7 @@
     }
     @media (min-width: 1024px) {
       #filterSidebar { position: sticky; top: var(--hdr-h, 65px); height: calc(100vh - var(--hdr-h, 65px)); overflow-y: auto; }
+      #btnFilterToggle { position: sticky; top: var(--hdr-h, 65px); height: calc(100vh - var(--hdr-h, 65px)); align-self: flex-start; }
     }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #090D16; }
@@ -72,6 +73,7 @@
       padding-left: 12px !important;
       padding-right: 12px !important;
     }
+    html.resizing, html.resizing * { cursor: nwse-resize !important; }
   </style>
 </head>
 <body class="min-h-screen w-full flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -93,11 +95,11 @@
             <button id="btnOpenChangelog" title="View Version History & Changelog"
               class="chip-nowrap gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              v3.5.24
-              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.5.24)</span>
+              v3.5.90
+              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.5.90)</span>
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database by <a href="https://github.com/St0RM53" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">St0RM53</a>, 2026-12-05</p>
         </div>
       </div>
 
@@ -141,7 +143,7 @@
         </button>
 
         <button id="btnCompareSelected" disabled class="chip-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-500 text-white transition">
-          Compare (<span id="compareBadgeCount" class="mono mx-0.5">0</span>/4)
+          Compare (<span id="compareBadgeCount">0</span>/10)
         </button>
 
         <button id="btnClearCompare" disabled title="Clear compare selection" class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 disabled:text-slate-600 text-slate-200 border border-slate-700 transition">Clear</button>
@@ -153,6 +155,12 @@
         <button id="btnExportCsv" class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">
           CSV
         </button>
+
+        <a href="https://github.com/St0RM53/3D-Scanner-SpecMatrix/issues" target="_blank" rel="noopener noreferrer" title="Report a problem — open an issue on GitHub"
+          class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition">⚠️</a>
+
+        <a href="https://github.com/St0RM53/3D-Scanner-SpecMatrix" target="_blank" rel="noopener noreferrer" title="Homepage — GitHub repository"
+          class="chip-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">🏠</a>
       </div>
     </div>
   </header>
@@ -161,7 +169,7 @@
   <div class="flex-1 w-full flex flex-col lg:flex-row">
 
     <!-- Left Multidimensional Filter Sidebar -->
-    <aside id="filterSidebar" class="w-full lg:w-[360px] xl:w-[385px] shrink-0 bg-[#0F1522] border-b lg:border-b-0 lg:border-r border-slate-800 p-4 space-y-4">
+    <aside id="filterSidebar" class="w-full lg:w-[360px] xl:w-[385px] shrink-0 bg-[#0F1522] border-b lg:border-b-0 border-slate-800 p-4 space-y-4">
       
       <!-- Keyword Search -->
       <div>
@@ -193,24 +201,24 @@
         <div>
           <div class="grid grid-cols-2 grid-rows-3 grid-flow-col gap-1.5" id="lightSourceCheckboxes">
             <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
-              <input type="checkbox" class="f-light accent-blue-500" value="Blue Laser" />
-              <span class="text-blue-300 font-medium truncate">Blue Laser</span>
+              <input type="checkbox" class="f-light accent-blue-600" value="Blue Laser" />
+              <span class="text-blue-500 font-medium truncate">Blue Laser</span>
             </label>
             <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
-              <input type="checkbox" class="f-light accent-rose-500" value="IR Laser" />
+              <input type="checkbox" class="f-light accent-rose-400" value="IR Laser" />
               <span class="text-rose-300 font-medium truncate">IR Laser</span>
             </label>
             <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
-              <input type="checkbox" class="f-light accent-red-500" value="Red Laser" />
-              <span class="text-red-300 font-medium truncate">Red Laser</span>
+              <input type="checkbox" class="f-light accent-red-600" value="Red Laser" />
+              <span class="text-red-500 font-medium truncate">Red Laser</span>
             </label>
             <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
-              <input type="checkbox" class="f-light accent-sky-500" value="Blue LED" />
+              <input type="checkbox" class="f-light accent-sky-400" value="Blue LED" />
               <span class="text-sky-300 font-medium truncate">Blue LED</span>
             </label>
             <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
               <input type="checkbox" class="f-light accent-purple-500" value="NIR/IR light" />
-              <span class="text-purple-300 font-medium truncate">NIR / IR light</span>
+              <span class="text-purple-400 font-medium truncate">NIR / IR light</span>
             </label>
             <label class="flex items-center gap-1.5 text-[11px] bg-slate-950 hover:bg-slate-800/80 border border-slate-700/80 px-2 py-1.5 rounded-lg cursor-pointer select-none">
               <input type="checkbox" class="f-light accent-slate-300" value="White LED" />
@@ -273,8 +281,8 @@
         <!-- Min Point Rate & Min FPS -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Point Rate (pts/s)</label>
-            <input type="number" id="fMinPointRate" min="0" step="100000" placeholder="e.g. 1000000"
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Min Point Rate (Mpts/s)</label>
+            <input type="number" id="fMinPointRate" min="0" step="0.1" placeholder="e.g. 1.3"
               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
           </div>
           <div>
@@ -334,7 +342,7 @@
         <div class="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <label id="maxPriceLabel" class="text-[11px] font-medium text-slate-300">Max Price (USD $)</label>
-            <input type="number" id="fMaxPrice" min="100" max="100000" step="100" placeholder="No limit"
+            <input type="number" id="fMaxPrice" min="0" max="100000" step="100" maxlength="7" placeholder="No limit"
               class="w-28 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs mono text-right text-emerald-400 font-bold focus:outline-none focus:border-cyan-500" />
           </div>
           <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
@@ -445,13 +453,34 @@
             <select id="fTrackingMode" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
               <option value="ANY">All</option>
               <option value="Texture">Texture</option>
-              <option value="Feature">Feature</option>
+              <option value="Geometry">Geometry</option>
               <option value="Marker">Marker</option>
+              <option value="Global Marker">Global Marker</option>
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-medium text-slate-300 mb-1">Multi-tracking Support</label>
             <select id="fMultiTracking" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="ANY">All</option>
+              <option value="YES">Yes</option>
+              <option value="NO">No</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Wireless & Outdoor capability -->
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Wireless capable</label>
+            <select id="fWireless" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <option value="ANY">All</option>
+              <option value="YES">Yes</option>
+              <option value="NO">No</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Outdoor capable</label>
+            <select id="fOutdoor" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
               <option value="ANY">All</option>
               <option value="YES">Yes</option>
               <option value="NO">No</option>
@@ -508,8 +537,14 @@
       </div>
     </aside>
 
+    <!-- Slim filter drawer toggle -->
+    <button id="btnFilterToggle" title="Collapse filters"
+      class="hidden lg:flex w-[16px] shrink-0 items-center justify-center bg-[#0F1522] border-l border-slate-800 text-slate-500 hover:text-cyan-300 hover:bg-slate-800 transition">
+      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+
     <!-- Right Full-Width Results Area -->
-    <main class="flex-1 w-full p-4 sm:p-5 min-w-0 space-y-4">
+    <main class="flex-1 w-full py-4 sm:py-5 px-[10px] min-w-0 space-y-4">
       
       <!-- Sort & Active Filter Chips Bar -->
       <div class="w-full flex flex-wrap items-center justify-between gap-3 bg-[#0F1522] border border-slate-800 rounded-xl p-3">
@@ -610,7 +645,7 @@
     <div class="bg-[#0F1522] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
         <div>
-          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.5.24)</h3>
+          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.5.90)</h3>
           <p class="text-xs text-slate-400">Complete schema, dataset coverage, UI responsiveness, and OEM verification audit log</p>
         </div>
         <button id="btnCloseChangelog" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
@@ -618,9 +653,677 @@
         </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.90 (Current)</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Tracking corrections:</strong> M1 Ultra NIR → Geometry / Texture; P1S blue modes → Marker / Global Marker / Geometry; Lizard → Geometry / Texture.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.89</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Tracking audit:</strong> Targets→Marker, Color→Texture; Marker-free resolved to Geometry (M1 Ultra, P1S) and Visual Tracking to Texture (Lizard). 4 atomic methods remain.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.88</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Tracking normalized:</strong> all “Feature” labels replaced with “Geometry”; 13 unique tracking modes remain, and the filter option is now Geometry.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.87</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO/Pro drift:</strong> volumetric drift set to 0.04 mm/m (2× the 0.02 base) where no drift is published.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.86</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>EUR prices:</strong> Rigil Lite €3,479 (EU store, source2); Lizard and POP 3 €554 (USD 599 converted at 1.08163).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.85</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO 2 extras:</strong> RGB resolution 2MP near + 50MP far; Revo Measure added to software (both RAM tiers).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.84</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO 2 FAQ:</strong> readable source6 confirms working distances and capture areas for both RAM tiers.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.83</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO 2 tiers:</strong> duplicated into 16GB/256GB (MSRP $2,299) and 32GB/512GB (MSRP $2,999); EUR converted at 1.08163. Kickstarter FAQ saved (source6, Cloudflare-blocked).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.82</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO 2 tracking:</strong> per-mode tracking set from the Kickstarter feature-comparison table — laser modes Marker/Global Marker; Full-field HD Feature/Marker/Global Marker/Color; VCSEL & Hybrid Feature/Color.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.81</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Toucan hardware fields:</strong> added 48MP RGB, 32GB/256GB, 8-core 2.4GHz + Mali-G52, 2 buttons + scroll wheel, 5.5-inch display, fill lights.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.80</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Toucan:</strong> 2 Blue LED structured-light modes — Near 135×185 @ 200 mm (0.03 mm, 49.6°×37.3°), Far 1000×750 @ 1000 mm (0.10 mm, 53.1°×41.1°); sources saved as source4/5.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.79</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Combo+ sources:</strong> verification source paths now point to the Combo+ source3 copies (brochure + VisionMiner).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.78</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>FreeScan brochure checked:</strong> fine mode WD 200 mm confirmed; no separate fine-mode capture area/FOV is published (laser max FOV 520×510). Sources saved as source3.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.77</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO 2 AVIF OCR:</strong> cross-checked the spec table image — dimensions 210×54×129 mm, 6 modes, 960 g, 32GB/512GB; controls/connectivity/USB clarified.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.76</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO 2:</strong> dimensions corrected to 210×54×129 mm and expanded to 6 modes (34 cross / 15 parallel / single line / Full-field HD / VCSEL Rapid / Hybrid HD) from the Kickstarter spec table (source5, OCR).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.75</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Fused point distance backfilled:</strong> `meshResolutionMm` populated from each scanner’s finest `min_point_spacing_mm` (80 scanners); no nulls remain.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.74</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Weight/dimensions resolved:</strong> EinScan SP V2 2.5 kg, 3DeVOK MQ 620 g, Revopoint RANGE 295×41.5×28.2 mm; sources saved as source4.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.73</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Statuses resolved:</strong> POP 3, MINI, RANGE 2 remain Discontinued (Center3DPrint); EinScan H and HX set Active (official OEM pages live, no discontinued label).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.72</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Min Point Rate filter:</strong> now in Mpts/s with 0.1 steps (e.g. 1.3 = 1,300,000 pts/s).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.71</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Outdoor filter:</strong> “Unknown” capability is now treated as “No” (Bambu S1 appears under No, not Yes).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.70</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Subtitle:</strong> now credits <a class="text-cyan-400 hover:underline" href="https://github.com/St0RM53" target="_blank" rel="noopener noreferrer">St0RM53</a> with the build date (2026-12-05).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.69</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>New filters:</strong> Wireless capable (All/Yes/No) and Outdoor capable (All/Yes/No), in a new row under Tracking Mode / Multi-tracking.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.68</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>UI additions:</strong> “Wireless capable” row in USB/Power/Cable; “Volumetric accuracy with scale bar” row in Additional Optical Specs; “Global Marker” option in the Tracking Mode filter.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.67</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>X1 corrections:</strong> 7-line 90 fps and 434×394 @ 400 mm; 7- and 34-line accuracy 0.02 mm; all blue-laser modes 0.02 + 0.04 mm/m (0.03 with scale bar) and 0.05 mm spacing; cable corrected to 4.5 m USB 3.0 Type-C/Type-A.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.66</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>X1 single-line lux resolved:</strong> 100k per the spec table; the feature copy’s “<50k” is noted but not treated as an open conflict.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.65</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Sermoon X1 rebuilt from the clear spec table:</strong> 4 modes (single / 7-line / 34-line / NIR) with per-mode accuracy, volumetric, rate, fps, WD, capture area, FOV and lux; fill lights and calibration corrected; source saved as source7.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.64</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>P1S fill lights corrected:</strong> 8 white LEDs (RGB colour), 8 blue LEDs (blue-laser marker recognition), 4 infrared LEDs (IR mode).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.63</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>P1S FOV recalculated:</strong> single 48.9° (1-D), 7-line 34.7°×43.6°, 34-line 48.9°×40.0°, NIR 52.0°×39.9° — derived from the corrected capture areas.</li>
+            <li><strong>Rule added:</strong> capture-area/working-distance changes require recalculating FOV and re-checking every field of that scanner.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.62</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Fill lights in UI:</strong> the Additional Optical Specs card now shows the supplemental/fill-light information from the database.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.61</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>P1S missing specs filled:</strong> fill lights (12 blue + 12 white LEDs; 8 white colour), 6-inch touchscreen, PD3.0, work modes, OS/GPU/FPGA, operating temperature, and standalone/PC scan rates.</li>
+            <li><strong>Rules added:</strong> “Color Mapping: Yes” + colour supplemental light ⇒ RGB camera; unclear table rows must be recorded, not dropped; capture supplemental/fill lights.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.60</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>P1S capture areas / object size:</strong> 7-line 100×128 @ 160 mm, 34-line 500×400 @ 550 mm, single line 500 @ 550 mm; min object 5 mm for laser modes and 150 mm for NIR; outdoor note records 80k with filter / 50k without.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.59</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Sermoon P1S re-check (OCR spec table):</strong> 7/34/NIR accuracy 0.075 mm (0.075+0.1), 7/34 fps 30, min object 150 mm, 34-line capture areas corrected, 16GB RAM + Qualcomm 8-core, 6-inch touchscreen, tracking per mode. Image saved as source6.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.58</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Sermoon S1 re-check:</strong> 7-line and 34-line accuracy corrected to 0.075 mm (0.075+0.1), 7-line WD 150–400 mm, 34-line 90 fps, NIR 170–1200 mm with all four capture areas, tracking set to Marker / Global Marker. Source saved as source8.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.57</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Full 82-scanner lux audit:</strong> per-mode outdoor limits added for Raptor Pro Max (100/50/30k), RaptorX (100/50/30k), Sermoon S1 (100/50/100/30k) and POP 4 (50/50/100k). All 82 models’ saved sources were text-extracted (OCR where needed) and checked.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.56</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Per-mode lux audit:</strong> backfilled mode-specific outdoor limits for Raptor Pro (50/100/30k), Pika (110/80k), Sermoon P1 (100/50/100/30k), P1S (110/80/80/80k), X1 (100/50k), EINSTAR 2 and Rockit (110/70k).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.55</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Calibration label:</strong> summary card now reads “Calibration: …” instead of showing the bare value.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.54</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Mode table:</strong> new <strong>Outdoor lux</strong> column after Work Dist; FOV Derivation narrowed by 150px (642→492px); redundant Outdoor line removed from the summary card.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.53</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Per-mode outdoor lux:</strong> every optical mode now carries <code>outdoorLux</code> (151 modes); M1 Ultra uses 110k/110k/100k/80k. Drawer and compare show the per-mode values.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.52</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>MIRACO Plus:</strong> split into Near (28×53 @ 100 mm, 40×30°) and Far (975×775 @ 1000 mm, 56×42°) modes; 32GB/256GB onboard, 2 buttons, outdoor 20,000 lux.</li>
+            <li><strong>RANGE 3 Pro:</strong> re-checked against the global OEM page — VCSEL/laser split confirmed.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.51</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Ferret SE:</strong> <code>min_obj_mm</code> confirmed at 50 mm (the page’s 150 mm minimum is a documentation error); max object set to 2000 mm; USD 299.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.50</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Bambu Lab S1:</strong> <code>outdoorLux</code> set to <code>"Unknown"</code> — new scanner with incomplete documentation; drawer and compare display it as Unknown.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.49</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Outdoor capability:</strong> <code>outdoorLux</code> now accepts <code>"No"</code> for scanners that cannot scan outdoors (Bambu S1, MINI 2); drawer and compare matrix display it correctly.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.48</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Outdoor lux default:</strong> 20,000 lux (open shade) applied to Lizard, Ferret SE, RANGE 2, EinScan Libre, iReal M3 and THREE — all state outdoor use but publish no lux figure.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.47</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>RaptorX:</strong> NIR accuracy confirmed at 0.05 mm from the Creality EU store; 0.1 mm reseller figure rejected.</li>
+            <li><strong>RANGE 2:</strong> accuracy set to 0.1 mm (single-frame precision); 0.3 mm stored as volumetric base; dimensions normalised to 240x46x43 mm; unsupported outdoor lux cleared.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.46</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Red Laser colour:</strong> filter label and badge changed to red-600 (<code>#DC2626</code>) so it stands apart from the IR Laser rose.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.45</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Report problem button:</strong> ⚠️ left of the homepage button opens the repository’s issue tracker.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.44</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Homepage button:</strong> 🏠 right of CSV opens the GitHub repository in a new tab.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.43</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Filter toggle bar:</strong> widened by 2px (14px → 16px).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.42</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Results padding:</strong> left and right padding reduced to 10px.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.41</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Filter bar height:</strong> the toggle bar now matches the sticky filter column height instead of stretching the full page.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.40</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Filter drawer:</strong> a slim bar on the right edge of the filter column collapses and expands it on desktop.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.39</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Max Price input cap:</strong> limited to 7 characters.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.38</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Max Price manual entry fixed:</strong> only an empty field or 0 resets to “No limit”; intermediate keystrokes such as 5 or 50 are kept while typing.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.37</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Filter copy fix:</strong> the empty-filter message no longer claims a $20,000 cap.</li>
+            <li><strong>Max Price spinner:</strong> decreasing below 100 now returns the field to “No limit” (empty).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.36</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Terminology:</strong> GPU class label standardised to “Discrete GPU” throughout the app and changelog.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.35</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>More evaluated rows:</strong> RGB camera and resolution, multi-tracking, minimum object size, optical-mode count, dimensions (bounding-box volume), CUDA requirement, standalone scan and wireless support now get best/worst highlighting.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.34</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare selection persistence:</strong> ticked scanners are stored in <code>localStorage</code> and restored on refresh; Reset All and Clear remove them.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.33</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Adaptive initial width:</strong> the compare window opens at <code>290px × n + 180px</code> (n = scanners compared), clamped to 760–2280px.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.32</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Centred resize tracking:</strong> the window stays centred and the pointer displacement is doubled, so the bottom-right corner still follows the cursor 1:1.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.31</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Resize anchoring fixed:</strong> the panel is pinned by its top-left corner while dragging, so the bottom-right grip tracks the cursor 1:1 instead of moving at half speed because the window stays centred.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.30</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Resize cursor continuity:</strong> the native cursor stays visible as a diagonal resize icon for the whole drag instead of being hidden, so it never jumps to a different position on release.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.29</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare corner rendering:</strong> the scrolling area is inset from the panel border so the vertical scrollbar no longer overdraws the rounded bottom-right corner.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.28</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Resize grip placement:</strong> moved outside the compare-window border so the table scrollbar no longer covers the bottom-right corner.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.27</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Resize cursor lock:</strong> the native cursor is hidden while dragging and a grip stays pinned to the bottom-right corner; pointer capture keeps the drag alive until release.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.26</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window close behaviour:</strong> clicking the backdrop no longer closes it — use the top-right close button (Esc still works). Prevents accidental closure when releasing the mouse outside after resizing.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.25</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-03</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Full comparison matrix:</strong> 55 technical parameters across pricing, scanning hardware, accuracy, speed, physical, compute and verification.</li>
+            <li><strong>Best/worst highlighting:</strong> ▲ best and ▼ weakest per numeric row, cyan evaluated row titles, and per-scanner best-in-row counts.</li>
+            <li><strong>Depth of field &amp; min work distance:</strong> highest DoF and lowest minimum working distance are now highlighted.</li>
+            <li><strong>Resizable window:</strong> drag the bottom-right corner; compare up to 10 scanners.</li>
+          </ul>
+        </div>
+
         <div class="rounded-xl bg-violet-500/10 border border-violet-500/40 p-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-violet-300 text-sm">Version v3.5.24 (Current)</span>
+            <span class="font-mono font-bold text-violet-300 text-sm">Version v3.5.24</span>
             <span class="font-mono text-[11px] text-slate-400">2026-12-03</span>
           </div>
           <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
@@ -957,7 +1660,7 @@
             <li><strong>Dual Currency Support (USD &amp; EUR):</strong> Added <code>price_usd</code> and <code>price_eur</code> across all 78 scanners, a live header currency switcher (<code>USD ($)</code> / <code>EUR (€)</code> / <code>Both</code>), and dynamic currency-aware Max Price filtering. Updated <strong>Bambu Lab S1</strong> to official launch pricing (<strong>$1,699 USD / €1,699 EUR</strong>).</li>
             <li><strong>Multi-Select Light Source Filter with <code>Any (OR)</code> / <code>All (AND)</code>:</strong> Filter simultaneously across 7 light sources (e.g. check <em>Blue Laser</em> + <em>NIR Structured Light</em> with <em>All (AND)</em> to isolate hybrid scanners).</li>
             <li><strong>OS, macOS &amp; Standalone Post-Processing Distinction:</strong> Added explicit macOS support badges/filters and separated <em>On-Device Standalone Scanning</em> from <em>Host PC/Mac Post-Processing &amp; CAD Export</em>.</li>
-            <li><strong>Nuanced GPU / CUDA Architecture Categories:</strong> Replaced binary CUDA flag with <em>NVIDIA CUDA Required (No AMD/Intel)</em>, <em>Dedicated GPU Recommended (NVIDIA / AMD / Apple Silicon)</em>, and <em>Integrated GPU / CPU Sufficient</em>.</li>
+            <li><strong>Nuanced GPU / CUDA Architecture Categories:</strong> Replaced binary CUDA flag with <em>NVIDIA CUDA Required (No AMD/Intel)</em>, <em>Discrete GPU Recommended (NVIDIA / AMD / Apple Silicon)</em>, and <em>Integrated GPU / CPU Sufficient</em>.</li>
             <li><strong>USB Interface, Power Supply &amp; Cable Length Specs:</strong> Added <code>usb_interface</code>, <code>power_supply</code>, <code>cable_length_m</code>, and <code>cable_notes</code> with Power Architecture &amp; Min Cable Length filters.</li>
             <li><strong>Creaform Lineup &amp; 78 Scanners Total:</strong> Added <strong>Creaform Peel 2 / 2.CAD</strong>, <strong>Peel 3 / 3.CAD</strong>, <strong>HandySCAN 3D SILVER Series</strong>, plus an optional toggle for <strong>Industrial Reference Scanners &gt; $20,000</strong> (<em>HandySCAN BLACK+ Elite</em>, <em>Go!SCAN SPARK</em>, <em>Artec Leo</em>, <em>EinScan Libre</em>).</li>
           </ul>
@@ -991,23 +1694,26 @@
 
   <!-- Side-by-Side Comparison Modal -->
   <div id="compareModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#0F1522] border border-slate-700 rounded-2xl max-w-7xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+    <div id="comparePanel" class="relative bg-[#0F1522] border border-slate-700 rounded-2xl max-w-[2280px] w-full max-h-[90vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
         <div>
           <h3 class="text-base font-bold text-white">Side-by-Side Scanner & Optical Mode Comparison</h3>
-          <p class="text-xs text-slate-400">Comparing USD/EUR pricing, OS/macOS, GPU/CUDA, USB/power/cable length, and all optical modes</p>
+          <p class="text-xs text-slate-400">Full technical matrix — pricing, physical, compute, optics, accuracy, speed, coverage and verification. ▲ best in row · ▼ weakest</p>
         </div>
         <button id="btnCloseCompare" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="compareBody" class="p-5 overflow-auto flex-1"></div>
+      <div id="compareBody" class="p-5 m-2 overflow-auto flex-1"></div>
+      <div id="compareResize" title="Drag to resize" class="absolute -bottom-2.5 -right-2.5 w-5 h-5 cursor-nwse-resize touch-none text-slate-400 hover:text-cyan-300 drop-shadow">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M10 15L15 10M14 16L16 14"/></svg>
+      </div>
     </div>
   </div>
 
 <script type="module">
 /**
- * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.5.24) — fact-check status tracked per scanner (verification.level)
+ * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.5.90) — fact-check status tracked per scanner (verification.level)
  * Includes dual currency (price_usd, price_eur), macOS support, standalone vs host post-processing,
  * nuanced GPU acceleration requirement, USB/power/cable length, and multi-software arrays.
  */
@@ -1078,6 +1784,8 @@ const state = {
   standalone: "ANY",
   trackingMode: "ANY",
   multiTracking: "ANY",
+  wirelessFilter: "ANY",
+  outdoorFilter: "ANY",
   statuses: new Set(["Active", "Announced", "Discontinued"]),
   forms: new Set(["Handheld", "Standalone Handheld", "Desktop Turntable"]),
   brands: new Set(ALL_BRANDS),
@@ -1086,6 +1794,19 @@ const state = {
   expandedIds: new Set(),
   compareIds: new Set()
 };
+
+const CMP_STORAGE_KEY = "specmatrix.compareIds";
+function saveCompareIds() {
+  try { localStorage.setItem(CMP_STORAGE_KEY, JSON.stringify([...state.compareIds])); } catch {}
+}
+function loadCompareIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CMP_STORAGE_KEY) || "[]");
+    if (!Array.isArray(raw)) return;
+    const valid = new Set(SCANNERS.map(s => s.id));
+    state.compareIds = new Set(raw.filter(id => valid.has(id)));
+  } catch {}
+}
 
 const SORT_DEFAULT_DIR = {
   featured: "desc", brand: "asc", price: "asc", os: "desc", software: "asc",
@@ -1192,6 +1913,19 @@ function applyLightModeUi() {
   });
 }
 function fmtCable(s, sp = "") { return s.cable_length_m == null ? "n/s" : s.cable_length_m > 0 ? s.cable_length_m + "m" : "Wireless"; }
+function outdoorValues(s) {
+  const vals = (s.modes || []).map(m => m.outdoorLux).filter(v => v !== undefined);
+  return [...new Set(vals)];
+}
+function fmtOutdoor(v) {
+  if (v === "No" || v === "Unknown") return v;
+  if (typeof v === "number") return `${fmtNum(v)}lux`;
+  return "—";
+}
+function fmtOutdoorList(s) {
+  const vals = outdoorValues(s);
+  return vals.length ? vals.map(fmtOutdoor).join(", ") : "—";
+}
 function fmtMm(v) { return (v === null || v === undefined) ? "—" : `${+Number(v).toFixed(3)}mm`; }
 // Object range = cube edge in mm. min = mode/optics limit, max = software/vendor limit (null = not specified, "n/s").
 function fmtObjRange(minV, maxV) {
@@ -1270,11 +2004,11 @@ function fmtPricePlain(s) {
 }
 
 function lightBadgeClass(src) {
-  if (src.includes("Blue Laser")) return "bg-blue-500/15 text-blue-300 border-blue-500/40";
-  if (src.includes("Red Laser")) return "bg-red-500/15 text-red-300 border-red-500/40";
-  if (src.includes("IR Laser")) return "bg-rose-500/15 text-rose-300 border-rose-500/40";
-  if (src.includes("Blue LED")) return "bg-sky-500/15 text-sky-300 border-sky-500/40";
-  if (src.includes("White LED")) return "bg-slate-200/15 text-slate-200 border-slate-400/40";
+  if (src.includes("Blue Laser")) return "bg-blue-600/15 text-blue-400 border-blue-600/40";
+  if (src.includes("Red Laser")) return "bg-red-600/15 text-red-400 border-red-600/40";
+  if (src.includes("IR Laser")) return "bg-rose-400/15 text-rose-200 border-rose-400/40";
+  if (src.includes("Blue LED")) return "bg-sky-400/15 text-sky-200 border-sky-400/40";
+  if (src.includes("White LED")) return "bg-slate-300/15 text-slate-100 border-slate-30/40";
   return "bg-purple-500/15 text-purple-300 border-purple-500/40";
 }
 
@@ -1328,6 +2062,12 @@ function getScannerMatches(scanner) {
   if (!state.forms.has(scanner.formFactor)) return null;
   if (state.lidarToF === "YES" && !scanner.lidarToF) return null;
   if (state.lidarToF === "NO" && scanner.lidarToF) return null;
+  if (state.wirelessFilter === "YES" && !scanner.wirelessCapable) return null;
+  if (state.wirelessFilter === "NO" && scanner.wirelessCapable) return null;
+  const outdoorNumeric = typeof scanner.outdoorLux === "number" && scanner.outdoorLux > 0;
+  const outdoorNo = scanner.outdoorLux === "No" || scanner.outdoorLux === "Unknown";
+  if (state.outdoorFilter === "YES" && !outdoorNumeric) return null;
+  if (state.outdoorFilter === "NO" && !outdoorNo) return null;
   if (state.singleLine === "NO" && (scanner.modes || []).some(m => m.single_line_deep_hole)) return null;
   if (state.singleLine === "YES" && !(scanner.modes || []).some(m => m.single_line_deep_hole)) return null;
   const vlevel = (scanner.verification && scanner.verification.level) || "unverified";
@@ -1478,6 +2218,8 @@ function countActiveFilters() {
   if (state.standalone !== "ANY") c++;
   if (state.trackingMode !== "ANY") c++;
   if (state.multiTracking !== "ANY") c++;
+  if (state.wirelessFilter !== "ANY") c++;
+  if (state.outdoorFilter !== "ANY") c++;
   if (state.statuses.size < 3) c++;
   if (state.forms.size < 3) c++;
   if (state.brands.size < ALL_BRANDS.length) c++;
@@ -1545,11 +2287,13 @@ function renderActiveChips() {
   if (state.standalone !== "ANY") chips.push(`Standalone: ${state.standalone}`);
   if (state.trackingMode !== "ANY") chips.push(`Tracking: ${state.trackingMode}`);
   if (state.multiTracking !== "ANY") chips.push(`Multi-tracking: ${state.multiTracking === "YES" ? "Yes" : "No"}`);
+  if (state.wirelessFilter !== "ANY") chips.push(`Wireless: ${state.wirelessFilter === "YES" ? "Yes" : "No"}`);
+  if (state.outdoorFilter !== "ANY") chips.push(`Outdoor: ${state.outdoorFilter === "YES" ? "Yes" : "No"}`);
   if (state.brands.size < ALL_BRANDS.length) chips.push(`Brands: ${state.brands.size}/${ALL_BRANDS.length}`);
 
   const el = document.getElementById("activeChips");
   if (chips.length === 0) {
-    el.innerHTML = `<span class="text-xs text-slate-400">Showing all scanners &le; $20,000 USD (${state.currency} pricing active). Click any row to inspect optical modes, USB/power/cables, and post-processing requirements.</span>`;
+    el.innerHTML = `<span class="text-xs text-slate-400">Showing all scanners. Click any row to inspect optical modes, USB/power/cables, and post-processing requirements.</span>`;
   } else {
     el.innerHTML = chips.map(c =>
       `<span class="chip-nowrap px-2 py-0.5 rounded-md text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">${esc(c)}</span>`
@@ -1730,13 +2474,14 @@ function renderApp() {
                   <div class="font-semibold text-white mt-1">${esc(s.usb_interface)}</div>
                   <div class="text-[11px] text-slate-300 mt-1">Power: <span class="text-emerald-300">${esc(s.power_supply)}</span></div>
                   <div class="text-[11px] text-slate-400 mt-1">Cable: <span class="mono text-cyan-300 font-bold">${fmtCable(s, " ")}</span> — ${esc(s.cable_notes)}</div>
+                  <div class="text-[11px] text-slate-300 mt-1">Wireless capable: <span class="text-white">${s.wirelessCapable ? "Yes" : "No"}</span></div>
                 </div>
 
                 <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
-                  <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Physical, Calibration & Dual Price</div>
+                  <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Physical, Calibration & Price</div>
                   <div class="font-semibold text-white mt-1">USD: <span class="mono text-emerald-400">${s.price_usd ? "$" + fmtNum(s.price_usd) : "TBA"}</span> • EUR: <span class="mono text-sky-400">${s.price_eur ? "€" + fmtNum(s.price_eur) : "TBA"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Weight: <span class="mono text-white">${s.weightGrams ? s.weightGrams + "g" : "—"}</span> (${s.dimensionsMm ? esc(s.dimensionsMm) : "—"})</div>
-                  <div class="text-[11px] text-slate-400 mt-1">Outdoor: <span class="mono">${s.outdoorLux ? fmtNum(s.outdoorLux) + " lux" : "—"}</span> • ${esc(s.calibrationType)}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Calibration: <span class="text-slate-200">${esc(s.calibrationType)}</span></div>
                 </div>
 
                 <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
@@ -1744,8 +2489,10 @@ function renderApp() {
                   <div class="text-[11px] text-slate-300 mt-1">Depth of field: <span class="mono text-white">${dofValues(s).length ? dofValues(s).map(v => fmtNum(v) + "mm").join(", ") : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Measurement res.: <span class="mono text-white">${s.measurementResolutionMm == null ? "—" : fmtNum(s.measurementResolutionMm) + "mm"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Fused point dist.: <span class="mono text-white">${s.meshResolutionMm == null ? "—" : fmtNum(s.meshResolutionMm) + "mm"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Volumetric accuracy with scale bar: <span class="mono text-white">${s.volumetricScaleBarMm ? esc(s.volumetricScaleBarMm) : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Controls: <span class="text-white">${s.controls ? esc(s.controls) : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">RGB / colour res.: <span class="text-white">${s.rgbCameraResolution ? esc(s.rgbCameraResolution) : "—"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Fill lights: <span class="text-white">${s.fillLights ? esc(s.fillLights) : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Multi-tracking: <span class="text-white">${s.multiTrackingSupported ? "Yes" : "No"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Onboard: <span class="text-white">${s.onboardRamGb ? s.onboardRamGb + "GB RAM" : "—"}${s.onboardStorageGb ? " • " + (s.onboardStorageGb >= 1024 ? (s.onboardStorageGb / 1024) + "TB" : s.onboardStorageGb + "GB") + " storage" : ""}${s.processor ? " • " + esc(s.processor) : ""}</span></div>
                 </div>
@@ -1768,8 +2515,9 @@ function renderApp() {
                       <th class="py-2 px-2 text-right">Point Rate</th>
                       <th class="py-2 px-2 text-right">FPS</th>
                       <th class="py-2 px-2 text-right">Work Dist</th>
+                      <th class="py-2 px-2 text-right">Outdoor lux</th>
 <th class="py-2 px-2 text-right min-w-[145px]">H-FOV &times; V-FOV</th>
-                      <th class="py-2 px-2">FOV Derivation</th>
+                      <th class="py-2 px-2 w-[492px]">FOV Derivation</th>
                       <th class="py-2 px-2 text-right min-w-[160px]">Scanning Area(s)</th>
                       <th class="py-2 px-2 text-right min-w-[80px]" title="Mode/optics limit">Min Obj</th>
                       <th class="py-2 px-2 text-right min-w-[80px]" title="Software/vendor limit; n/s = not specified">Max Obj</th>
@@ -1801,8 +2549,9 @@ function renderApp() {
                           <td class="py-2 px-2 text-right mono text-slate-200">${md.max_point_rate_pts_s == null ? "—" : fmtRate(md.max_point_rate_pts_s)}</td>
                           <td class="py-2 px-2 text-right mono text-slate-200">${md.max_fps == null ? "—" : md.max_fps + " fps"}</td>
                           <td class="py-2 px-2 text-right mono text-slate-300">${fmtWD(md)}</td>
+                          <td class="py-2 px-2 text-right mono text-slate-300">${fmtOutdoor(md.outdoorLux)}</td>
                           <td class="py-2 px-2 text-right mono font-bold text-amber-300">${fmtFov(md)}</td>
-                          <td class="py-2 px-2 text-[11px] text-slate-400">${esc(md.fov_source)}${md.note ? `<div class="text-slate-500 mt-0.5">${esc(md.note)}</div>` : ""}</td>
+                          <td class="py-2 px-2 w-[492px] text-[11px] text-slate-400">${esc(md.fov_source)}${md.note ? `<div class="text-slate-500 mt-0.5">${esc(md.note)}</div>` : ""}</td>
                           <td class="py-2 px-2 text-right mono text-[11px] text-slate-300">${fmtAreas(md)}</td>
                           <td class="py-2 px-2 text-right mono text-slate-300">${md.min_obj_mm == null ? "n/s" : fmtNum(md.min_obj_mm) + " mm"}</td>
                           <td class="py-2 px-2 text-right mono text-slate-300">${md.max_obj_mm == null ? "n/s" : fmtNum(md.max_obj_mm) + " mm"}</td>
@@ -1826,15 +2575,16 @@ function renderApp() {
     cb.addEventListener("change", () => {
       const id = cb.dataset.id;
       if (cb.checked) {
-        if (state.compareIds.size >= 4) {
+        if (state.compareIds.size >= 10) {
           cb.checked = false;
-          showToast("Compare is limited to 4 scanners. Untick one first.");
+          showToast("Compare is limited to 10 scanners. Untick one first.");
           return;
         }
         state.compareIds.add(id);
       } else {
         state.compareIds.delete(id);
       }
+      saveCompareIds();
       updateCompareButton();
     });
   });
@@ -1883,7 +2633,7 @@ function updateCompareButton() {
   if (!btn || !countEl) return;
   countEl.textContent = state.compareIds.size;
   btn.disabled = state.compareIds.size < 2;
-  btn.title = btn.disabled ? "Tick 2–4 scanners in the Cmp column to enable comparison" : "Compare selected scanners";
+  btn.title = btn.disabled ? "Tick 2–10 scanners in the Cmp column to enable comparison" : "Compare selected scanners";
   const clr = document.getElementById("btnClearCompare");
   if (clr) clr.disabled = state.compareIds.size === 0;
 }
@@ -1956,13 +2706,25 @@ const initApp = () => {
   bindInput("fSingleLine", v => { state.singleLine = v; });
   bindInput("fMinHFov", v => { state.minHFov = v === "" ? null : Number(v); });
   bindInput("fMinVFov", v => { state.minVFov = v === "" ? null : Number(v); });
-  bindInput("fMinPointRate", v => { state.minPointRate = v === "" ? null : Number(v); });
+  bindInput("fMinPointRate", v => { state.minPointRate = v === "" ? null : Number(v) * 1000000; });
   bindInput("fMinFps", v => { state.minFps = v === "" ? null : Number(v); });
   bindInput("fMaxAccuracy", v => { state.maxAccuracy = v === "" ? null : Number(v); });
   bindInput("fMaxSpacing", v => { state.maxSpacing = v === "" ? null : Number(v); });
   bindInput("fMaxMinObj", v => { state.maxMinObj = v === "" ? null : Number(v); });
   bindInput("fMinMaxObj", v => { state.minMaxObj = v === "" ? null : Number(v); });
-  bindInput("fMaxPrice", v => { state.maxPrice = v === "" ? null : Number(v); });
+  bindInput("fMaxPrice", v => {
+    const el = document.getElementById("fMaxPrice");
+    if (v.length > 7) {
+      v = v.slice(0, 7);
+      if (el) el.value = v;
+    }
+    if (v === "" || v === "0") {
+      state.maxPrice = null;
+      if (v === "0" && el) el.value = "";
+      return;
+    }
+    state.maxPrice = Number(v);
+  });
     bindInput("fGpuReq", v => { state.gpuReq = v; });
   bindInput("fSoftware", v => { state.software = v; });
   bindInput("fPowerType", v => { state.powerType = v; });
@@ -1971,6 +2733,8 @@ const initApp = () => {
   bindInput("fStandalone", v => { state.standalone = v; });
   bindInput("fTrackingMode", v => { state.trackingMode = v; });
   bindInput("fMultiTracking", v => { state.multiTracking = v; });
+  bindInput("fWireless", v => { state.wirelessFilter = v; });
+  bindInput("fOutdoor", v => { state.outdoorFilter = v; });
   bindInput("fSort", v => { state.sort = v; state.sortDir = SORT_DEFAULT_DIR[v] || "asc"; applySortUi(); });
 
   document.querySelectorAll("#scannerTable thead th[data-sort]").forEach(th => {
@@ -2060,6 +2824,8 @@ const fIncludeTba = document.getElementById("fIncludeTba");
     state.standalone = "ANY";
     state.trackingMode = "ANY";
     state.multiTracking = "ANY";
+    state.wirelessFilter = "ANY";
+    state.outdoorFilter = "ANY";
     state.statuses = new Set(["Active", "Announced", "Discontinued"]);
     state.forms = new Set(["Handheld", "Standalone Handheld", "Desktop Turntable"]);
     state.brands = new Set(ALL_BRANDS);
@@ -2068,6 +2834,7 @@ const fIncludeTba = document.getElementById("fIncludeTba");
     state.sort = "featured";
     state.sortDir = "desc";
     state.compareIds.clear();
+    saveCompareIds();
     const so = document.getElementById("fSort"); if (so) so.value = "featured";
     applySortUi();
     applyCurrencyUi();
@@ -2111,41 +2878,194 @@ syncUiFromState();
     btnCompare.addEventListener("click", () => {
       const selected = SCANNERS.filter(s => state.compareIds.has(s.id));
       if (selected.length < 2) return;
-      const cols = selected.map(s => {
-        const bestAcc = Math.min(...s.modes.map(m => m.accuracy_mm ?? 999));
-        const peakRate = Math.max(...s.modes.map(m => m.max_point_rate_pts_s ?? 0));
-        const maxLines = Math.max(...s.modes.map(m => m.laser_lines ?? 0));
-        const maxHFov = Math.max(...s.modes.map(m => m.h_fov_deg ?? 0));
-        return `
-          <div class="min-w-[260px] flex-1 bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2.5 text-xs">
-            <div class="border-b border-slate-800 pb-2">
-              <div class="text-[10px] font-bold uppercase text-cyan-400">${esc(s.brand)}</div>
-              <div class="text-sm font-extrabold text-white">${esc(s.model)}</div>
-              <div class="mono font-bold text-emerald-400 mt-1">${fmtPricePlain(s)}</div>
-            </div>
-            <div><span class="text-slate-400">OS:</span> <span class="text-slate-200">${esc(s.osNotes)}</span></div>
-            <div><span class="text-slate-400">GPU:</span> <span class="text-slate-200">${gpuBadgeHtml(s)}</span></div>
-            <div><span class="text-slate-400">USB / Cable:</span> <span class="text-slate-200">${esc(s.usb_interface)} (${fmtCable(s)})</span></div>
-            <div><span class="text-slate-400">Power:</span> <span class="text-slate-200">${esc(s.power_supply)}</span></div>
-            <div class="pt-2 border-t border-slate-800 space-y-1 mono">
-              <div>Best Acc: <span class="text-cyan-300">${bestAcc < 999 ? bestAcc + " mm" : "—"}</span></div>
-              <div>Peak Rate: <span class="text-slate-200">${peakRate > 0 ? fmtRate(peakRate) : "—"}</span></div>
-              <div>Max Lines: <span class="text-blue-300">${maxLines > 0 ? maxLines + "L" : "—"}</span></div>
-              <div>Max H-FOV: <span class="text-amber-300">${maxHFov > 0 ? maxHFov + "°" : "—"}</span></div>
-              <div>Weight: <span class="text-slate-200">${s.weightGrams ? s.weightGrams + "g" : "—"}</span></div>
-              <div>Object (min–max): <span class="text-slate-200">${fmtObjRange(getSummaryMetrics(s).minObj, getSummaryMetrics(s).maxObj)}</span></div>
-              <div>Fact-check: ${verifBadge(s)}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-      compareBody.innerHTML = `<div class="flex gap-4 overflow-x-auto pb-2">${cols}</div>`;
+
+      const yesNo = v => v ? "✓" : "—";
+      const n = (v, unit = "") => v == null ? "—" : `${fmtNum(v)}${unit}`;
+      const gpuText = s => s.gpuCategory === "CUDA_REQ" ? "CUDA required"
+        : s.gpuCategory === "DEDICATED_GPU" ? "Discrete GPU"
+        : s.gpuCategory === "INTEGRATED_OK" ? "Integrated OK" : "—";
+      const maxOf = (s, key) => {
+        const a = s.modes.map(m => m[key]).filter(v => v != null && isFinite(v));
+        return a.length ? (key === "min_work_dist_mm" ? Math.min(...a) : Math.max(...a)) : null;
+      };
+      const minOf = (s, key) => {
+        const a = s.modes.map(m => m[key]).filter(v => v != null && isFinite(v));
+        return a.length ? Math.min(...a) : null;
+      };
+
+      const groups = [
+        { title: "Pricing & availability", rows: [
+          { label: "Price (USD)", get: s => s.price_usd, dir: "min", fmt: v => v == null ? "TBA" : `$${fmtNum(v)}` },
+          { label: "Price (EUR)", get: s => s.price_eur, dir: "min", fmt: v => v == null ? "TBA" : `€${fmtNum(v)}` },
+          { label: "Status", get: s => s.status },
+          { label: "Year", get: s => s.year },
+          { label: "Form factor", get: s => s.formFactor },
+        ]},
+        { title: "Physical", rows: [
+          { label: "Weight", get: s => s.weightGrams, dir: "min", fmt: v => n(v, "g") },
+          { label: "Dimensions", get: s => s.dimensionsMm, val: s => { const m = /(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)/i.exec(s.dimensionsMm || ""); return m ? +m[1] * +m[2] * +m[3] : null; }, dir: "min", fmt: v => v || "—" },
+          { label: "Cable length", get: s => s.cable_length_m, fmt: v => v == null ? "n/s" : v > 0 ? `${v}m` : "Wireless" },
+          { label: "Power type", get: s => s.power_type },
+          { label: "Power supply", get: s => s.power_supply },
+          { label: "Connectivity", get: s => s.connectivity },
+          { label: "USB interface", get: s => s.usb_interface },
+        ]},
+        { title: "Compute & software", rows: [
+          { label: "Software", get: s => (s.software || []).join(", ") },
+          { label: "macOS", get: s => s.macosSupport, fmt: yesNo },
+          { label: "Windows", get: s => s.windowsSupport, fmt: yesNo },
+          { label: "Linux", get: s => s.linuxSupport, fmt: yesNo },
+          { label: "iOS", get: s => s.iosSupport, fmt: yesNo },
+          { label: "Android", get: s => s.androidSupport, fmt: yesNo },
+          { label: "CUDA requirement", get: gpuText, val: s => s.gpuCategory === "CUDA_REQ" ? 0 : s.gpuCategory === "DEDICATED_GPU" ? 1 : s.gpuCategory === "INTEGRATED_OK" ? 2 : null, dir: "max", fmt: v => v || "—" },
+          { label: "GPU notes", get: s => s.gpuNotes },
+          { label: "Standalone scan", get: s => s.standalone_scan, val: s => s.standalone_scan ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "Wireless capable", get: s => s.wirelessCapable, val: s => s.wirelessCapable ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "Post-processing host", get: s => s.post_processing_host },
+          { label: "Onboard RAM", get: s => s.onboardRamGb, dir: "max", fmt: v => n(v, "GB") },
+          { label: "Onboard storage", get: s => s.onboardStorageGb, dir: "max", fmt: v => n(v, "GB") },
+          { label: "Processor", get: s => s.processor },
+        ]},
+        { title: "Scanning hardware", rows: [
+          { label: "RGB camera", get: s => s.rgbCamera, val: s => s.rgbCamera ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "RGB resolution", get: s => s.rgbCameraResolution, val: s => { const m = /([\d.]+)\s*MP/i.exec(s.rgbCameraResolution || ""); return m ? parseFloat(m[1]) : null; }, dir: "max", fmt: v => v || "—" },
+          { label: "Light sources", get: s => [...new Set(s.modes.map(m => m.light_source).filter(Boolean))].sort().join(", ") },
+          { label: "Max laser lines", get: s => maxOf(s, "laser_lines"), dir: "max", fmt: v => n(v, "L") },
+          { label: "LiDAR ToF", get: s => s.lidarToF, fmt: yesNo },
+          { label: "Multi-tracking", get: s => s.multiTrackingSupported, val: s => s.multiTrackingSupported ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "Calibration", get: s => s.calibrationType },
+          { label: "Outdoor limit", get: s => s, val: s => { const vals = outdoorValues(s); const nums = vals.filter(v => typeof v === "number"); if (nums.length) return Math.max(...nums); return vals.includes("No") ? 0 : null; }, dir: "max", fmt: s => fmtOutdoorList(s) },
+        ]},
+        { title: "Accuracy & resolution", rows: [
+          { label: "Best accuracy", get: s => { const v = getSummaryMetrics(s).bestAcc; return v === 999 ? null : v; }, dir: "min", fmt: v => v == null ? "—" : `${fmtNum(v)}mm` },
+          { label: "Best volumetric base", get: s => { const v = getSummaryMetrics(s).bestVolAcc; return v === 999 ? null : v; }, dir: "min", fmt: v => v == null ? "—" : `${fmtNum(v)}mm` },
+          { label: "Best volumetric drift", get: s => minOf(s, "volumetric_drift_mm_m"), dir: "min", fmt: v => v == null ? "—" : `${fmtNum(v)}mm/m` },
+          { label: "Measurement resolution", get: s => s.measurementResolutionMm, dir: "min", fmt: v => n(v, "mm") },
+          { label: "Fused point distance", get: s => s.meshResolutionMm, dir: "min", fmt: v => n(v, "mm") },
+          { label: "Depth of field", get: s => dofValues(s), val: s => { const d = dofValues(s); return d.length ? Math.max(...d) : null; }, dir: "max", fmt: v => v && v.length ? v.map(x => `${fmtNum(x)}mm`).join(", ") : "—" },
+        ]},
+        { title: "Speed & coverage", rows: [
+          { label: "Peak point rate", get: s => { const v = getSummaryMetrics(s).peakRate; return v || null; }, dir: "max", fmt: v => v == null ? "—" : fmtRate(v) },
+          { label: "Max fps", get: s => { const v = getSummaryMetrics(s).peakFps; return v || null; }, dir: "max", fmt: v => n(v, "fps") },
+          { label: "Max H-FOV", get: s => { const v = getSummaryMetrics(s).maxHFov; return v || null; }, dir: "max", fmt: v => n(v, "°") },
+          { label: "Max V-FOV", get: s => maxOf(s, "v_fov_deg"), dir: "max", fmt: v => n(v, "°") },
+          { label: "Max work distance", get: s => maxOf(s, "max_work_dist_mm"), dir: "max", fmt: v => n(v, "mm") },
+          { label: "Min work distance", get: s => maxOf(s, "min_work_dist_mm"), dir: "min", fmt: v => n(v, "mm") },
+          { label: "Max object size", get: s => getSummaryMetrics(s).maxObj, dir: "max", fmt: v => n(v, "mm") },
+          { label: "Min object size", get: s => getSummaryMetrics(s).minObj, dir: "min", fmt: v => n(v, "mm") },
+          { label: "Optical modes", get: s => s.modes.length, dir: "max" },
+        ]},
+        { title: "Verification", rows: [
+          { label: "Fact-check level", get: s => (s.verification && s.verification.level) || "unverified" },
+          { label: "Saved sources", get: s => (s.verification && s.verification.sources || []).length },
+          { label: "Open notes", get: s => (s.verification && s.verification.uncertain || []).length },
+        ]},
+      ];
+
+      const groupOrder = ["Pricing & availability", "Scanning hardware", "Accuracy & resolution",
+        "Speed & coverage", "Physical", "Compute & software", "Verification"];
+      groups.sort((a, b) => groupOrder.indexOf(a.title) - groupOrder.indexOf(b.title));
+
+      const winCount = selected.map(() => 0);
+      const bodyRows = [];
+      for (const g of groups) {
+        const rowsHtml = g.rows.map(r => {
+          const vals = selected.map(s => r.get(s));
+          const cmpVals = r.val ? selected.map(s => r.val(s)) : vals;
+          const nums = cmpVals.filter(v => typeof v === "number" && isFinite(v));
+          let best = null, worst = null;
+          if (r.dir && nums.length >= 2) {
+            best = r.dir === "min" ? Math.min(...nums) : Math.max(...nums);
+            worst = r.dir === "min" ? Math.max(...nums) : Math.min(...nums);
+            if (best === worst) { best = null; worst = null; }
+          }
+          const cells = vals.map((v, i) => {
+            const cv = cmpVals[i];
+            let cls = "", arrow = "";
+            if (best != null && cv === best) {
+              cls = "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
+              arrow = " ▲";
+              winCount[i]++;
+            } else if (worst != null && cv === worst) {
+              cls = "bg-rose-500/10 text-rose-300 border border-rose-500/30";
+              arrow = " ▼";
+            }
+            const text = r.fmt ? r.fmt(v) : (v == null ? "—" : String(v));
+            return `<td class="px-3 py-1.5 text-[11px] mono border-l border-slate-800/50"><span class="inline-block rounded px-1.5 py-0.5 ${cls}">${esc(text)}${arrow}</span></td>`;
+          }).join("");
+          return `<tr class="border-t border-slate-800/70 hover:bg-slate-800/20">
+            <td class="sticky left-0 bg-[#0F1522] px-3 py-1.5 text-[11px] ${r.dir ? "text-cyan-300" : "text-slate-400"} border-r border-slate-800">${esc(r.label)}</td>
+            ${cells}
+          </tr>`;
+        }).join("");
+        bodyRows.push(`<tr class="bg-slate-800/50"><td class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-cyan-300 font-bold border-t border-slate-700" colspan="${selected.length + 1}">${esc(g.title)}</td></tr>${rowsHtml}`);
+      }
+
+      const head = `<thead><tr class="bg-slate-900/95 backdrop-blur sticky top-0 z-20">
+        <th class="sticky left-0 z-30 bg-slate-900 px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-400 border-r border-slate-700">Parameter</th>
+        ${selected.map((s, i) => `<th class="px-3 py-2 text-left min-w-[220px] border-l border-slate-800">
+          <div class="text-[10px] font-bold uppercase text-cyan-400">${esc(s.brand)}</div>
+          <div class="text-sm font-extrabold text-white">${esc(s.model)}</div>
+          <div class="mono text-[11px] text-emerald-400">${fmtPricePlain(s)}</div>
+          <div class="text-[10px] text-emerald-300 mt-0.5">${winCount[i]} best-in-row</div>
+        </th>`).join("")}
+      </tr></thead>`;
+
+      const totalRows = groups.reduce((a, g) => a + g.rows.length, 0);
+      const panel = document.getElementById("comparePanel");
+      if (panel) {
+        // 290px per scanner column + fixed parameter column / padding / borders.
+        const target = Math.min(2280, Math.max(760, 290 * selected.length + 180));
+        panel.style.width = target + "px";
+      }
+      compareBody.innerHTML = `
+        <div class="text-[11px] text-slate-400 mb-2">${totalRows} parameters · ${selected.length} scanners · green = best, red = weakest (numeric rows only)</div>
+        <div class="overflow-auto rounded-xl border border-slate-800">
+          <table class="w-full border-collapse">
+            ${head}
+            <tbody>${bodyRows.join("")}</tbody>
+          </table>
+        </div>`;
       compareModal.classList.remove("hidden");
     });
   }
 
   if (btnCloseCompare && compareModal) {
     btnCloseCompare.addEventListener("click", () => compareModal.classList.add("hidden"));
+  }
+
+  const comparePanel = document.getElementById("comparePanel");
+  const compareResize = document.getElementById("compareResize");
+  if (comparePanel && compareResize) {
+    let sx = 0, sy = 0, sw = 0, sh = 0;
+    compareResize.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      const rect = comparePanel.getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY;
+      sw = rect.width; sh = rect.height;
+      comparePanel.style.maxWidth = "none";
+      comparePanel.style.maxHeight = "none";
+      document.documentElement.classList.add("resizing");
+      try { compareResize.setPointerCapture(e.pointerId); } catch {}
+      const move = ev => {
+        // Window stays centred, so each edge moves half the size change:
+        // double the pointer displacement to keep the corner under the cursor.
+        const maxW = Math.max(760, window.innerWidth - 16);
+        const maxH = Math.max(520, window.innerHeight - 16);
+        comparePanel.style.width = Math.max(760, Math.min(sw + 2 * (ev.clientX - sx), maxW)) + "px";
+        comparePanel.style.height = Math.max(520, Math.min(sh + 2 * (ev.clientY - sy), maxH)) + "px";
+      };
+      const up = ev => {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", up);
+        document.removeEventListener("pointercancel", up);
+        document.documentElement.classList.remove("resizing");
+        try { compareResize.releasePointerCapture(ev.pointerId); } catch {}
+      };
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", up);
+      document.addEventListener("pointercancel", up);
+    });
   }
 
   const downloadFile = (filename, content, mime) => {
@@ -2276,17 +3196,27 @@ syncUiFromState();
   }
   window.addEventListener("resize", updateColumnWidths);
 
-  // Modal UX: Esc + backdrop click close
-  const modalIds = ["changelogModal", "compareModal"];
+  // Modal UX: changelog closes on backdrop click; compare only via its close button (Esc still works)
+  const modalIds = ["changelogModal"];
   modalIds.forEach(id => {
     const m = document.getElementById(id);
     if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); });
   });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") modalIds.forEach(id => { const m = document.getElementById(id); if (m) m.classList.add("hidden"); });
+    if (e.key === "Escape") ["changelogModal", "compareModal"].forEach(id => { const m = document.getElementById(id); if (m) m.classList.add("hidden"); });
   });
+  const btnFilterToggle = document.getElementById("btnFilterToggle");
+  const filterSidebar = document.getElementById("filterSidebar");
+  if (btnFilterToggle && filterSidebar) {
+    btnFilterToggle.addEventListener("click", () => {
+      const collapsed = filterSidebar.classList.toggle("lg:hidden");
+      btnFilterToggle.title = collapsed ? "Expand filters" : "Collapse filters";
+      const p = btnFilterToggle.querySelector("path");
+      if (p) p.setAttribute("d", collapsed ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6");
+    });
+  }
   const btnClear = document.getElementById("btnClearCompare");
-  if (btnClear) btnClear.addEventListener("click", () => { state.compareIds.clear(); renderApp(); });
+  if (btnClear) btnClear.addEventListener("click", () => { state.compareIds.clear(); saveCompareIds(); renderApp(); });
 
   // Sticky sidebar offset follows the real header height
   const hdr = document.querySelector("header");
@@ -2295,6 +3225,7 @@ syncUiFromState();
   window.addEventListener("resize", setHdr);
   if (typeof ResizeObserver !== "undefined" && hdr) new ResizeObserver(setHdr).observe(hdr);
 
+  loadCompareIds();
   syncUiFromState();
   bindRowExpandDelegation();
   renderApp();

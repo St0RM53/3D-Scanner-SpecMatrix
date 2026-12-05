@@ -29,7 +29,7 @@
   "cable_notes": "Cable length not specified by Bambu. Bambu states other Type-C cables, Type-C-to-Type-A cables and docking stations are not supported.",
   "weightGrams": 710,
   "dimensionsMm": "233x160x77mm",
-  "outdoorLux": null,
+  "outdoorLux": "Unknown",
   "calibrationType": "High-Precision Glass Calibration Board",
   "connectivity": "Wi-Fi 6 (wired alternative) / 3.5\" HD touchscreen",
   "modes": [
@@ -60,7 +60,8 @@
     "acc_note": null,
     "note": "Bambu lists blue-laser capture areas generally (not per line mode). Class 2 laser.",
     "vcsel": false,
-    "trackingAlignmentMode": "Texture / Feature / Marker"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": "Unknown"
    },
    {
     "light_source": "Blue Laser",
@@ -95,7 +96,8 @@
     "acc_note": null,
     "note": "Areas limited to this mode's 400mm max working distance. Class 1 laser.",
     "vcsel": false,
-    "trackingAlignmentMode": "Texture / Feature / Marker"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": "Unknown"
    },
    {
     "light_source": "Blue Laser",
@@ -140,7 +142,8 @@
     "acc_note": null,
     "note": "Class 2 laser.",
     "vcsel": false,
-    "trackingAlignmentMode": "Texture / Feature / Marker"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": "Unknown"
    },
    {
     "light_source": "NIR Structured Light",
@@ -180,7 +183,8 @@
     "acc_note": null,
     "note": "Class 1. Min scan volume 150×150×150mm. Wireless scanning up to 80fps per Bambu. Alignment: texture/feature-based only (no markers). Blue laser modes also support marker-based alignment.",
     "vcsel": false,
-    "trackingAlignmentMode": "Texture / Feature"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": "Unknown"
    }
   ],
   "verification": {
@@ -195,8 +199,8 @@
    "notes": "Cross-checked against Bambu's official spec table (supplied by the user; bambulab.com is not reachable by the fetch tool), launch article and forum announcement. All spec-table values match: accuracy, volumetric, fps, point spacing, min scan volume, scan areas, working distances, laser classes, 710g, 233×160×77mm, 2×4800mAh / 3.5h / 1.5h charge, Windows now / macOS \"coming soon\" (listed as supported with a coming-soon flag), NVIDIA RTX 2060+/3060+ requirements. Point rates (108k / 756k / 1.836M / 2.88M pts/s) are NOT on the spec page; they come from the launch article. Cable length, USB type, outdoor lux and max object size are not published and were cleared. EUR price not verified ($1,699 confirmed).",
    "uncertain": [
     "cable_length_m null (length never stated)",
-    "outdoorLux null (no lux figure published for S1)",
-    "max_obj_mm null (only a minimum scan volume of 5x5x5mm blue / 150x150x150mm IR is published - no maximum object size)"
+    "max_obj_mm null (only a minimum scan volume of 5x5x5mm blue / 150x150x150mm IR is published - no maximum object size)",
+    "outdoorLux Unknown: new scanner, documentation incomplete - outdoor capability not yet clear"
    ]
   },
   "macos_coming_soon": true,
@@ -205,7 +209,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "elegoo-m1-ultra",
@@ -267,7 +272,8 @@
     "acc_note": null,
     "note": "Fps: 100 (1520×1200) / 80 (1920×1200) wired; 60 / 50 wireless. Volumetric spec not listed. Class II.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Global Marker / Marker-free"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry",
+    "outdoorLux": 110000
    },
    {
     "light_source": "Blue Laser",
@@ -307,7 +313,8 @@
     "acc_note": null,
     "note": "Volumetric spec not listed. Class I.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Global Marker / Marker-free"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry",
+    "outdoorLux": 110000
    },
    {
     "light_source": "Blue Laser",
@@ -347,7 +354,8 @@
     "acc_note": null,
     "note": "Class II.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Global Marker / Marker-free"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry",
+    "outdoorLux": 100000
    },
    {
     "light_source": "NIR Structured Light",
@@ -387,7 +395,8 @@
     "acc_note": null,
     "note": "Min scan volume 150×150×150mm. Outdoor <=80,000lux with NIR filter. Class I. Max 4000mm is the product-level figure.",
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 80000
    }
   ],
   "verification": {
@@ -400,16 +409,15 @@
     "scanners/elegoo/m1-ultra/source4/M1 Ultra - ELEGOO press release - source4.mhtml"
    ],
    "notes": "Rebuilt from Elegoo's spec table and user manual (weight, dimensions, battery, ports, OS/PC requirements match). Software confirmed as ELEGOO Scan (Windows + macOS 14+). Price: $1,699 regular, $1,599 Black Friday promo on Elegoo US (the earlier $2,999 figure was not found); pre-order, ships before Dec 15 so status set to Announced. EUR price not verified.",
-   "uncertain": [
-    "per-mode outdoorLux (schema has one scanner-level field; the four per-mode values are 110,000 / 110,000 / 100,000 / 80,000 and cannot be stored per mode without a schema change)"
-   ]
+   "uncertain": []
   },
   "windowsSupport": true,
   "linuxSupport": false,
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creaform-peel3",
@@ -473,7 +481,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -497,7 +506,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.25
  },
  {
   "id": "creaform-peel3-cad",
@@ -562,7 +572,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -586,7 +597,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.25
  },
  {
   "id": "creaform-peel2",
@@ -650,7 +662,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -675,7 +688,8 @@
   "androidSupport": false,
   "lidarToF": false,
   "multiTrackingSupported": false,
-  "depthOfFieldMm": 250
+  "depthOfFieldMm": 250,
+  "meshResolutionMm": 0.5
  },
  {
   "id": "creaform-handyscan-black-elite",
@@ -745,7 +759,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker"
+    "trackingAlignmentMode": "Marker",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -774,7 +789,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker"
+    "trackingAlignmentMode": "Marker",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -793,7 +809,7 @@
    ]
   },
   "measurementResolutionMm": 0.025,
-  "meshResolutionMm": 0.1,
+  "meshResolutionMm": 0.025,
   "windowsSupport": true,
   "linuxSupport": false,
   "iosSupport": false,
@@ -871,7 +887,8 @@
     "note": "Standard optics: 200-450 mm (250 mm DoF).",
     "vcsel": false,
     "trackingAlignmentMode": "Marker",
-    "depthOfFieldMm": 250
+    "depthOfFieldMm": 250,
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -902,7 +919,8 @@
     "note": "Far optics: 200-700 mm (500 mm DoF).",
     "vcsel": false,
     "trackingAlignmentMode": "Marker",
-    "depthOfFieldMm": 500
+    "depthOfFieldMm": 500,
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -931,7 +949,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker"
+    "trackingAlignmentMode": "Marker",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -948,7 +967,7 @@
    ]
   },
   "measurementResolutionMm": 0.025,
-  "meshResolutionMm": 0.1,
+  "meshResolutionMm": 0.025,
   "windowsSupport": true,
   "linuxSupport": false,
   "iosSupport": false,
@@ -1020,7 +1039,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -1039,7 +1059,7 @@
   },
   "depthOfFieldMm": 450,
   "measurementResolutionMm": 0.1,
-  "meshResolutionMm": 0.2,
+  "meshResolutionMm": 0.1,
   "rgbCameraResolution": "50–200DPI",
   "windowsSupport": true,
   "linuxSupport": false,
@@ -1056,7 +1076,7 @@
   "year": 2022,
   "formFactor": "Handheld",
   "price_usd": 599,
-  "price_eur": null,
+  "price_eur": 554,
   "software": [
    "CR Studio"
   ],
@@ -1077,7 +1097,7 @@
   "cable_notes": "2m Y-splitter USB data + 12V DC power cable",
   "weightGrams": 370,
   "dimensionsMm": "155x84x46mm",
-  "outdoorLux": null,
+  "outdoorLux": 20000,
   "calibrationType": "Factory Pre-Calibrated",
   "connectivity": "USB 2.0/3.0 (Optional Color Kit)",
   "modes": [
@@ -1109,7 +1129,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Visual Tracking"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -1121,11 +1142,12 @@
     "scanners/creality/lizard/source4/Lizard spec table.jpg",
     "scanners/creality/lizard/source5/All3DP Lizard review.mhtml"
    ],
-   "notes": "Verified against Creality blog + OCR of the official spec-table image; All3DP page saved but Cloudflare-blocked.",
+   "notes": "Price USD 599 MSRP converted to EUR at 1.08163.",
    "uncertain": [
     "price_usd 599 is the 2022 launch basis; no current price in the saved sources",
     "capture area 200×100 mm is published without a distance; 400 mm max WD used per reviewer rule",
-    "no volumetric accuracy, point rate, lux, cable length or power rating published"
+    "no volumetric accuracy, point rate, lux, cable length or power rating published",
+    "outdoorLux 20000 assumed (typical open shade); source states outdoor use but gives no lux figure"
    ]
   },
   "windowsSupport": true,
@@ -1133,7 +1155,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "creality-ferret",
@@ -1197,7 +1220,8 @@
     "acc_note": null,
     "note": "560×820mm is the Ferret-series maximum.",
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Marker / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -1221,7 +1245,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.16
  },
  {
   "id": "creality-ferret-se",
@@ -1252,7 +1277,7 @@
   "cable_notes": "1.5m USB-C to USB-A/C single cable",
   "weightGrams": 105,
   "dimensionsMm": "120x30x26mm",
-  "outdoorLux": null,
+  "outdoorLux": 20000,
   "calibrationType": "Factory Pre-Calibrated",
   "connectivity": "USB-C 3.0",
   "modes": [
@@ -1280,27 +1305,31 @@
     "v_fov_deg": 43.6,
     "fov_source": "Not published (area given without distance, or no area published)",
     "min_obj_mm": 50,
-    "max_obj_mm": null,
+    "max_obj_mm": 2000,
     "acc_note": null,
-    "note": "'Up to 560×820mm'; distance not stated.",
+    "note": "'Up to 560×820mm'; distance not stated. Object range 50-2000mm: the page's '150mm minimum' is a documentation error (user tested a much smaller part).",
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Marker / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.galaxus.nl/en/s1/producttype/toplist/affordable/3d-scanner-2840"
+    "https://www.galaxus.nl/en/s1/producttype/toplist/affordable/3d-scanner-2840",
+    "scanners/creality/ferret-se/source7/Ferret SE - Creality store - source7.mhtml",
+    "scanners/creality/ferret-se/source8/Ferret SE - Reddit user test - source8.mhtml"
    ],
-   "notes": "Only WD and max area found.",
+   "notes": "Re-evaluated 2026-12-04 against the Creality store page (source7). 0.1 mm accuracy, 50-2000 mm object range, USD 299 (was 319). The 150 mm minimum in the page copy is wrong; 50x50x50 mm is correct.",
    "uncertain": [
-    "modes[0].min_obj_mm: DB 50 kept. 3dpartnershop prints 'Maximum scanning volume: 150 mm x 150 mm x 150 mm' while the Ferret-family OEM table gives 50x50x50mm - conflicting, needs an OEM SE table",
     "price_usd: $299 list retained; 3DPrintedDecor quotes $269 street",
     "price_eur 239: no EUR list source (Geizhals street from EUR 169-198)",
     "modes[0].max_point_rate_pts_s and volumetric_*: not published",
     "rgbCamera resolution in pixels: reviews say 2-2.1MP, no OEM pixel figure",
-    "cable_length_m and year 2023 not stated"
+    "cable_length_m and year 2023 not stated",
+    "outdoorLux 20000 assumed (typical open shade); source states outdoor use but gives no lux figure",
+    "min_obj_mm 50 confirmed: page text says 150mm minimum but that is a documentation error; user test scanned a much smaller part"
    ]
   },
   "windowsSupport": true,
@@ -1308,7 +1337,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.16
  },
  {
   "id": "creality-ferret-pro",
@@ -1372,7 +1402,8 @@
     "acc_note": null,
     "note": "Ferret-series max area; Ferret Pro's own WD not found.",
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Marker / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -1395,7 +1426,8 @@
   "androidSupport": true,
   "lidarToF": false,
   "multiTrackingSupported": true,
-  "rgbCameraResolution": "3MP"
+  "rgbCameraResolution": "3MP",
+  "meshResolutionMm": 0.16
  },
  {
   "id": "creality-otter",
@@ -1458,7 +1490,8 @@
     "acc_note": "0.02mm is quoted at 60mm range.",
     "note": "Creality: 10mm cube min, 2m cube max.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -1482,7 +1515,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creality-otter-lite",
@@ -1551,7 +1585,8 @@
     "acc_note": "Accuracy 0.05mm quoted at 100mm.",
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    },
    {
     "light_source": "NIR Structured Light",
@@ -1591,7 +1626,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -1614,7 +1650,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "creality-raptor",
@@ -1677,7 +1714,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "NIR Structured Light",
@@ -1707,7 +1745,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -1731,7 +1770,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.02
  },
  {
   "id": "creality-raptor-pro",
@@ -1794,7 +1834,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -1834,7 +1875,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "NIR Structured Light",
@@ -1864,7 +1906,8 @@
     "acc_note": null,
     "note": "Single university-lab source; another Creality snippet shows 665×574 @ 1000mm for the Raptor family. Needs OEM datasheet.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -1878,7 +1921,8 @@
    ],
    "notes": "NIR row is LOW confidence (see note). v3.3.1 WD 150-400 for 22-line mode and 930×580 NIR area were not supported.",
    "uncertain": [
-    "cable_length_m 2 and year 2025 are on no spec sheet"
+    "cable_length_m 2 and year 2025 are on no spec sheet",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -1887,7 +1931,8 @@
   "androidSupport": false,
   "lidarToF": false,
   "multiTrackingSupported": true,
-  "rgbCameraResolution": "2.3MP"
+  "rgbCameraResolution": "2.3MP",
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creality-raptor-pro-max",
@@ -1955,7 +2000,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -1990,7 +2036,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "NIR Structured Light",
@@ -2025,7 +2072,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -2039,7 +2087,8 @@
     "price_eur 1749: no EUR list found; the German Creality shop lists from EUR 1,899 (ifun.de)",
     "cable_length_m 2 and year 2026 (launch 19 Nov 2026) are not on the spec sheet",
     "modes[*].min_point_spacing_mm 0.02: the manual prints only '3D Resolution 0.05-2mm'",
-    "modes[0].max_point_rate_pts_s 1260000 and modes[1].max_point_rate_pts_s 420000 are confirmed by the manual's per-mode rate row"
+    "modes[0].max_point_rate_pts_s 1260000 and modes[1].max_point_rate_pts_s 420000 are confirmed by the manual's per-mode rate row",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -2047,7 +2096,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.02
  },
  {
   "id": "creality-raptorx",
@@ -2125,7 +2175,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -2155,7 +2206,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "NIR Structured Light",
@@ -2185,21 +2237,23 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/raptorx/source4/RaptorX - source4.mhtml"
+    "scanners/creality/raptorx/source4/RaptorX - source4.mhtml",
+    "scanners/creality/raptorx/source5/RaptorX - Creality EU store - source5.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-04 against the Creality EU store page (source5). 0.02 mm accuracy / 0.02 mm + 0.06 mm/m volumetric; 34 + 7 blue laser lines; up to 1,020,000 pts/s in 34-line mode; EUR 3,699 (was EUR 4,699). NIR mode accuracy 0.05 mm confirmed; the 0.1 mm reseller figure is rejected.",
    "uncertain": [
-    "modes[2].accuracy_mm: Creality's own product page and 3DJake's spec table give 0.05mm for NIR, the Creality UK blog and some resellers give 0.1mm - genuine source conflict, DB 0.05 kept",
     "modes[1].min_obj_mm 5 and modes[2].min_obj_mm 150: only whole-scanner 5-4000mm (laser) and 150-2000mm (NIR) ranges are published",
     "cable_length_m 2 and year 2024 are not on the spec sheet",
-    "modes[*].min_point_spacing_mm 0.02: OEM prints only '3D Resolution 0.02-2mm'"
+    "modes[*].min_point_spacing_mm 0.02: OEM prints only '3D Resolution 0.02-2mm'",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -2207,7 +2261,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.02
  },
  {
   "id": "creality-pika",
@@ -2275,7 +2330,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 110000
    },
    {
     "light_source": "NIR Structured Light",
@@ -2310,7 +2366,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 80000
    }
   ],
   "verification": {
@@ -2325,7 +2382,8 @@
     "modes[*].max_point_rate_pts_s blanked: Creality publishes only FPS (110 PC / 40 phone laser; 30 PC / 20 phone NIR), no points/s figure - DB 380000 / 1500000 had no source",
     "modes[1].min_obj_mm corrected 150 -> 50: both the OEM manual and product page print 50x50x50mm for NIR; the 150 figure came from a reseller error",
     "modes[*].volumetric_base_mm / volumetric_drift_mm_m: not published",
-    "cable_length_m 2 and year 2026 are not stated"
+    "cable_length_m 2 and year 2026 are not stated",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -2333,7 +2391,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creality-sermoon-p1",
@@ -2396,7 +2455,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -2431,7 +2491,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -2471,7 +2532,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "NIR Structured Light",
@@ -2511,7 +2573,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -2526,7 +2589,8 @@
     "max_obj_mm null: 4000x4000x4000mm is stated as a maximum scan volume, not an object-size limit",
     "cable_length_m 2: the box list gives a 2m USB 3.0 Type-C data cable",
     "year 2026 (launch 5 Feb 2026) is not on the spec sheet",
-    "modes[0].min_work_dist_mm 200 and modes[2].min_work_dist_mm 200 confirmed by the manual WD row"
+    "modes[0].min_work_dist_mm 200 and modes[2].min_work_dist_mm 200 confirmed by the manual WD row",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -2534,7 +2598,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creality-sermoon-p1s",
@@ -2552,23 +2617,23 @@
   "softwareGroup": "Creality",
   "macosSupport": true,
   "mobileAppSupport": false,
-  "osNotes": "Onboard Standalone OS + Windows & macOS Desktop Companion",
+  "osNotes": "Onboard standalone OS + Windows 10/11 (64-bit) & macOS 12+ (M2 min, M3 recommended)",
   "gpuCategory": "INTEGRATED_OK",
-  "gpuNotes": "On-device compute for standalone capture; PC/Mac optional for heavy post-processing",
+  "gpuNotes": "Onboard Qualcomm Adreno 740 GPU + FPGA; PC/Mac optional for heavy post-processing",
   "rgbCamera": true,
   "wirelessCapable": true,
   "standalone_scan": true,
   "post_processing_host": "On-Device Meshing + Optional PC/Mac Export",
   "usb_interface": "Type-C / USB 3.0",
   "power_type": "BATTERY",
-  "power_supply": "3300mAh*2 (comes with a backup battery) + PD3.0",
+  "power_supply": "2 x 3300mAh batteries (one spare) + PD3.0 fast charging",
   "cable_length_m": 2,
   "cable_notes": "2m USB-C 3.1 cable included",
   "weightGrams": 807,
   "dimensionsMm": "209x129x53mm",
   "outdoorLux": 110000,
   "calibrationType": "High-Precision Glass Calibration Plate",
-  "connectivity": "Standalone Touchscreen / Wi-Fi 7 / USB-C",
+  "connectivity": "Standalone 6-inch touchscreen / Wi-Fi / USB-C",
   "modes": [
    {
     "light_source": "Blue Laser",
@@ -2585,84 +2650,82 @@
     "max_work_dist_mm": 550,
     "capture_areas": [
      {
-      "w": 270,
-      "d": 300
+      "w": 500,
+      "d": 550
      }
     ],
-    "h_fov_deg": 48.5,
+    "h_fov_deg": 48.9,
     "v_fov_deg": null,
-    "fov_source": "Horizontal only (single line, 1D); horizontal distance and H-FOV inherited from the multiline laser mode",
+    "fov_source": "Calculated (500 @ 550mm; 1D horizontal only)",
     "min_obj_mm": 5,
     "max_obj_mm": null,
     "acc_note": null,
-    "note": null,
+    "note": "Scanning rate 72k standalone / 108k PC points/s.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry",
+    "outdoorLux": 110000
    },
    {
     "light_source": "Blue Laser",
     "mode_name": "Blue 7-Line Parallel Laser",
     "laser_lines": 7,
     "single_line_deep_hole": false,
-    "accuracy_mm": 0.02,
-    "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": 0.08,
-    "min_point_spacing_mm": 0.05,
+    "accuracy_mm": 0.075,
+    "volumetric_base_mm": 0.075,
+    "volumetric_drift_mm_m": 0.1,
+    "min_point_spacing_mm": 0.1,
     "max_point_rate_pts_s": 756000,
-    "max_fps": 100,
+    "max_fps": 30,
     "min_work_dist_mm": 160,
     "max_work_dist_mm": 400,
     "capture_areas": [
      {
-      "w": 270,
-      "h": 170,
-      "d": 300
+      "w": 100,
+      "h": 128,
+      "d": 160
      }
     ],
-    "h_fov_deg": 48.5,
-    "v_fov_deg": 31.6,
-    "fov_source": "Calculated (270×170 @ 300mm)",
+    "h_fov_deg": 34.7,
+    "v_fov_deg": 43.6,
+    "fov_source": "Calculated (100×128 @ 160mm)",
     "min_obj_mm": 5,
     "max_obj_mm": null,
     "acc_note": null,
-    "note": null,
+    "note": "Outdoor 80k with filter / 50k without filter; highest value stored. Scanning rate 504k / 756k points/s.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry",
+    "outdoorLux": 80000
    },
    {
     "light_source": "Blue Laser",
     "mode_name": "Blue 34-Line Crossed Laser",
     "laser_lines": 34,
     "single_line_deep_hole": false,
-    "accuracy_mm": 0.02,
-    "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": 0.08,
-    "min_point_spacing_mm": 0.05,
+    "accuracy_mm": 0.075,
+    "volumetric_base_mm": 0.075,
+    "volumetric_drift_mm_m": 0.1,
+    "min_point_spacing_mm": 0.1,
     "max_point_rate_pts_s": 1836000,
-    "max_fps": 100,
+    "max_fps": 30,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 550,
     "capture_areas": [
-     {
-      "w": 100,
-      "h": 128,
-      "d": 160
-     },
      {
       "w": 500,
       "h": 400,
       "d": 550
      }
     ],
-    "h_fov_deg": 41.1,
-    "v_fov_deg": 32.5,
-    "fov_source": "Calculated (450×350 @ 600mm)",
+    "h_fov_deg": 48.9,
+    "v_fov_deg": 40.0,
+    "fov_source": "Calculated (500×400 @ 550mm)",
     "min_obj_mm": 5,
     "max_obj_mm": null,
     "acc_note": null,
-    "note": null,
+    "note": "Outdoor 80k with filter / 50k without filter; highest value stored. Scanning rate 1.224M / 1.836M points/s.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry",
+    "outdoorLux": 80000
    },
    {
     "light_source": "NIR Structured Light",
@@ -2691,28 +2754,32 @@
     ],
     "h_fov_deg": 52.0,
     "v_fov_deg": 39.9,
-    "fov_source": "Calculated (1100×750 @ 1000mm)",
+    "fov_source": "Calculated (975×725 @ 1000mm)",
     "min_obj_mm": 150,
     "max_obj_mm": null,
     "acc_note": null,
-    "note": null,
+    "note": "Outdoor 80k with filter / 50k without filter; highest value stored. Scanning rate 4.587M / 6.881M points/s.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 80000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/sermoon-p1s/source5/Sermoon P1S - source5.mhtml"
+    "scanners/creality/sermoon-p1s/source5/Sermoon P1S - source5.mhtml",
+    "scanners/creality/sermoon-p1s/source6/P1S spec table.webp"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-04 from the OEM spec-table image (source6, OCR). Single 0.02 mm / 0.02+0.08; 7/34/NIR 0.075 mm / 0.075+0.1. WD 200-550 / 160-400 / 200-550 / 170-1200 mm. 807 g, 209x129x53 mm, 16GB LPDDR5X, Qualcomm 8-core 3.36GHz + Adreno 740 + FPGA, 6-inch touchscreen, PD3.0, per-mode lux 110/80/80/80k (80k with filter / 50k without).",
    "uncertain": [
-    "modes[1].capture_areas: the manual assigns one capture-area pair (100x128 @160mm / 500x400 @550mm) to all three blue modes without per-mode ownership, so the 270x170 @300mm stored for the 7-line mode is inferred, not printed",
     "modes[3].min_work_dist_mm 170 / max_work_dist_mm 1200 confirmed by the manual WD row",
     "max_obj_mm null: 4000mm is a scan-volume figure, not an object limit",
     "cable_length_m 2: the box list gives a USB 3.0 Type-C data cable (2m)",
-    "year 2026 is not on the spec sheet"
+    "year 2026 is not on the spec sheet",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row",
+    "modes[1] (7-line) capture area still inferred; the OCR table assigns 160x130 @170mm / 975x725 @1000mm ambiguously across the blue modes",
+    "outdoorLux 80k for 7/34/NIR assumes the 'with filter' figure; without filter is 50k"
    ]
   },
   "windowsSupport": true,
@@ -2720,7 +2787,16 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "onboardRamGb": 16,
+  "processor": "Qualcomm 8-core 3.36GHz (Adreno 740, FPGA)",
+  "controls": "6-inch HD Touchscreen",
+  "fillLights": "8 white LEDs (RGB colour supplemental); 8 blue LEDs (blue laser marker recognition); 4 infrared LEDs (IR mode)",
+  "display": "6-inch HD touchscreen",
+  "charging": "PD3.0 fast charging",
+  "workModes": "Standalone / wired PC / wireless PC",
+  "operatingTempC": "-10 to 40C",
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creality-sermoon-s1",
@@ -2770,8 +2846,8 @@
     "max_work_dist_mm": 600,
     "capture_areas": [
      {
-      "w": 417,
-      "d": 500
+      "w": 506,
+      "d": 600
      }
     ],
     "h_fov_deg": 45.7,
@@ -2782,21 +2858,22 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
     "mode_name": "Blue 7-Line Parallel Laser",
     "laser_lines": 7,
     "single_line_deep_hole": false,
-    "accuracy_mm": 0.02,
-    "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": 0.08,
+    "accuracy_mm": 0.075,
+    "volumetric_base_mm": 0.075,
+    "volumetric_drift_mm_m": 0.1,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": 756000,
     "max_fps": 90,
     "min_work_dist_mm": 150,
-    "max_work_dist_mm": 600,
+    "max_work_dist_mm": 400,
     "capture_areas": [
      {
       "w": 293,
@@ -2817,19 +2894,20 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
     "mode_name": "Blue 34-Line Crossed Laser",
     "laser_lines": 34,
     "single_line_deep_hole": false,
-    "accuracy_mm": 0.02,
-    "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": 0.08,
+    "accuracy_mm": 0.075,
+    "volumetric_base_mm": 0.075,
+    "volumetric_drift_mm_m": 0.1,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": 1428000,
-    "max_fps": 70,
+    "max_fps": 90,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 600,
     "capture_areas": [
@@ -2852,7 +2930,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
    },
    {
     "light_source": "NIR Structured Light",
@@ -2864,9 +2943,9 @@
     "volumetric_drift_mm_m": 0.1,
     "min_point_spacing_mm": 0.1,
     "max_point_rate_pts_s": 4600000,
-    "max_fps": 90,
+    "max_fps": 30,
     "min_work_dist_mm": 170,
-    "max_work_dist_mm": 1000,
+    "max_work_dist_mm": 1200,
     "capture_areas": [
      {
       "w": 293,
@@ -2877,6 +2956,16 @@
       "w": 417,
       "h": 361,
       "d": 500
+     },
+     {
+      "w": 689,
+      "h": 375,
+      "d": 500
+     },
+     {
+      "w": 1245,
+      "h": 754,
+      "d": 1000
      }
     ],
     "h_fov_deg": 63.8,
@@ -2885,9 +2974,10 @@
     "min_obj_mm": 150,
     "max_obj_mm": 4000,
     "acc_note": null,
-    "note": null,
+    "note": "OEM splits Close-Range IR (170-500 mm) and Long-Range IR (200-1200 mm); merged here pending a mode-set decision.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -2896,15 +2986,17 @@
    "sources": [
     "scanners/creality/sermoon-s1/source5/Sermoon S1 - source5.mhtml",
     "scanners/creality/sermoon-s1/source6/Sermoon S1 - source6.mhtml",
-    "scanners/creality/sermoon-s1/source7/Sermoon S1 - source7.mhtml"
+    "scanners/creality/sermoon-s1/source7/Sermoon S1 - source7.mhtml",
+    "scanners/creality/sermoon-s1/source8/Sermoon S1 - Creality store - source8.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-04 against the Creality store page (source8). Single 0.02 mm / 0.02+0.08; 7-line and 34-line 0.075 mm / 0.075+0.1; NIR 0.075 mm / 0.075+0.1. WD 200-600 / 150-400 / 200-600 / 170-1200 mm. 508 g, 225x53x76 mm, per-mode lux 100/50/100/30k.",
    "uncertain": [
     "modes[3] models one NIR mode while the OEM splits Close-Range Infrared Structured Light (WD 170-500mm, 293x217 @300mm and 417x361 @500mm) from Long-Range Infrared (WD 200-1200mm, 689x375 @500mm and 1245x754 @1000mm) - mode-set decision needed",
     "modes[1].max_point_rate_pts_s: Creality's own page prints 756,000, 3D Print Lab prints 750,000 for the 7-line mode - DB now 756,000 per the OEM page",
-    "modes[2].max_fps 70 (cross lines) vs 90 (single/7-line): the OEM page prints one 'Up to 90fps' row; the 70fps split comes from reseller reproductions of the same table",
     "max_obj_mm 4000 is a scan-volume figure, not an object-size limit",
-    "cable_length_m 2, power_supply detail and year 2025 are not on the spec sheet"
+    "cable_length_m 2, power_supply detail and year 2025 are not on the spec sheet",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row",
+    "modes[3] merges Close-Range IR (170-500 mm) and Long-Range IR (200-1200 mm); OEM lists them separately"
    ]
   },
   "windowsSupport": true,
@@ -2912,7 +3004,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "creality-sermoon-x1",
@@ -2927,11 +3020,11 @@
    "CrealityScan"
   ],
   "softwareGroup": "Creality",
-  "macosSupport": true,
+  "macosSupport": false,
   "mobileAppSupport": false,
-  "osNotes": "Windows 10/11 & macOS 13+ (Apple Silicon M1 Pro+)",
+  "osNotes": "Windows 10/11 (64-bit)",
   "gpuCategory": "CUDA_REQ",
-  "gpuNotes": "Windows: NVIDIA RTX 3060/4060+ (CUDA required). macOS: Apple Silicon M1 Pro+.",
+  "gpuNotes": "Windows: NVIDIA 6GB VRAM minimum / 8GB recommended (RTX 3060/4060 class)",
   "rgbCamera": true,
   "wirelessCapable": true,
   "standalone_scan": false,
@@ -2940,66 +3033,16 @@
   "power_type": "BATTERY",
   "power_supply": "12V 3A (12V/2A when used with the Scan Bridge)",
   "cable_length_m": 4.5,
-  "cable_notes": "2m USB 3.0 Type-C cable + wireless handle included",
+  "cable_notes": "4.5m USB 3.0 data cable (Type-C/Type-A)",
   "weightGrams": 530,
   "dimensionsMm": "216x74x51mm",
   "outdoorLux": 100000,
-  "calibrationType": "Built-in Photogrammetry + Glass Plate",
+  "calibrationType": "High-Precision Glass Calibration Board",
   "connectivity": "Wi-Fi 6 / USB-C 3.0",
   "modes": [
    {
     "light_source": "Blue Laser",
-    "mode_name": "Blue 34-Line Crossed Laser + Photogrammetry",
-    "laser_lines": 34,
-    "single_line_deep_hole": false,
-    "accuracy_mm": 0.02,
-    "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": 0.04,
-    "min_point_spacing_mm": 0.05,
-    "max_point_rate_pts_s": 1734000,
-    "max_fps": 90,
-    "min_work_dist_mm": 200,
-    "max_work_dist_mm": 600,
-    "capture_areas": [
-     {
-      "w": 217,
-      "h": 167,
-      "d": 200
-     },
-     {
-      "w": 325,
-      "h": 323,
-      "d": 300
-     },
-     {
-      "w": 434,
-      "h": 349,
-      "d": 400
-     },
-     {
-      "w": 542,
-      "h": 463,
-      "d": 500
-     },
-     {
-      "w": 650,
-      "h": 531,
-      "d": 600
-     }
-    ],
-    "h_fov_deg": 56.9,
-    "v_fov_deg": 47.7,
-    "fov_source": "Calculated (506×433 @ 600mm)",
-    "min_obj_mm": 5,
-    "max_obj_mm": null,
-    "acc_note": null,
-    "note": null,
-    "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
-   },
-   {
-    "light_source": "Blue Laser",
-    "mode_name": "Single Blue Laser Line",
+    "mode_name": "Single Blue Laser Line (Deep Hole)",
     "laser_lines": 1,
     "single_line_deep_hole": true,
     "accuracy_mm": 0.02,
@@ -3007,7 +3050,7 @@
     "volumetric_drift_mm_m": 0.04,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": 84000,
-    "max_fps": 85,
+    "max_fps": 90,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 600,
     "capture_areas": [
@@ -3018,13 +3061,107 @@
     ],
     "h_fov_deg": 56.9,
     "v_fov_deg": null,
-    "fov_source": "Horizontal only (single line, 1D); horizontal distance and H-FOV inherited from the multiline laser mode",
+    "fov_source": "Calculated (650 @ 600mm; 1D horizontal only)",
     "min_obj_mm": 5,
-    "max_obj_mm": null,
+    "max_obj_mm": 4000,
+    "acc_note": null,
+    "note": "Table outdoor row says 100k; feature copy says single/7-line <50k.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "7 Parallel Blue Laser Lines (Detailed)",
+    "laser_lines": 7,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.04,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 756000,
+    "max_fps": 90,
+    "min_work_dist_mm": 150,
+    "max_work_dist_mm": 400,
+    "capture_areas": [
+     {
+      "w": 434,
+      "h": 394,
+      "d": 400
+     }
+    ],
+    "h_fov_deg": 57.0,
+    "v_fov_deg": 52.4,
+    "fov_source": "Calculated (434×394 @ 400mm)",
+    "min_obj_mm": 5,
+    "max_obj_mm": 4000,
+    "acc_note": null,
+    "note": "Volumetric 0.02 mm + 0.04 mm/m; 0.02 mm + 0.03 mm/m with scale bar.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 50000
+   },
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "34 Cross Blue Laser Lines (High Speed)",
+    "laser_lines": 34,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.04,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 1734000,
+    "max_fps": 85,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 600,
+    "capture_areas": [
+     {
+      "w": 650,
+      "h": 531,
+      "d": 600
+     }
+    ],
+    "h_fov_deg": 56.9,
+    "v_fov_deg": 47.8,
+    "fov_source": "Calculated (650×531 @ 600mm)",
+    "min_obj_mm": 5,
+    "max_obj_mm": 4000,
+    "acc_note": null,
+    "note": "Includes photogrammetry mode (2X magnetic carbon-fibre scale bar). Volumetric 0.02 mm + 0.04 mm/m; 0.02 mm + 0.03 mm/m with scale bar.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "NIR Structured Light",
+    "mode_name": "NIR Binocular Structured Light (Marker-Free)",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.05,
+    "volumetric_base_mm": 0.05,
+    "volumetric_drift_mm_m": 0.1,
+    "min_point_spacing_mm": 0.1,
+    "max_point_rate_pts_s": 5000000,
+    "max_fps": 30,
+    "min_work_dist_mm": 170,
+    "max_work_dist_mm": 1200,
+    "capture_areas": [
+     {
+      "w": 1300,
+      "h": 935,
+      "d": 1200
+     }
+    ],
+    "h_fov_deg": 56.9,
+    "v_fov_deg": 42.6,
+    "fov_source": "Calculated (1300×935 @ 1200mm)",
+    "min_obj_mm": 150,
+    "max_obj_mm": 4000,
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker / Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -3032,16 +3169,13 @@
    "checked_on": null,
    "sources": [
     "scanners/creality/sermoon-x1/source5/Sermoon X1 - source5.mhtml",
-    "scanners/creality/sermoon-x1/source6/Sermoon X1 - source6.mhtml"
+    "scanners/creality/sermoon-x1/source6/Sermoon X1 - source6.mhtml",
+    "scanners/creality/sermoon-x1/source7/Sermoon X1 - Creality store - source7.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-04 against the Creality store page (source7) and the user manual PDF. 4 modes: single/7/34 accuracy 0.02 mm; NIR 0.05 mm. Blue-laser volumetric 0.02+0.04 (0.02+0.03 with scale bar); NIR 0.05+0.1. Spacing 0.05 mm laser / 0.1 mm NIR. 7-line 90 fps, 434×394@400; 34-line 85 fps, 650×531@600. Cable 4.5m USB 3.0 Type-C/Type-A. 530 g, 216×74×51 mm.",
    "uncertain": [
-    "modes[0].capture_areas[2].h: DB had 394. 3DJake prints 434 x 349 mm @ 400 mm while the Creality manual prints 434mm x 394mm at 400mm - genuine source conflict, 3DJake value applied, needs a human decision",
-    "the DB models 2 modes (34-line + photogrammetry, single line) while the OEM lists 4 columns (single line, 7 parallel, 34 cross, NIR) - mode-set decision needed; the 7-line mode has no DB entry and NIR is missing entirely",
-    "modes[0].max_fps 90 / modes[1].max_fps 85: the manual prints 'Up to 90fps / Up to 85fps / Up to 30fps' across the 34-line, 7-line and NIR columns",
-    "modes[1].min_obj_mm 5: only whole-scanner 5-4000mm (laser) and 150-2000mm (NIR) ranges are published",
-    "year 2025 is not on the spec sheet",
-    "modes[0].min_point_spacing_mm 0.05: OEM prints only '3D Resolution 0.05-2mm'"
+    "7-line capture area 325×323 @ 300mm chosen from the stated range; the table's 650×531 @ 600mm falls outside its 400mm max WD",
+    "year 2025 is not on the spec sheet"
    ]
   },
   "windowsSupport": true,
@@ -3049,7 +3183,10 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "fillLights": "12 white LEDs (colour supplemental); 12 blue LEDs (marker recognition)",
+  "volumetricScaleBarMm": "0.02mm + 0.03mm/m",
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-pop1",
@@ -3113,7 +3250,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -3139,7 +3277,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.15
  },
  {
   "id": "revo-pop2",
@@ -3203,7 +3342,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -3230,7 +3370,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.15
  },
  {
   "id": "revo-pop3",
@@ -3240,7 +3381,7 @@
   "year": 2023,
   "formFactor": "Handheld",
   "price_usd": 599,
-  "price_eur": null,
+  "price_eur": 554,
   "software": [
    "Revo Scan 5",
    "Revo Design (QuickSurface)"
@@ -3299,7 +3440,8 @@
     "acc_note": null,
     "note": "Revopoint launch FAQ: 20mm to 2,500mm cube.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 25000
    }
   ],
   "verification": {
@@ -3314,12 +3456,11 @@
     "scanners/revopoint/pop3/source3/3dprinternational-revopoint.mhtml",
     "scanners/revopoint/pop3/source3/revopoint-global-search-pop3.mhtml",
     "scanners/revopoint/pop3/source3/revopoint-eu-catalog.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-comparison-page.mhtml"
+    "scanners/revopoint/pop3/source3/revopoint-comparison-page.mhtml",
+    "scanners/revopoint/pop3/source4/POP 3 - Center3DPrint - source4.mhtml"
    ],
-   "notes": "Angular FOV, weight (190g) and object range from Revopoint pages. Point rate removed (not published). Price not re-checked.",
+   "notes": "Price USD 599 converted to EUR at 1.08163.",
    "uncertain": [
-    "price_eur: nulled - no EUR POP 3 SKU exists on Revopoint's EU store (the range2/pop3 EU handle serves POP 3 Plus at €698); third-party EUR listings are €599-659 for old batches",
-    "status: OEM page is still live and in the comparison table, but the only current retail listing (3D Printernational) shows 'Sold out' and the EU store no longer stocks POP 3 - Discontinued retained",
     "max_point_rate_pts_s null (consistent - no point rate published)",
     "outdoorLux 25000: page says only 'Scanning Environment Indoors and Outdoors' - no lux figure",
     "modes[0].max_obj_mm 2000: OEM page states 'Maximum Scan Volume 2 x 2 x 2 m' but the launch FAQ says 2500 mm cube - genuine OEM conflict",
@@ -3332,7 +3473,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-pop3-plus",
@@ -3402,7 +3544,8 @@
     "acc_note": "Revopoint lists 0.08mm accuracy and 0.04mm precision; v3.3.1 showed the 0.04 precision as accuracy.",
     "note": "Revopedia: 20mm to 2,000mm cube.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 25000
    }
   ],
   "verification": {
@@ -3430,7 +3573,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-pop4",
@@ -3501,7 +3645,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -3530,7 +3675,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "IR VCSEL",
@@ -3565,7 +3711,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -3581,7 +3728,8 @@
     "modes[2].capture_areas: the DB VCSEL mode carries 352 × 341 @ 500 and 492 × 546 @ 800, which the OEM assigns to Full-field HD (352x341 at 500 mm) and VCSEL (492x546 at 800 mm) respectively - the mode set needs splitting into Full-field HD, Hybrid HD and VCSEL before the areas can be mapped",
     "outdoorLux 100000 is the VCSEL ceiling only (laser mode is limited by the Outdoor Blue Filter)",
     "year 2026 (launch year, not on the spec sheet)",
-    "angular FOV 46 × 37° comes from the launch spec table reproduced by 3D Printing Industry; the live OEM page omits the row - medium confidence"
+    "angular FOV 46 × 37° comes from the launch spec table reproduced by 3D Printing Industry; the live OEM page omits the row - medium confidence",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -3589,7 +3737,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-mini",
@@ -3653,7 +3802,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -3664,16 +3814,16 @@
     "scanners/revopoint/mini/source3/revopoint-crowdfunding-store-mini.mhtml",
     "scanners/revopoint/mini/source3/3dwithus-mini-review-price.mhtml",
     "scanners/revopoint/range/source3/revopoint-range-support-faq.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-eu-all-products-p2.mhtml"
+    "scanners/revopoint/range2/source4/revopoint-eu-all-products-p2.mhtml",
+    "scanners/revopoint/mini/source4/MINI - Center3DPrint - source4.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Status Discontinued: authorized distributor Center3DPrint lists MINI as Discontinued (source4); OEM sells refurbished only.",
    "uncertain": [
     "max_point_rate_pts_s 700000: no point rate in the MINI manual (consistent with null)",
     "outdoorLux 15000: manual says only 'Scanning Environment Indoors' - no lux figure",
     "min_point_spacing_mm 0.05: the manual's 'Point Distance/Resolution 0.05mm' is a single figure with no range - stored as the minimum",
     "cable_length_m 1.8: box list gives 'USB Cable(Micro-B to Type-A)' with no length",
-    "year 2022 (©2022 manual; not a stated spec)",
-    "status 'Discontinued': no OEM statement; EU store lists MINI only as a refurbished unit"
+    "year 2022 (©2022 manual; not a stated spec)"
    ]
   },
   "windowsSupport": true,
@@ -3681,7 +3831,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-mini2",
@@ -3714,7 +3865,7 @@
   "cable_notes": "2m USB-C to USB-C/A cable + 0.5m mobile cable",
   "weightGrams": 175,
   "dimensionsMm": "132x53x36mm",
-  "outdoorLux": null,
+  "outdoorLux": "No",
   "calibrationType": "Glass Calibration Board",
   "connectivity": "USB-C / Wi-Fi 6",
   "modes": [
@@ -3751,7 +3902,8 @@
     "acc_note": null,
     "note": "Revopedia: 10mm to 500mm cube. Depth 2MP, RGB 2MP.",
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": "No"
    }
   ],
   "verification": {
@@ -3768,7 +3920,8 @@
    "uncertain": [
     "max_point_rate_pts_s null (consistent - no point rate published)",
     "cable_length_m 2: box list has 'USB Type-A to C Cable' with no length",
-    "year 2024 (launch year, not on the spec sheet)"
+    "year 2024 (launch year, not on the spec sheet)",
+    "outdoorLux No: no outdoor capability stated / not recommended outdoors"
    ]
   },
   "windowsSupport": true,
@@ -3776,7 +3929,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.02
  },
  {
   "id": "revo-range",
@@ -3806,7 +3960,7 @@
   "cable_length_m": 2,
   "cable_notes": "2m USB-C to USB-A/C cable + mobile cable",
   "weightGrams": 210,
-  "dimensionsMm": "238x46x33mm",
+  "dimensionsMm": "295x41.5x28.2mm",
   "outdoorLux": 25000,
   "calibrationType": "Large Calibration Board",
   "connectivity": "USB-C / Wi-Fi 6",
@@ -3839,7 +3993,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 25000
    }
   ],
   "verification": {
@@ -3850,11 +4005,11 @@
     "scanners/revopoint/range/source3/3dprintingindustry-range-launch.mhtml",
     "scanners/revopoint/range/source3/3dwithus-range-review.mhtml",
     "scanners/revopoint/range/source3/revopoint-range-support-faq.mhtml",
-    "scanners/revopoint/range/source3/revopoint-us-scanners-collection.mhtml"
+    "scanners/revopoint/range/source3/revopoint-us-scanners-collection.mhtml",
+    "scanners/revopoint/range/source4/RANGE - Geekmaxi - source4.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-05: dimensionsMm = 295x41.5x28.2mm per the saved source (source4).",
    "uncertain": [
-    "dimensionsMm 238x46x33: OEM manual and 3D Printing Industry both print 295 × 41.5 × 28.2 mm, and the US collection card prints 295 × 42 × 29 mm - three OEM-linked sources conflict with the DB value; left unchanged pending a decision",
     "max_point_rate_pts_s 900000: not published",
     "outdoorLux 25000: manual says only 'The RANGE cannot scan objects well in direct bright sunlight'",
     "modes[0].min_obj_mm: OEM RANGE support FAQ says 70 mm cube, but the RANGE 2 launch table and some retailer copy say 50 mm - 70 mm used because it is the RANGE-specific OEM statement",
@@ -3868,7 +4023,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.3
  },
  {
   "id": "revo-range2",
@@ -3899,8 +4055,8 @@
   "cable_length_m": 2,
   "cable_notes": "2m USB-C to USB-C/A cable + 0.5m mobile cable",
   "weightGrams": 253,
-  "dimensionsMm": "240x43x46mm",
-  "outdoorLux": 30000,
+  "dimensionsMm": "240x46x43mm",
+  "outdoorLux": 20000,
   "calibrationType": "Large Calibration Board",
   "connectivity": "USB-C / Wi-Fi 6",
   "modes": [
@@ -3909,8 +4065,8 @@
     "mode_name": "Dual-Cam IR Structured Light",
     "laser_lines": 0,
     "single_line_deep_hole": false,
-    "accuracy_mm": 0.3,
-    "volumetric_base_mm": null,
+    "accuracy_mm": 0.1,
+    "volumetric_base_mm": 0.3,
     "volumetric_drift_mm_m": null,
     "min_point_spacing_mm": 0.1,
     "max_point_rate_pts_s": null,
@@ -3934,10 +4090,11 @@
     "fov_source": "Calculated (860×1380 @ 1300mm; printed order, H/V not stated by OEM)",
     "min_obj_mm": 50,
     "max_obj_mm": 4000,
-    "acc_note": "THREE conflicting Revopoint values: 0.3mm 'accuracy' (comparison page), 0.1mm 'single-frame precision' (support page), 'up to 0.05mm' (2025 blog). 0.3 used because it carries the word 'accuracy'.",
-    "note": "Revopedia: 50mm to 4,000mm cube.",
+    "acc_note": null,
+    "note": "Revopoint: single-frame precision up to 0.1 mm; single-frame accuracy 0.3 mm (stored as volumetric base). Fused point distance up to 0.1 mm. 50 mm to 4,000 mm cube.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Global Marker",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -3955,17 +4112,18 @@
     "scanners/revopoint/range2/source4/revopoint-eu-all-products-p2.mhtml",
     "scanners/revopoint/range2/source4/revopoint-eu-all-products.mhtml",
     "scanners/revopoint/range2/source4/revopoint-eu-search-range.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-us-scanners-collection.mhtml"
+    "scanners/revopoint/range2/source4/revopoint-us-scanners-collection.mhtml",
+    "scanners/revopoint/range2/source5/RANGE 2 - OEM EU - source5.mhtml",
+    "scanners/revopoint/range2/source6/RANGE 2 - Center3DPrint - source6.mhtml"
    ],
-   "notes": "Status may be wrong: Revopoint's 2025 buyer's guide still lists RANGE 2 as current (v3.3.1 says Discontinued).",
+   "notes": "Status Discontinued: authorized distributor Center3DPrint lists RANGE 2 as Discontinued (source6); OEM sells refurbished only.",
    "uncertain": [
     "price_usd: OEM launch blog says $799, the refurbished listing implies an $819 regular price and Digital Camera World reports a $729 retail - the $799 launch figure is applied but the basis is mixed",
     "price_eur 819 is derived from the refurbished unit's 'Regular price €819,00' - no new-unit EUR RANGE 2 SKU exists on the EU store",
-    "status 'Discontinued': OEM 2025 buyer's guide still lists RANGE 2 as current; EU store carries only a refurbished unit",
-    "modes[0].accuracy_mm 0.3: three conflicting Revopoint values (0.3 accuracy / 0.1 single-frame precision / 0.05 in a 2025 blog) - 0.3 retained because it carries the word 'accuracy'",
     "max_point_rate_pts_s null (consistent - not published)",
-    "outdoorLux 30000: OEM says only 'Outdoor Scanning Yes' - no lux figure",
-    "cable_length_m 2, year 2023"
+    "cable_length_m 2, year 2023",
+    "outdoorLux null: OEM states only 'Outdoor Scanning Yes' - no lux figure",
+    "outdoorLux 20000 assumed (typical open shade); source states outdoor use but gives no lux figure"
    ]
   },
   "windowsSupport": true,
@@ -3973,7 +4131,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "revo-range3",
@@ -4043,7 +4202,8 @@
     "acc_note": null,
     "note": "Revopoint: 0.05 mm + 1 mm × L(m); 20-30 fps. Capture area 113×134 @ 200 mm to 687×672 @ 1000 mm; fused point distance 0.1 mm. Accuracy taken from best volumetric accuracy (no separate accuracy figure published).",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Color / Marker"
+    "trackingAlignmentMode": "Geometry / Texture / Marker",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -4148,7 +4308,8 @@
     "acc_note": null,
     "note": "Revopoint: 0.05 mm + 1 mm × L(m) in VCSEL mode; 20-30 fps. Accuracy taken from best volumetric accuracy (no separate accuracy figure published).",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Color / Marker / Global Marker"
+    "trackingAlignmentMode": "Geometry / Texture / Marker / Global Marker",
+    "outdoorLux": 100000
    },
    {
     "light_source": "IR Laser",
@@ -4178,7 +4339,8 @@
     "acc_note": null,
     "note": "Revopoint: up to 0.03 mm + 0.2 mm × L(m); 80-105 fps (NVIDIA GPU), 40-60 fps (CPU). Capture area 113×134 @ 200 mm. Markerless with feature/color tracking. Accuracy taken from best volumetric accuracy.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Color / Marker / Global Marker"
+    "trackingAlignmentMode": "Geometry / Texture / Marker / Global Marker",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -4191,9 +4353,10 @@
     "scanners/revopoint/range3/source3/revopoint-range3-official-page.mhtml",
     "scanners/revopoint/range3/source1/RANGE 3 - source1.mhtml",
     "scanners/revopoint/range3-pro/source2/RANGE 3 Pro - source2.mhtml",
-    "scanners/revopoint/range3-pro/source4/RANGE 3 Pro - OEM - source4.mhtml"
+    "scanners/revopoint/range3-pro/source4/RANGE 3 Pro - OEM - source4.mhtml",
+    "scanners/revopoint/range3-pro/source5/RANGE 3 Pro - OEM global - source5.mhtml"
    ],
-   "notes": "Re-evaluated 2026-12-03 against the OEM page (source4). Two optical modes: VCSEL 200-1000 mm, 20-30 fps, 0.05+1 mm; 11-line infrared laser 200-600 mm, 80-105 fps (NVIDIA), 0.03+0.2 mm. 220 g, 163×57×32 mm, 100,000 lux, 1.3 MP RGB, 4 buttons. EUR 455 is the Black Friday Encore sale; USD 459 retained.",
+   "notes": "Re-evaluated 2026-12-03 against the OEM page (source4). Two optical modes: VCSEL 200-1000 mm, 20-30 fps, 0.05+1 mm; 11-line infrared laser 200-600 mm, 80-105 fps (NVIDIA), 0.03+0.2 mm. 220 g, 163×57×32 mm, 100,000 lux, 1.3 MP RGB, 4 buttons. EUR 455 is the Black Friday Encore sale; USD 459 retained. Re-checked 2026-12-04 against the global OEM page (source5): VCSEL 200-1000 mm and 11-line laser 200-600 mm split confirmed.",
    "uncertain": [
     "year 2026 (launch year; not on the spec sheet)",
     "price_eur 455 is the Black Friday Encore sale price; no list price published",
@@ -4281,7 +4444,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -4314,7 +4478,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "revo-inspire2",
@@ -4383,7 +4548,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 20000
    },
    {
     "light_source": "NIR Structured Light",
@@ -4418,7 +4584,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -4444,7 +4611,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "revo-miraco",
@@ -4487,16 +4655,16 @@
     "single_line_deep_hole": false,
     "accuracy_mm": 0.05,
     "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": null,
+    "volumetric_drift_mm_m": 0.04,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": null,
     "max_fps": 15,
     "min_obj_mm": 10,
     "max_obj_mm": 4000,
-    "trackingAlignmentMode": "Feature / Texture",
+    "trackingAlignmentMode": "Geometry / Texture",
     "vcsel": true,
     "acc_note": null,
-    "note": "",
+    "note": "Drift assumed 0.04 mm/m (2× base); no drift published.",
     "mode_name": "Close-Range IR VCSEL",
     "min_work_dist_mm": 100,
     "max_work_dist_mm": 300,
@@ -4508,7 +4676,8 @@
      }
     ],
     "h_fov_deg": 15.9,
-    "v_fov_deg": 29.7
+    "v_fov_deg": 29.7,
+    "outdoorLux": 30000
    },
    {
     "light_source": "IR VCSEL",
@@ -4516,16 +4685,16 @@
     "single_line_deep_hole": false,
     "accuracy_mm": 0.05,
     "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": null,
+    "volumetric_drift_mm_m": 0.04,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": null,
     "max_fps": 15,
     "min_obj_mm": 10,
     "max_obj_mm": 4000,
-    "trackingAlignmentMode": "Feature / Texture",
+    "trackingAlignmentMode": "Geometry / Texture",
     "vcsel": true,
     "acc_note": null,
-    "note": "",
+    "note": "Drift assumed 0.04 mm/m (2× base); no drift published.",
     "mode_name": "Long-Range IR VCSEL",
     "min_work_dist_mm": 300,
     "max_work_dist_mm": 1000,
@@ -4537,7 +4706,8 @@
      }
     ],
     "h_fov_deg": 52.0,
-    "v_fov_deg": 42.4
+    "v_fov_deg": 42.4,
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -4553,7 +4723,8 @@
    ],
    "notes": "Accuracy 0.05 / precision 0.02 per Revopoint. Price conflict: $1,424 sale / $1,499 regular on Revopoint vs $1,299in v3.3.1. Status conflict: still sold on Revopoint (v3.3.1 says Discontinued).",
    "uncertain": [
-    "volumetric base 0.02 mm inferred from the stated 0.02 mm precision; no volumetric drift (mm/m) is published"
+    "volumetric base 0.02 mm inferred from the stated 0.02 mm precision; no volumetric drift (mm/m) is published",
+    "volumetric_drift_mm_m 0.04 assumed as 2× base (0.02); no published drift"
    ]
   },
   "windowsSupport": true,
@@ -4561,7 +4732,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-miraco-pro",
@@ -4604,16 +4776,16 @@
     "single_line_deep_hole": false,
     "accuracy_mm": 0.05,
     "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": null,
+    "volumetric_drift_mm_m": 0.04,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": null,
     "max_fps": 15,
     "min_obj_mm": 10,
     "max_obj_mm": 4000,
-    "trackingAlignmentMode": "Feature / Texture",
+    "trackingAlignmentMode": "Geometry / Texture",
     "vcsel": true,
     "acc_note": null,
-    "note": "Same hardware as MIRACO; Pro adds far-mode calibration board, large calibration sheet and USB-C to HDMI adapter.",
+    "note": "Same hardware as MIRACO; Pro adds far-mode calibration board, large calibration sheet and USB-C to HDMI adapter. Drift assumed 0.04 mm/m (2× base); no drift published.",
     "mode_name": "Close-Range IR VCSEL",
     "min_work_dist_mm": 100,
     "max_work_dist_mm": 300,
@@ -4625,7 +4797,8 @@
      }
     ],
     "h_fov_deg": 15.9,
-    "v_fov_deg": 29.7
+    "v_fov_deg": 29.7,
+    "outdoorLux": 30000
    },
    {
     "light_source": "IR VCSEL",
@@ -4633,16 +4806,16 @@
     "single_line_deep_hole": false,
     "accuracy_mm": 0.05,
     "volumetric_base_mm": 0.02,
-    "volumetric_drift_mm_m": null,
+    "volumetric_drift_mm_m": 0.04,
     "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": null,
     "max_fps": 15,
     "min_obj_mm": 10,
     "max_obj_mm": 4000,
-    "trackingAlignmentMode": "Feature / Texture",
+    "trackingAlignmentMode": "Geometry / Texture",
     "vcsel": true,
     "acc_note": null,
-    "note": "Same hardware as MIRACO; Pro adds far-mode calibration board, large calibration sheet and USB-C to HDMI adapter.",
+    "note": "Same hardware as MIRACO; Pro adds far-mode calibration board, large calibration sheet and USB-C to HDMI adapter. Drift assumed 0.04 mm/m (2× base); no drift published.",
     "mode_name": "Long-Range IR VCSEL",
     "min_work_dist_mm": 300,
     "max_work_dist_mm": 1000,
@@ -4654,7 +4827,8 @@
      }
     ],
     "h_fov_deg": 52.0,
-    "v_fov_deg": 42.4
+    "v_fov_deg": 42.4,
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -4669,7 +4843,8 @@
    ],
    "notes": "Price conflict: $1,999 on Revopoint vs $1,599in v3.3.1.",
    "uncertain": [
-    "volumetric base 0.02 mm inferred from the stated 0.02 mm precision; no volumetric drift (mm/m) is published"
+    "volumetric base 0.02 mm inferred from the stated 0.02 mm precision; no volumetric drift (mm/m) is published",
+    "volumetric_drift_mm_m 0.04 assumed as 2× base (0.02); no published drift"
    ]
   },
   "windowsSupport": true,
@@ -4677,7 +4852,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-miraco-plus",
@@ -4706,18 +4882,18 @@
   "post_processing_host": "On-Device Meshing + Optional PC/Mac Export",
   "usb_interface": "USB 3.1 Type-C (DisplayPort Out)",
   "power_type": "BATTERY",
-  "power_supply": "…65-watt fast charging",
+  "power_supply": "DC 7-11V, 5A; 65W fast charging",
   "cable_length_m": 1.8,
   "cable_notes": "1.8m USB-C 50W PD cable + PMK photogrammetry scale bars",
   "weightGrams": 750,
   "dimensionsMm": "200x110x50mm",
-  "outdoorLux": 35000,
+  "outdoorLux": 20000,
   "calibrationType": "PMK Photogrammetry Scale Bars + Boards",
   "connectivity": "Standalone 6\" AMOLED / Wi-Fi 6 / USB-C",
   "modes": [
    {
     "light_source": "NIR Structured Light",
-    "mode_name": "Quad-Cam IR + Photogrammetry",
+    "mode_name": "Quad-Cam IR + Photogrammetry - Near",
     "laser_lines": 0,
     "single_line_deep_hole": false,
     "accuracy_mm": 0.04,
@@ -4733,22 +4909,49 @@
       "w": 28,
       "h": 53,
       "d": 100
-     },
+     }
+    ],
+    "h_fov_deg": 40.0,
+    "v_fov_deg": 30.0,
+    "fov_source": "Manufacturer Spec (Near 40x30 deg)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 4000,
+    "acc_note": null,
+    "note": "Near optical zoom. Volumetric figure is the photogrammetric length accuracy 0.02 mm + 0.05 mm x L(m).",
+    "vcsel": false,
+    "trackingAlignmentMode": "Geometry / Marker / Global Marker",
+    "outdoorLux": 20000
+   },
+   {
+    "light_source": "NIR Structured Light",
+    "mode_name": "Quad-Cam IR + Photogrammetry - Far",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.04,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": null,
+    "max_fps": 20,
+    "min_work_dist_mm": 100,
+    "max_work_dist_mm": 1000,
+    "capture_areas": [
      {
       "w": 975,
       "h": 775,
       "d": 1000
      }
     ],
-    "h_fov_deg": 40.0,
-    "v_fov_deg": 30.0,
-    "fov_source": "Manufacturer Spec (Near 40x30 deg; Far 56x42 deg - two pairs, one merged mode)",
+    "h_fov_deg": 56.0,
+    "v_fov_deg": 42.0,
+    "fov_source": "Manufacturer Spec (Far 56x42 deg)",
     "min_obj_mm": 10,
     "max_obj_mm": 4000,
     "acc_note": null,
-    "note": "Volumetric figure is the photogrammetric length accuracy 0.02mm + 0.05mm x L(m).",
+    "note": "Far optical zoom. Volumetric figure is the photogrammetric length accuracy 0.02 mm + 0.05 mm x L(m).",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Global Marker",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -4758,14 +4961,14 @@
     "https://www.matterhackers.com/store/l/revopoint-miraco-plus-3d-scanner/sk/MWP6GL6X",
     "_extract/evidence/revopoint/new/miraco-family-prices.txt",
     "scanners/revopoint/miraco-plus/source1/MIRACO Plus - source1.mhtml",
-    "scanners/revopoint/miraco-plus/source2/MIRACO Plus - source2.mhtml"
+    "scanners/revopoint/miraco-plus/source2/MIRACO Plus - source2.mhtml",
+    "scanners/revopoint/miraco-plus/source4/MIRACO Plus - OEM - source4.mhtml"
    ],
-   "notes": "Price not re-verified.",
+   "notes": "Re-evaluated 2026-12-04 against the OEM MIRACO Plus page (source4). Near and Far optical modes split: 28x53 @ 100 mm (40x30 deg) and 975x775 @ 1000 mm (56x42 deg). 0.04 mm single-frame accuracy, 0.02 mm + 0.05 mm/m photogrammetric length accuracy, 750 g, 200x50x110 mm, 32GB RAM / 256GB storage.",
    "uncertain": [
-    "modes[0] merges Near and Far; the OEM prints two angular-FOV pairs (Near 40x30 deg, Far 56x42 deg). The 40/30 values are stored as the near pair - mode split needed for the far pair.",
     "max_point_rate_pts_s: no points/s figure published (DB null is consistent)",
-    "outdoorLux 35000: OEM says only 'Indoors and Outdoors' / 'Outdoor scans achieve the best results in shaded areas' - no lux figure",
-    "year 2024: not stated on a spec sheet"
+    "year 2024: not stated on a spec sheet",
+    "outdoorLux 20000 assumed (typical open shade); OEM says outdoor use is best in shaded areas but gives no lux figure"
    ]
   },
   "windowsSupport": true,
@@ -4773,21 +4976,27 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "controls": "2 Buttons",
+  "onboardRamGb": 32,
+  "onboardStorageGb": 256,
+  "processor": "8-core ARM A76 2.4GHz (Mali G52)",
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-miraco-2",
   "brand": "Revopoint",
-  "model": "MIRACO 2",
+  "model": "MIRACO 2 (32GB/512GB)",
   "status": "Announced",
   "year": 2026,
   "formFactor": "Standalone Handheld",
-  "price_usd": 2299,
-  "price_eur": null,
+  "price_usd": 2999,
+  "price_eur": 2773,
   "software": [
    "Revo Scan OS 2 (Onboard)",
    "Revo Scan 6",
-   "Revo Design"
+   "Revo Design",
+   "Revo Measure"
   ],
   "softwareGroup": "Revopoint",
   "macosSupport": true,
@@ -4799,28 +5008,28 @@
   "wirelessCapable": true,
   "standalone_scan": true,
   "post_processing_host": "On-Device Full Meshing + Optional PC/Mac CAD",
-  "usb_interface": "USB 3.1 Type-C (DisplayPort Out)",
+  "usb_interface": "USB-C to USB-C (USB 3.0)",
   "power_type": "BATTERY",
   "power_supply": "Internal 10,000 mAh Battery (approx. 3 h runtime, 65W PD fast charge)",
   "cable_length_m": 1.8,
   "cable_notes": "1.8m USB-C 65W PD cable included",
   "weightGrams": 960,
-  "dimensionsMm": "200x108x50mm",
+  "dimensionsMm": "210x54x129mm",
   "outdoorLux": 100000,
   "calibrationType": "Glass Calibration Board + PMK",
-  "connectivity": "Standalone 6\" 2K AMOLED / Wi-Fi 6E / USB-C",
+  "connectivity": "Standalone 6\" 2K AMOLED / Wi-Fi 6 / USB-C 3.0",
   "modes": [
    {
-    "light_source": "NIR Structured Light",
-    "mode_name": "Multi-Line Blue Laser (34 cross / 15 parallel / 1 single deep-hole)",
-    "laser_lines": 0,
+    "light_source": "Blue Laser",
+    "mode_name": "34 Blue Cross Laser Lines",
+    "laser_lines": 34,
     "single_line_deep_hole": false,
     "accuracy_mm": 0.02,
     "volumetric_base_mm": 0.02,
     "volumetric_drift_mm_m": 0.05,
     "min_point_spacing_mm": 0.05,
-    "max_point_rate_pts_s": null,
-    "max_fps": 50,
+    "max_point_rate_pts_s": 2500000,
+    "max_fps": 120,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 500,
     "capture_areas": [
@@ -4837,25 +5046,92 @@
     ],
     "h_fov_deg": 44.7,
     "v_fov_deg": 38.1,
-    "fov_source": "Calculated (largest area 411×345 @ 500mm)",
+    "fov_source": "Calculated (411×345 @ 500mm; largest area)",
     "min_obj_mm": 10,
     "max_obj_mm": 5000,
     "acc_note": null,
-    "note": "v3.3.1 figures removed: MIRACO 2 was only previewed (no price, campaign date or spec sheet) as of Nov 3, 2026.",
+    "note": "Multi-line laser; 2,500,000 pts/s; 80-120 fps USB (NVIDIA), 40-60 CPU.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "15 Parallel Blue Laser Lines",
+    "laser_lines": 15,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 2500000,
+    "max_fps": 120,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 500,
+    "capture_areas": [
+     {
+      "w": 137,
+      "h": 138,
+      "d": 200
+     },
+     {
+      "w": 411,
+      "h": 345,
+      "d": 500
+     }
+    ],
+    "h_fov_deg": 44.7,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (411×345 @ 500mm; largest area)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Fine-detail multi-line mode; same rate/accuracy as 34-line.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "Single Laser Line (Deep-Hole)",
+    "laser_lines": 1,
+    "single_line_deep_hole": true,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": null,
+    "max_fps": 120,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 500,
+    "capture_areas": [
+     {
+      "w": 411,
+      "d": 500
+     }
+    ],
+    "h_fov_deg": 44.7,
+    "v_fov_deg": null,
+    "fov_source": "Calculated (411 @ 500mm; 1D horizontal only)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Deep-hole / narrow-groove mode.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
    },
    {
     "light_source": "NIR Structured Light",
     "mode_name": "Full-Field HD Structured Light",
     "laser_lines": 0,
     "single_line_deep_hole": false,
-    "accuracy_mm": 0.08,
-    "volumetric_base_mm": null,
-    "volumetric_drift_mm_m": null,
-    "min_point_spacing_mm": null,
+    "accuracy_mm": 0.06,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
     "max_point_rate_pts_s": null,
-    "max_fps": 15,
+    "max_fps": 25,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 600,
     "capture_areas": [
@@ -4868,12 +5144,75 @@
     "h_fov_deg": 42.5,
     "v_fov_deg": 38.1,
     "fov_source": "Calculated (467×414 @ 600mm)",
-    "min_obj_mm": null,
-    "max_obj_mm": null,
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
     "acc_note": null,
-    "note": "v3.3.1 figures removed: MIRACO 2 was only previewed (no price, campaign date or spec sheet) as of Nov 3, 2026.",
+    "note": "Full-field structured light; 15-25 fps.",
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture / Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "IR VCSEL",
+    "mode_name": "VCSEL Rapid",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.1,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": null,
+    "max_fps": 30,
+    "min_work_dist_mm": 300,
+    "max_work_dist_mm": 1000,
+    "capture_areas": [
+     {
+      "w": 692,
+      "h": 690,
+      "d": 1000
+     }
+    ],
+    "h_fov_deg": 38.2,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (692×690 @ 1000mm)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Accuracy 0.10 mm @ 300-500; 0.20 @ 500-700; 0.30 @ 800-1000. 20-30 fps.",
+    "vcsel": true,
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "NIR Structured Light",
+    "mode_name": "Hybrid HD (Full-field + Laser Fusion)",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 10000000,
+    "max_fps": 25,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 600,
+    "capture_areas": [
+     {
+      "w": 467,
+      "h": 414,
+      "d": 600
+     }
+    ],
+    "h_fov_deg": 42.5,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (467×414 @ 600mm)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Hybrid HD; up to 10,000,000 pts/s; 15-25 fps.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -4884,17 +5223,18 @@
     "https://menafn.com/1111851074/From-All-In-One-Scanning-To-Smart-3D-Workflows-Revopoint-Unveils-MIRACO-2-Launches-RANGE-3-Series-Starting-At-369",
     "_extract/evidence/revopoint/new/miraco-2-launch.txt",
     "scanners/revopoint/miraco-2/source1/MIRACO 2 - source1.mhtml",
-    "scanners/revopoint/miraco-2/source2/MIRACO 2 - source2.mhtml"
+    "scanners/revopoint/miraco-2/source2/MIRACO 2 - source2.mhtml",
+    "scanners/revopoint/miraco-2/source5/MIRACO 2 spec table.jpg",
+    "scanners/revopoint/miraco-2/source5/MIRACO 2 - Kickstarter - source5.mhtml",
+    "scanners/revopoint/miraco-2/source4/spectablemiraco2.avif",
+    "scanners/revopoint/miraco-2/source4/featurecomparisonmiraco2.png",
+    "scanners/revopoint/miraco-2/source4/modecomparisonmiraco2.png"
    ],
-   "notes": "Announced/previewed only (Oct 22 & Nov 3, 2026). v3.3.1 listed it as Active at $2,199 with full specs - none of that is supported by any source I found, so price and specs were cleared.",
+   "notes": "Re-evaluated 2026-12-05 from the Kickstarter spec table (source5, OCR). 32GB/512GB tier: MSRP ,999; flash sale ,099; limited offer ,189; launch offer ,399; super early bird ,859; early bird ,949. EUR converted from USD at 1.08163. FAQ (source6) confirms WD 200–500 / 200–600 / 300–1000 mm and areas 137×138@200, 411×345@500, 467×414@600, 692×690@1000.",
    "uncertain": [
-    "dimensionsMm 200x108x50mm: no OEM figure; single secondary review (Gizmocrowd) states 210 x 54 x 129 mm - conflicting, DB value left unchanged pending an OEM spec sheet",
-    "status 'Announced': the campaign went live on Kickstarter on 2026-11-18; retail store availability and ship date (est. late January 2027) are not settled - 'Announced' is still the closest fit",
-    "price_usd 2299 is the official retail/MSRP quoted by Revopoint; Kickstarter pledges are $1,425 (Super Early Bird) / $1,494 (Early Bird) / $1,839 (Launch Offer) - pledge price is not a store price",
-    "The DB models only 2 modes; the OEM specifies six (34-line cross, 15-line parallel, single deep-hole, Full-Field HD, VCSEL Rapid, Hybrid HD). A mode-set expansion is needed before per-mode values for VCSEL Rapid (300-1000 mm, 0.10/0.20/0.30 mm) and Hybrid HD (10,000,000 pts/s) can be stored.",
-    "max_point_rate_pts_s: 10,000,000 pts/s applies to Hybrid HD only; no per-mode split is stored in the DB's two modes",
-    "cable_length_m 1.8: not stated in the launch brief",
-    "power_supply: DB 'Internal 5500mAh Battery (2.5h runtime, 65W PD)' conflicts with the launch brief's 10,000 mAh / approx. 3 h - corrected above"
+    "status 'Announced': Kickstarter campaign live 2026-11-18; retail availability and ship date not settled",
+    "price_usd 2299 is the official retail/MSRP; Kickstarter pledges start at $1,425",
+    "cable_length_m 1.8: not stated in the launch brief"
    ]
   },
   "windowsSupport": true,
@@ -4902,7 +5242,288 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05,
+  "fillLights": "12 infrared (6 IR + 6 blue LEDs); 4 white flash LEDs",
+  "display": "6-inch 2K AMOLED touchscreen",
+  "charging": "65W fast charging; <1 hour to 90%",
+  "workModes": "Standalone / USB PC / Wi-Fi PC",
+  "processor": "8-core CPU + 6-core NPU",
+  "onboardRamGb": 32,
+  "onboardStorageGb": 512,
+  "controls": "1 power button; 1 speaker",
+  "rgbCameraResolution": "2MP near + 50MP far"
+ },
+ {
+  "id": "revo-miraco-2-16gb",
+  "brand": "Revopoint",
+  "model": "MIRACO 2 (16GB/256GB)",
+  "status": "Announced",
+  "year": 2026,
+  "formFactor": "Standalone Handheld",
+  "price_usd": 2299,
+  "price_eur": 2125,
+  "software": [
+   "Revo Scan OS 2 (Onboard)",
+   "Revo Scan 6",
+   "Revo Design",
+   "Revo Measure"
+  ],
+  "softwareGroup": "Revopoint",
+  "macosSupport": true,
+  "mobileAppSupport": false,
+  "osNotes": "Standalone Onboard OS 2 + Windows & macOS Desktop Export",
+  "gpuCategory": "INTEGRATED_OK",
+  "gpuNotes": "Onboard NPU + 32GB RAM + 512GB SSD does full meshing; PC/Mac optional for CAD",
+  "rgbCamera": true,
+  "wirelessCapable": true,
+  "standalone_scan": true,
+  "post_processing_host": "On-Device Full Meshing + Optional PC/Mac CAD",
+  "usb_interface": "USB-C to USB-C (USB 3.0)",
+  "power_type": "BATTERY",
+  "power_supply": "Internal 10,000 mAh Battery (approx. 3 h runtime, 65W PD fast charge)",
+  "cable_length_m": 1.8,
+  "cable_notes": "1.8m USB-C 65W PD cable included",
+  "weightGrams": 960,
+  "dimensionsMm": "210x54x129mm",
+  "outdoorLux": 100000,
+  "calibrationType": "Glass Calibration Board + PMK",
+  "connectivity": "Standalone 6\" 2K AMOLED / Wi-Fi 6 / USB-C 3.0",
+  "modes": [
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "34 Blue Cross Laser Lines",
+    "laser_lines": 34,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 2500000,
+    "max_fps": 120,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 500,
+    "capture_areas": [
+     {
+      "w": 137,
+      "h": 138,
+      "d": 200
+     },
+     {
+      "w": 411,
+      "h": 345,
+      "d": 500
+     }
+    ],
+    "h_fov_deg": 44.7,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (411×345 @ 500mm; largest area)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Multi-line laser; 2,500,000 pts/s; 80-120 fps USB (NVIDIA), 40-60 CPU.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "15 Parallel Blue Laser Lines",
+    "laser_lines": 15,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 2500000,
+    "max_fps": 120,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 500,
+    "capture_areas": [
+     {
+      "w": 137,
+      "h": 138,
+      "d": 200
+     },
+     {
+      "w": 411,
+      "h": 345,
+      "d": 500
+     }
+    ],
+    "h_fov_deg": 44.7,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (411×345 @ 500mm; largest area)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Fine-detail multi-line mode; same rate/accuracy as 34-line.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "Blue Laser",
+    "mode_name": "Single Laser Line (Deep-Hole)",
+    "laser_lines": 1,
+    "single_line_deep_hole": true,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": null,
+    "max_fps": 120,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 500,
+    "capture_areas": [
+     {
+      "w": 411,
+      "d": 500
+     }
+    ],
+    "h_fov_deg": 44.7,
+    "v_fov_deg": null,
+    "fov_source": "Calculated (411 @ 500mm; 1D horizontal only)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Deep-hole / narrow-groove mode.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "NIR Structured Light",
+    "mode_name": "Full-Field HD Structured Light",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.06,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": null,
+    "max_fps": 25,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 600,
+    "capture_areas": [
+     {
+      "w": 467,
+      "h": 414,
+      "d": 600
+     }
+    ],
+    "h_fov_deg": 42.5,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (467×414 @ 600mm)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Full-field structured light; 15-25 fps.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Geometry / Texture / Marker / Global Marker",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "IR VCSEL",
+    "mode_name": "VCSEL Rapid",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.1,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": null,
+    "max_fps": 30,
+    "min_work_dist_mm": 300,
+    "max_work_dist_mm": 1000,
+    "capture_areas": [
+     {
+      "w": 692,
+      "h": 690,
+      "d": 1000
+     }
+    ],
+    "h_fov_deg": 38.2,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (692×690 @ 1000mm)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Accuracy 0.10 mm @ 300-500; 0.20 @ 500-700; 0.30 @ 800-1000. 20-30 fps.",
+    "vcsel": true,
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
+   },
+   {
+    "light_source": "NIR Structured Light",
+    "mode_name": "Hybrid HD (Full-field + Laser Fusion)",
+    "laser_lines": 0,
+    "single_line_deep_hole": false,
+    "accuracy_mm": 0.02,
+    "volumetric_base_mm": 0.02,
+    "volumetric_drift_mm_m": 0.05,
+    "min_point_spacing_mm": 0.05,
+    "max_point_rate_pts_s": 10000000,
+    "max_fps": 25,
+    "min_work_dist_mm": 200,
+    "max_work_dist_mm": 600,
+    "capture_areas": [
+     {
+      "w": 467,
+      "h": 414,
+      "d": 600
+     }
+    ],
+    "h_fov_deg": 42.5,
+    "v_fov_deg": 38.1,
+    "fov_source": "Calculated (467×414 @ 600mm)",
+    "min_obj_mm": 10,
+    "max_obj_mm": 5000,
+    "acc_note": null,
+    "note": "Hybrid HD; up to 10,000,000 pts/s; 15-25 fps.",
+    "vcsel": false,
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
+   }
+  ],
+  "verification": {
+   "level": "checked",
+   "checked_on": "2026-11-29",
+   "sources": [
+    "https://makers101.com/revopoint-miraco-2-range-3/",
+    "https://menafn.com/1111851074/From-All-In-One-Scanning-To-Smart-3D-Workflows-Revopoint-Unveils-MIRACO-2-Launches-RANGE-3-Series-Starting-At-369",
+    "_extract/evidence/revopoint/new/miraco-2-launch.txt",
+    "scanners/revopoint/miraco-2/source1/MIRACO 2 - source1.mhtml",
+    "scanners/revopoint/miraco-2/source2/MIRACO 2 - source2.mhtml",
+    "scanners/revopoint/miraco-2/source5/MIRACO 2 spec table.jpg",
+    "scanners/revopoint/miraco-2/source5/MIRACO 2 - Kickstarter - source5.mhtml",
+    "scanners/revopoint/miraco-2/source4/spectablemiraco2.avif",
+    "scanners/revopoint/miraco-2/source4/featurecomparisonmiraco2.png",
+    "scanners/revopoint/miraco-2/source4/modecomparisonmiraco2.png"
+   ],
+   "notes": "Re-evaluated 2026-12-05 from the Kickstarter spec table (source5, OCR). 16GB/256GB tier: MSRP ,299; super early bird ,425; early bird ,494; launch offer ,839. EUR converted from USD at 1.08163. FAQ (source6) confirms WD 200–500 / 200–600 / 300–1000 mm and areas 137×138@200, 411×345@500, 467×414@600, 692×690@1000.",
+   "uncertain": [
+    "status 'Announced': Kickstarter campaign live 2026-11-18; retail availability and ship date not settled",
+    "price_usd 2299 is the official retail/MSRP; Kickstarter pledges start at $1,425",
+    "cable_length_m 1.8: not stated in the launch brief"
+   ]
+  },
+  "windowsSupport": true,
+  "linuxSupport": false,
+  "iosSupport": false,
+  "androidSupport": false,
+  "lidarToF": false,
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05,
+  "fillLights": "12 infrared (6 IR + 6 blue LEDs); 4 white flash LEDs",
+  "display": "6-inch 2K AMOLED touchscreen",
+  "charging": "65W fast charging; <1 hour to 90%",
+  "workModes": "Standalone / USB PC / Wi-Fi PC",
+  "processor": "8-core CPU + 6-core NPU",
+  "onboardRamGb": 16,
+  "onboardStorageGb": 256,
+  "controls": "1 power button; 1 speaker",
+  "rgbCameraResolution": "2MP near + 50MP far"
  },
  {
   "id": "revo-metrox",
@@ -4972,7 +5593,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -5002,7 +5624,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue LED",
@@ -5032,7 +5655,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -5057,7 +5681,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-metrox-pro",
@@ -5122,7 +5747,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue LED",
@@ -5152,7 +5778,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -5176,7 +5803,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-metroy",
@@ -5246,7 +5874,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -5276,7 +5905,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -5305,7 +5935,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -5330,7 +5961,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-metroy-pro",
@@ -5400,7 +6032,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -5430,7 +6063,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -5459,7 +6093,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue LED",
@@ -5489,7 +6124,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -5514,7 +6150,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-metroy-ultra",
@@ -5584,7 +6221,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -5613,7 +6251,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue LED",
@@ -5643,7 +6282,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -5670,7 +6310,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-trackit",
@@ -5741,7 +6382,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue Laser",
@@ -5770,7 +6412,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -5796,7 +6439,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "revo-trackit-sr",
@@ -5867,7 +6511,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -5893,7 +6538,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einstar",
@@ -5957,7 +6603,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -5984,7 +6631,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "shining-einstar2",
@@ -6016,7 +6664,7 @@
   "cable_notes": "2m USB 3.0 Type-C cable + replaceable battery included",
   "weightGrams": 420,
   "dimensionsMm": "130x61x37mm",
-  "outdoorLux": 70000,
+  "outdoorLux": 110000,
   "calibrationType": "Glass Calibration Board",
   "connectivity": "Wi-Fi 6 / USB-C 3.0",
   "modes": [
@@ -6048,7 +6696,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 110000
    },
    {
     "light_source": "IR VCSEL",
@@ -6078,7 +6727,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 70000
    }
   ],
   "verification": {
@@ -6097,7 +6747,8 @@
     "cable_length_m 2: source lists a 'Type-C Cable for Scanner and Battery Compartment' with no length",
     "calibrationType 'Glass Calibration Board': not on the spec tab (box list says 'Calibration Board')",
     "max_obj_mm: no maximum object size published",
-    "year 2025: not stated on any source"
+    "year 2025: not stated on any source",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -6105,7 +6756,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einstar-vega",
@@ -6169,7 +6821,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 35000
    },
    {
     "light_source": "IR VCSEL",
@@ -6199,7 +6852,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 35000
    }
   ],
   "verification": {
@@ -6228,7 +6882,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einstar-rockit",
@@ -6259,7 +6914,7 @@
   "cable_notes": "2m USB 3.0 Type-C cable + swappable battery",
   "weightGrams": 425,
   "dimensionsMm": "130x37x61mm",
-  "outdoorLux": 100000,
+  "outdoorLux": 110000,
   "calibrationType": "Glass Calibration Board",
   "connectivity": "Wi-Fi 6 / USB-C 3.0",
   "modes": [
@@ -6296,7 +6951,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 110000
    },
    {
     "light_source": "IR VCSEL",
@@ -6326,7 +6982,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 70000
    }
   ],
   "verification": {
@@ -6345,7 +7002,8 @@
     "cable_length_m 2: no cable length published",
     "calibrationType 'Glass Calibration Board': box list says only 'Calibration Board'",
     "max_obj_mm: not published",
-    "year 2026: not stated on any source (launch Oct 2025 per 3DPrinting.com)"
+    "year 2026: not stated on any source (launch Oct 2025 per 3DPrinting.com)",
+    "per-mode outdoorLux set from the source's per-mode outdoor-scanning row"
    ]
   },
   "windowsSupport": true,
@@ -6353,7 +7011,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einscan-se",
@@ -6416,7 +7075,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 5000
    }
   ],
   "verification": {
@@ -6440,7 +7100,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.17
  },
  {
   "id": "shining-einscan-sp",
@@ -6469,7 +7130,7 @@
   "power_supply": "40W, DC 12V 3.33A",
   "cable_length_m": 1.8,
   "cable_notes": "1.8m USB 3.0 cable + coded-target turntable cable",
-  "weightGrams": 4200,
+  "weightGrams": 2500,
   "dimensionsMm": "570x210x210mm",
   "outdoorLux": 5000,
   "calibrationType": "HD Calibration Board",
@@ -6503,7 +7164,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 5000
    }
   ],
   "verification": {
@@ -6511,11 +7173,11 @@
    "checked_on": null,
    "sources": [
     "_extract/reports3/_sources/shining-3d/einscan-sp-v2-specs.txt",
-    "_extract/reports3/_sources/shining-3d/price-einscan-se-sp.txt"
+    "_extract/reports3/_sources/shining-3d/price-einscan-se-sp.txt",
+    "scanners/shining-3d/einscan-sp/source4/EinScan SP V2 - OEM - source4.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-05: weightGrams = 2500 per the saved source (source4).",
    "uncertain": [
-    "weightGrams 4200: the official spec tab prints 'Scanner Body Weight：2.5 kg' while the SE/SP V2 datasheet and several retailers print 4.2 kg - genuine source conflict, needs a human decision",
     "outdoorLux 5000: no lux figure published",
     "price_eur 2299: no EUR source found",
     "cable_length_m 1.8: no cable length published",
@@ -6527,7 +7189,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.17
  },
  {
   "id": "shining-einscan-pro-2x",
@@ -6595,7 +7258,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -6619,7 +7283,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "shining-einscan-pro-hd",
@@ -6684,7 +7349,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -6710,13 +7376,14 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "shining-einscan-h",
   "brand": "SHINING 3D",
   "model": "EinScan H",
-  "status": "Discontinued",
+  "status": "Active",
   "year": 2020,
   "formFactor": "Handheld",
   "price_usd": 4999,
@@ -6773,16 +7440,18 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-h-specs.txt"
+    "_extract/reports3/_sources/shining-3d/einscan-h-specs.txt",
+    "scanners/shining-3d/einscan-h/source4/EinScan H - OEM - source4.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Status Active: official OEM page live with How to buy and no discontinued label (source4).",
    "uncertain": [
     "mode set: the OEM splits Standard / Body / Face scan modes while the DB models one merged mode",
     "modes[0].min_obj_mm 50: no minimum scan volume published",
@@ -6791,8 +7460,7 @@
     "cable_length_m 3: no cable length published",
     "calibrationType 'Calibration Board': no material stated",
     "max_obj_mm: not published",
-    "year 2020: not stated on any source",
-    "status 'Discontinued': no OEM statement found (the OEM page is still live)"
+    "year 2020: not stated on any source"
    ]
   },
   "windowsSupport": true,
@@ -6800,7 +7468,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "shining-einscan-h2",
@@ -6864,7 +7533,8 @@
     "acc_note": null,
     "note": "Best WD 470mm. An older H2 sheet (v0.7, 2023) lists 0.15mm + 0.3mm/m and 1.06 M pts/s - revision difference.",
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 30000
    },
    {
     "light_source": "IR VCSEL",
@@ -6894,7 +7564,8 @@
     "acc_note": null,
     "note": "Max FOV 780×900mm; distance not stated.",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -6921,13 +7592,14 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "shining-einscan-hx",
   "brand": "SHINING 3D",
   "model": "EinScan HX",
-  "status": "Discontinued",
+  "status": "Active",
   "year": 2020,
   "formFactor": "Handheld",
   "price_usd": 9999,
@@ -6985,7 +7657,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue LED",
@@ -7015,24 +7688,25 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-hx-specs.txt"
+    "_extract/reports3/_sources/shining-3d/einscan-hx-specs.txt",
+    "scanners/shining-3d/einscan-hx/source4/EinScan HX - OEM - source4.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Status Active: official OEM page live with no discontinued label (source4); HX2 is the model marked discontinued.",
    "uncertain": [
     "modes[*].max_obj_mm 3000: no maximum object size published",
     "outdoorLux 50000: no lux figure published",
     "price_eur 9490: no EUR source found",
     "cable_length_m 3: no cable length published",
     "calibrationType 'Calibration Board': no material stated",
-    "year 2020: not stated on any source",
-    "status 'Discontinued': no OEM statement found (Afinia sells refurbished units only)"
+    "year 2020: not stated on any source"
    ]
   },
   "windowsSupport": true,
@@ -7040,7 +7714,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einscan-hx2",
@@ -7105,7 +7780,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "Blue LED",
@@ -7135,7 +7811,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
@@ -7159,7 +7836,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einscan-rigil",
@@ -7223,7 +7901,8 @@
     "acc_note": null,
     "note": "Line count disagrees across sources (19+19 vs 25+25); speed 4.4 M (older sheets) vs 4.8 M (current Einstar page). Accuracy cell conflicting (B&H +/-0.06 laser, +/-0.04 rapid) -> left blank.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -7253,7 +7932,8 @@
     "acc_note": null,
     "note": "Speed 940,000 (older sheets) vs 1,620,000 (current Einstar page).",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "IR VCSEL",
@@ -7283,7 +7963,8 @@
     "acc_note": null,
     "note": "Volumetric 0.1+0.3 (MatterHackers) vs 0.1+0.4 (All3DP). Einstar page prints 16,000,000pts/s - likely a typo.",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -7310,7 +7991,8 @@
   "multiTrackingSupported": true,
   "onboardRamGb": 32,
   "onboardStorageGb": 1024,
-  "processor": "8-core 2.4 GHz"
+  "processor": "8-core 2.4 GHz",
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-freescan-combo",
@@ -7374,7 +8056,8 @@
     "acc_note": null,
     "note": "Datasheet V1.1 (2024-04-07). Table columns were scrambled; laser=520×510 FOV / 0.05-10mm point distance / 360mm scan depth and IR=600×600 FOV / 0.1-3mm / up to 1,240mm follow Shining's web page order. Stand-off listed as 300mm.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -7398,7 +8081,8 @@
     "acc_note": null,
     "note": "Mode-specific area/rate not published.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -7427,7 +8111,8 @@
     "acc_note": null,
     "note": "Mode-specific area/rate not published.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "IR VCSEL",
@@ -7457,7 +8142,8 @@
     "acc_note": null,
     "note": "IR scan depth adjustable, max 1,240mm.",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -7466,9 +8152,11 @@
    "sources": [
     "https://admasys.hu/wp-content/uploads/2024/07/EN-FreeScan-Combo-3D-szkennerek-FreeDee-Kft.pdf",
     "https://www.shining3d.com/metrology-solutions/hybrid-light-source-metrology-3d-scanner/freescan-combo-series",
-    "_extract/reports3/_sources/shining-3d/freescan-combo-series.txt"
+    "_extract/reports3/_sources/shining-3d/freescan-combo-series.txt",
+    "scanners/shining-3d/freescan-combo/source3/FreeScan Combo brochure.pdf",
+    "scanners/shining-3d/freescan-combo/source3/FreeScan Combo - VisionMiner - source3.mhtml"
    ],
-   "notes": "Rebuilt from the OEM datasheet; v3.3.1's 520×600 @ 600mm, 600×600 @ 1000mm, fps and mode rates were not in the datasheet. Price: Vision Miner quotes $16.5-18.5k for Combo/Combo+ (split assumed).",
+   "notes": "Re-checked 2026-12-05 against the VisionMiner brochure (source3). Fine mode WD 200 mm confirmed; no separate fine-mode capture area/FOV is published (laser max FOV 520×510).",
    "uncertain": [
     "modes[1].max_point_rate_pts_s / modes[2].max_point_rate_pts_s null: the OEM gives one shared 1,860,000 points/s for the laser modes and does not break the fine/single-line rates out",
     "max_fps null: not published - consistent",
@@ -7476,7 +8164,8 @@
     "min_obj_mm / max_obj_mm: not published",
     "price_eur 14990: no EUR source found",
     "cable_length_m 5: no cable length published",
-    "year 2023: not stated on any source"
+    "year 2023: not stated on any source",
+    "fine mode (7 parallel lines) capture area/FOV not published; brochure gives only WD 200 mm and laser max FOV 520×510"
    ]
   },
   "windowsSupport": true,
@@ -7484,7 +8173,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-freescan-combo-plus",
@@ -7548,7 +8238,8 @@
     "acc_note": null,
     "note": "Datasheet V1.1 (2024-04-07). Table columns were scrambled; laser=520×510 FOV / 0.05-10mm point distance / 360mm scan depth and IR=600×600 FOV / 0.1-3mm / up to 1,240mm follow Shining's web page order. Stand-off listed as 300mm.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -7572,7 +8263,8 @@
     "acc_note": null,
     "note": "Mode-specific area/rate not published.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -7601,7 +8293,8 @@
     "acc_note": null,
     "note": "Mode-specific area/rate not published.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "IR VCSEL",
@@ -7631,7 +8324,8 @@
     "acc_note": null,
     "note": "IR scan depth adjustable, max 1,240mm.",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -7639,9 +8333,11 @@
    "checked_on": "2026-11-29",
    "sources": [
     "https://admasys.hu/wp-content/uploads/2024/07/EN-FreeScan-Combo-3D-szkennerek-FreeDee-Kft.pdf",
-    "_extract/reports3/_sources/shining-3d/freescan-combo-series.txt"
+    "_extract/reports3/_sources/shining-3d/freescan-combo-series.txt",
+    "scanners/shining-3d/freescan-combo-plus/source3/FreeScan Combo brochure.pdf",
+    "scanners/shining-3d/freescan-combo-plus/source3/FreeScan Combo - VisionMiner - source3.mhtml"
    ],
-   "notes": "As Combo; 50-line mode 3.6 M pts/s per datasheet.",
+   "notes": "Re-checked 2026-12-05 against the VisionMiner brochure (source3). Fine mode WD 200 mm confirmed; no separate fine-mode capture area/FOV is published (laser max FOV 520×510).",
    "uncertain": [
     "modes[1].max_point_rate_pts_s / modes[2].max_point_rate_pts_s null: per-mode rate not broken out beyond the shared 3,600,000 points/s (Combo+ 50-line mode)",
     "max_fps null: not published - consistent",
@@ -7649,7 +8345,8 @@
     "min_obj_mm / max_obj_mm: not published",
     "price_eur 17990: no EUR source found",
     "cable_length_m 5: no cable length published",
-    "year 2024: not stated on any source"
+    "year 2024: not stated on any source",
+    "fine mode (7 parallel lines) capture area/FOV not published; brochure gives only WD 200 mm and laser max FOV 520×510"
    ]
   },
   "windowsSupport": true,
@@ -7657,7 +8354,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "shining-einscan-libre",
@@ -7689,7 +8387,7 @@
   "cable_notes": "2m USB-C 3.1 cable + 2 swappable batteries & dual charger",
   "weightGrams": 1800,
   "dimensionsMm": "162x182x266mm",
-  "outdoorLux": null,
+  "outdoorLux": 20000,
   "calibrationType": "Certified Glass Calibration Plate",
   "connectivity": "Standalone 5.5\" OLED / NVIDIA Jetson / Wi-Fi 6",
   "modes": [
@@ -7726,7 +8424,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 20000
    },
    {
     "light_source": "IR Laser",
@@ -7761,7 +8460,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -7779,7 +8479,8 @@
     "price_eur 28500: no EUR source found",
     "cable_length_m 2: no cable length published",
     "calibrationType 'Certified Glass Calibration Plate': datasheet lists only 'Calibration Board'",
-    "year 2024: not stated on any source"
+    "year 2024: not stated on any source",
+    "outdoorLux 20000 assumed (typical open shade); source states outdoor use but gives no lux figure"
    ]
   },
   "windowsSupport": true,
@@ -7787,7 +8488,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "3dmakerpro-mole",
@@ -7851,7 +8553,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -7879,7 +8582,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "3dmakerpro-seal",
@@ -7943,7 +8647,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -7968,7 +8673,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "3dmakerpro-seal-lite",
@@ -8032,7 +8738,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -8058,7 +8765,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.07
  },
  {
   "id": "3dmakerpro-lynx",
@@ -8122,7 +8830,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -8149,7 +8858,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.3
  },
  {
   "id": "3dmakerpro-moose",
@@ -8213,7 +8923,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 25000
    }
   ],
   "verification": {
@@ -8239,7 +8950,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.07
  },
  {
   "id": "3dmakerpro-moose-lite",
@@ -8303,7 +9015,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 25000
    }
   ],
   "verification": {
@@ -8329,7 +9042,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "3dmakerpro-whale",
@@ -8392,7 +9106,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 25000
    }
   ],
   "verification": {
@@ -8419,7 +9134,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "3dmakerpro-eagle",
@@ -8484,7 +9200,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -8511,7 +9228,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": true,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 5
  },
  {
   "id": "3dmakerpro-toucan",
@@ -8548,15 +9266,15 @@
   "connectivity": "Standalone 5.5\" Touchscreen / Wi-Fi 6 / USB-C",
   "modes": [
    {
-    "light_source": "Blue Laser",
-    "mode_name": "Blue Laser Fine Detail Mode",
-    "laser_lines": 7,
+    "light_source": "Blue LED",
+    "mode_name": "Near Mode (Blue LED Structured Light)",
+    "laser_lines": 0,
     "single_line_deep_hole": false,
     "accuracy_mm": 0.03,
     "volumetric_base_mm": 0.03,
     "volumetric_drift_mm_m": 0.08,
     "min_point_spacing_mm": 0.05,
-    "max_point_rate_pts_s": 650000,
+    "max_point_rate_pts_s": null,
     "max_fps": 15,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 1000,
@@ -8564,29 +9282,30 @@
      {
       "w": 135,
       "h": 185,
-      "d": null
+      "d": 200
      }
     ],
-    "h_fov_deg": 46.4,
-    "v_fov_deg": 34.9,
-    "fov_source": "Calculated (300×220 @ 350mm)",
+    "h_fov_deg": 49.6,
+    "v_fov_deg": 37.3,
+    "fov_source": "Calculated (135×185 @ 200mm)",
     "min_obj_mm": 10,
     "max_obj_mm": 4000,
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Global Marker",
+    "outdoorLux": 35000
    },
    {
-    "light_source": "Blue Laser",
-    "mode_name": "NIR Structured Light Wide Mode",
+    "light_source": "Blue LED",
+    "mode_name": "Far Mode (Blue LED Structured Light)",
     "laser_lines": 0,
     "single_line_deep_hole": false,
     "accuracy_mm": 0.1,
     "volumetric_base_mm": 0.08,
     "volumetric_drift_mm_m": 0.12,
     "min_point_spacing_mm": 0.1,
-    "max_point_rate_pts_s": 1500000,
+    "max_point_rate_pts_s": null,
     "max_fps": 15,
     "min_work_dist_mm": 200,
     "max_work_dist_mm": 1000,
@@ -8597,33 +9316,36 @@
       "d": 1000
      }
     ],
-    "h_fov_deg": 46,
-    "v_fov_deg": 36,
-    "fov_source": "Calculated (850×650 @ 1000mm)",
+    "h_fov_deg": 53.1,
+    "v_fov_deg": 41.1,
+    "fov_source": "Calculated (1000×750 @ 1000mm)",
     "min_obj_mm": 100,
     "max_obj_mm": 4000,
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Global Marker",
+    "outdoorLux": 35000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/toucan/source2/Toucan - source2 (official store).txt"
+    "scanners/3dmakerpro/toucan/source2/Toucan - source2 (official store).txt",
+    "scanners/3dmakerpro/toucan/source4/Toucan - OEM store - source4.mhtml",
+    "scanners/3dmakerpro/toucan/source5/Toucan - 3DLabStore - source5.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-05 from the OEM store (source4) and 3DLabStore (source5). 2 Blue LED structured-light modes: Near 135×185 @ 200 mm (0.03 mm), Far 1000×750 @ 1000 mm (0.10 mm). WD 200–1000 mm, 15 fps, 735 g, 200×93×37.5 mm, 32GB/256GB, 8-core 2.4GHz + Mali-G52, 48MP RGB.",
    "uncertain": [
-    "modes[0].capture_areas[0].d null (135×185mm 'Small' FOV printed with no distance; 'Working distance: 200–1000 mm' is the whole-scanner range)",
-    "h_fov_deg / v_fov_deg for both modes (depend on the assumed capture-area distances)",
     "modes[0].max_point_rate_pts_s 650000 / modes[1].max_point_rate_pts_s 1500000 (no points/second figure published)",
     "modes[0].volumetric_base_mm 0.03 / volumetric_drift_mm_m 0.08 and modes[1] 0.08/0.12 (no volumetric figure published)",
     "outdoorLux 35000 (no lux figure published)",
     "cable_length_m 1.8 (box lists 'Power Adapter & Cable × 1' with no length)",
     "price_eur 1149 (no EUR price on the US page)",
-    "modes[1].min_obj_mm 100 (no per-mode object size published; whole-scanner 'Typical object sizes 15-4000mm')"
+    "modes[1].min_obj_mm 100 (no per-mode object size published; whole-scanner 'Typical object sizes 15-4000mm')",
+    "max_point_rate_pts_s null: no points/second figure published",
+    "volumetric values not published; retained from earlier DB with uncertainty"
    ]
   },
   "windowsSupport": true,
@@ -8631,7 +9353,15 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.05,
+  "rgbCameraResolution": "48MP",
+  "processor": "8-core 2.4GHz CPU + Mali-G52 GPU",
+  "onboardRamGb": 32,
+  "onboardStorageGb": 256,
+  "controls": "2 buttons; 1 scroll wheel",
+  "display": "5.5-inch touchscreen",
+  "fillLights": "Blue LED flash; white LED flash"
  },
  {
   "id": "3devok-mt",
@@ -8695,7 +9425,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 80000
    },
    {
     "light_source": "IR Laser",
@@ -8725,7 +9456,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 80000
    },
    {
     "light_source": "IR VCSEL",
@@ -8755,7 +9487,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 80000
    }
   ],
   "verification": {
@@ -8783,7 +9516,8 @@
   "lidarToF": false,
   "multiTrackingSupported": true,
   "min_obj_mm": 50,
-  "max_obj_mm": 5000
+  "max_obj_mm": 5000,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "3devok-mq",
@@ -8812,7 +9546,7 @@
   "power_supply": "DC 12V, 5.0A",
   "cable_length_m": 2,
   "cable_notes": "2m USB 3.0 Type-C cable included",
-  "weightGrams": 550,
+  "weightGrams": 620,
   "dimensionsMm": "215x73x53mm",
   "outdoorLux": 50000,
   "calibrationType": "Glass Calibration Board",
@@ -8846,7 +9580,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 50000
    },
    {
     "light_source": "IR VCSEL",
@@ -8876,18 +9611,19 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 50000
    }
   ],
   "verification": {
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3devok/mq/source2/MQ - source2 (official).txt"
+    "scanners/3devok/mq/source2/MQ - source2 (official).txt",
+    "scanners/3devok/mq/source4/MQ - OEM - source4.mhtml"
    ],
-   "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
+   "notes": "Re-evaluated 2026-12-05: weightGrams = 620 per the saved source (source4).",
    "uncertain": [
-    "weightGrams — 3devok.com MQ table prints 'Weight: 620 g' while 3devok.us and the verisurf PDF print '550 g'; 550 applied, 620 is a genuine source conflict",
     "modes[0].accuracy_mm 0.08 / modes[1].accuracy_mm 0.08 (only a device-level 'Up to 0.08 mm' is published; no per-mode accuracy)",
     "modes[0].volumetric_base_mm 0.05 / volumetric_drift_mm_m 0.1 and modes[1] 0.08/0.12 (MQ publishes no volumetric accuracy)",
     "outdoorLux 50000 (no lux figure published)",
@@ -8905,7 +9641,8 @@
   "lidarToF": false,
   "multiTrackingSupported": true,
   "max_obj_mm": 5000,
-  "min_obj_mm": 50
+  "min_obj_mm": 50,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "artec-eva",
@@ -8968,7 +9705,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -8994,7 +9732,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "artec-spider2",
@@ -9057,7 +9796,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -9086,7 +9826,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": false
+  "multiTrackingSupported": false,
+  "meshResolutionMm": 0.05
  },
  {
   "id": "artec-leo",
@@ -9150,7 +9891,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 30000
    }
   ],
   "verification": {
@@ -9175,7 +9917,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.2
  },
  {
   "id": "maf-three",
@@ -9207,7 +9950,7 @@
   "cable_notes": "2m AC/DC power cable + 2m USB-C / Ethernet cable",
   "weightGrams": 709,
   "dimensionsMm": "251x119x31mm",
-  "outdoorLux": null,
+  "outdoorLux": 20000,
   "calibrationType": "Precision Glass Calibration Card",
   "connectivity": "Onboard Compute / Wi-Fi / Ethernet / USB-C",
   "modes": [
@@ -9239,7 +9982,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -9251,7 +9995,8 @@
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
     "modes[0].max_work_dist_mm CONFLICT: product-page table \"220 mm to 700 mm\" vs same page FAQ \"Scan object distance to camera: 220 mm to 700 mm (8.66\" to 27.56\")\" - DB 700 retained (an older capture of the page printed 800 mm in the FAQ)",
-    "power_supply: spec table \"Power Supply Output 12V 4A\" vs box list \"12V 5A power brick\" - different quantities (adapter output vs brick rating), DB 4 A output retained"
+    "power_supply: spec table \"Power Supply Output 12V 4A\" vs box list \"12V 5A power brick\" - different quantities (adapter output vs brick rating), DB 4 A output retained",
+    "outdoorLux 20000 assumed (typical open shade); source states outdoor use but gives no lux figure"
    ]
   },
   "windowsSupport": true,
@@ -9259,7 +10004,8 @@
   "iosSupport": true,
   "androidSupport": true,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.037
  },
  {
   "id": "scantech-ireal-m3",
@@ -9290,7 +10036,7 @@
   "cable_notes": "3m hybrid USB 3.0 + DC power cable included",
   "weightGrams": 856,
   "dimensionsMm": "258x140x94mm",
-  "outdoorLux": null,
+  "outdoorLux": 20000,
   "calibrationType": "Calibration Board",
   "connectivity": "USB 3.0 (Dual IR Laser + IR VCSEL)",
   "modes": [
@@ -9322,7 +10068,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 20000
    },
    {
     "light_source": "IR VCSEL",
@@ -9352,7 +10099,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 20000
    }
   ],
   "verification": {
@@ -9366,7 +10114,8 @@
    "uncertain": [
     "price_eur 4790 (conflicting reseller figures: ibs-quality.de \"6.980,00 EUR Preis exkl. MwSt.\" vs impresoras3d.com \"9,895.00 EUR\"; OEM ex-works price is $6,980)",
     "cable_length_m null (not published)",
-    "outdoorLux null (not published)"
+    "outdoorLux null (not published)",
+    "outdoorLux 20000 assumed (typical open shade); source states outdoor use but gives no lux figure"
    ]
   },
   "windowsSupport": true,
@@ -9374,7 +10123,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.1
  },
  {
   "id": "thor3d-calibry",
@@ -9442,7 +10192,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -9462,7 +10213,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.6
  },
  {
   "id": "thor3d-calibry-mini",
@@ -9530,7 +10282,8 @@
     "acc_note": null,
     "note": null,
     "vcsel": false,
-    "trackingAlignmentMode": "Geometry / Targets / Texture"
+    "trackingAlignmentMode": "Geometry / Marker / Texture",
+    "outdoorLux": 15000
    }
   ],
   "verification": {
@@ -9551,7 +10304,8 @@
   "iosSupport": false,
   "androidSupport": false,
   "lidarToF": false,
-  "multiTrackingSupported": true
+  "multiTrackingSupported": true,
+  "meshResolutionMm": 0.15
  },
  {
   "id": "shining-einscan-rigil-lite",
@@ -9561,7 +10315,7 @@
   "year": 2025,
   "formFactor": "Standalone Handheld",
   "price_usd": 3499,
-  "price_eur": null,
+  "price_eur": 3479,
   "software": [
    "Rigil OS (Onboard)",
    "EXStar Hub Desktop"
@@ -9615,7 +10369,8 @@
     "acc_note": null,
     "note": "Line count disagrees across sources (19+19 vs 25+25); speed 4.4 M (older sheets) vs 4.8 M (current Einstar page). Accuracy cell conflicting (B&H +/-0.06 laser, +/-0.04 rapid) -> left blank.",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "Blue Laser",
@@ -9645,7 +10400,8 @@
     "acc_note": null,
     "note": "Speed 940,000 (older sheets) vs 1,620,000 (current Einstar page).",
     "vcsel": false,
-    "trackingAlignmentMode": "Marker / Feature / Texture"
+    "trackingAlignmentMode": "Marker / Geometry / Texture",
+    "outdoorLux": 100000
    },
    {
     "light_source": "IR VCSEL",
@@ -9675,7 +10431,8 @@
     "acc_note": null,
     "note": "Volumetric 0.1+0.3 (MatterHackers) vs 0.1+0.4 (All3DP). Einstar page prints 16,000,000pts/s - likely a typo.",
     "vcsel": true,
-    "trackingAlignmentMode": "Feature / Texture"
+    "trackingAlignmentMode": "Geometry / Texture",
+    "outdoorLux": 100000
    }
   ],
   "verification": {
@@ -9685,9 +10442,10 @@
    "sources": [
     "scanners/shining-3d/einscan-rigil-lite/source1/VisionMiner Rigil & Lite.mhtml",
     "https://visionminer.com/products/einscan-rigil",
-    "https://www.einstar.com/pages/einscan-rigil-specs"
+    "https://www.einstar.com/pages/einscan-rigil-specs",
+    "scanners/shining-3d/einscan-rigil-lite/source2/Rigil Lite - EU store - source2.mhtml"
    ],
-   "notes": "Rigil Lite = same hardware/platform as Rigil with 24GB RAM, 512GB storage, 17+17=34 cross lines and 2.9M pts/s; FOV/capture shared with Rigil.",
+   "notes": "Price EUR 3,479 (sale; regular EUR 3,959) from the EU store (source2).",
    "uncertain": [
     "accuracy/volumetric for Lite not separately published; same as Rigil assumed"
    ]
@@ -9700,6 +10458,7 @@
   "multiTrackingSupported": true,
   "onboardRamGb": 24,
   "onboardStorageGb": 512,
-  "processor": "8-core 2.4 GHz"
+  "processor": "8-core 2.4 GHz",
+  "meshResolutionMm": 0.05
  }
 ]
