@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Scanner SpecMatrix v3.5.90 — Multidimensional Commercial 3D Scanner Database</title>
+  <title>3D Scanner SpecMatrix v3.5.160 — Multidimensional Commercial 3D Scanner Database</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,7 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #090D16; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-corner { background: #090D16; }
     ::-webkit-scrollbar-thumb:hover { background: #475569; }
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.6; }
     #scannerTable { border-collapse: separate; border-spacing: 0; }
@@ -95,11 +96,11 @@
             <button id="btnOpenChangelog" title="View Version History & Changelog"
               class="chip-nowrap gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              v3.5.90
-              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.5.90)</span>
+              v3.5.160
+              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.5.160)</span>
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database by <a href="https://github.com/St0RM53" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">St0RM53</a>, 2026-12-05</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database by <a href="https://github.com/St0RM53" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">St0RM53</a>, 07-12-2026</p>
         </div>
       </div>
 
@@ -429,11 +430,12 @@
         <!-- RGB Texture Camera & Wireless / Standalone -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-medium text-slate-300 mb-1">RGB Texture Cam</label>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Texture Cam</label>
             <select id="fRgb" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
               <option value="ANY">All</option>
-              <option value="YES">Yes</option>
-              <option value="NO">No (Mono)</option>
+              <option value="RGB">RGB</option>
+              <option value="MONO">Monochrome</option>
+              <option value="NO">No</option>
             </select>
           </div>
           <div>
@@ -645,7 +647,7 @@
     <div class="bg-[#0F1522] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
         <div>
-          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.5.90)</h3>
+          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.5.160)</h3>
           <p class="text-xs text-slate-400">Complete schema, dataset coverage, UI responsiveness, and OEM verification audit log</p>
         </div>
         <button id="btnCloseChangelog" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
@@ -653,9 +655,709 @@
         </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
+                                                                                                                                                                                                                                                                        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.160 (Current)</span>
+            <span class="font-mono text-[11px] text-slate-400">07-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Build date:</strong> subtitle updated to the GMT+2 date in <code>DD-MM-YYYY</code> &mdash; it had been left at 2026-12-06 for several releases.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.159</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window follows the viewport:</strong> resizing the browser while the window is open now clamps the panel back inside the viewport instead of leaving it out of bounds.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.158</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare resize is now free:</strong> the computed minimum applies only when the scanner selection changes (or the first open after a refresh). Reopening with the same selection keeps the size you dragged to, and the drag is clamped to the viewport only. Parameter-column budget set to 255px.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.157</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window default width:</strong> parameter-column budget raised 220 &rarr; 253px so the table does not trigger the horizontal scrollbar &mdash; 2 scanners open at 865px, 3 at 1155px.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.156</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare resize handle:</strong> a single click no longer clears the panel&rsquo;s max-width/max-height &mdash; the drag is clamped inside the CSS caps, so the window can never be pushed out of bounds.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.155</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window reopen fix:</strong> a resize set <code>max-height:none</code> inline and never cleared it, so reopening with fewer scanners could grow past the viewport. The panel now resets its inline max-width/max-height on every open.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.154</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare columns equalised:</strong> fixed table layout with a 220px parameter column and 290px per scanner &mdash; the leftmost scanner no longer absorbs the spare width.</li>
+            <li><strong>Compare size no longer persisted:</strong> the window always opens at the computed default; a manual resize lasts until it is closed.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.153</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window minimum width:</strong> now scales with the number of scanners &mdash; <code>220 + N&times;290 + 32</code> &mdash; instead of a flat 2-column floor (2&rarr;832px, 3&rarr;1122px, 4&rarr;1412px).</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.152</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window minimum width:</strong> now measured from the sticky parameter column (parameter + 2 scanner columns + gutter) instead of a flat 760px, so 3+ scanners stay readable; the resize clamp uses the same value.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.151</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window layout:</strong> the table now fills the panel and grows when you drag it taller (it was capped at 70 vh), and the page behind no longer scrolls while the window is open.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.150</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-07</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window size:</strong> the resized <em>width</em> is now persisted alongside the height (<code>specmatrix.compareSize</code>) and reapplied on open.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.149</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Persistence fix (2):</strong> state is now saved at the <em>start</em> of render &mdash; a filter combination with zero matches bailed out before the old save call, so those filters were never stored. Point-rate also restores in the units the field expects (1.5, not 1500000).</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.148</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Persistence fix:</strong> restoring saved state no longer overwrites the <code>expandedIds</code> Set with a plain array &mdash; that threw during render and left the scanner list empty after a reload. Verified: filter &rarr; reload keeps the rows, Reset All restores all 88.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.147</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Filter &amp; sort persistence:</strong> filters, sort key/direction and currency are saved to <code>localStorage</code> and restored on refresh; the sidebar controls re-sync to the restored values. Reset All clears them.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.146</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Active filters:</strong> every filter chip now has a &times; in its top-right corner &mdash; click it to clear just that filter (the sidebar control resets with it).</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.145</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window:</strong> four per-mode tracking rows above <em>Multi-tracking</em> &mdash; <em>Texture</em>, <em>Geometry</em>, <em>Marker</em>, <em>Global Marker</em> (&check; / &mdash;), matching the tracking-mode filter.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.144</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window:</strong> new <em>1-Line mode</em> row (&check; / &mdash;) next to <em>Max laser lines</em>, flagging scanners with a single-line (deep-hole) laser mode.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.143</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare window:</strong> <em>Measurement resolution</em> &rarr; <em>Best measurement resolution</em>, now reading the finest per-mode point spacing (it was showing &ldquo;&mdash;&rdquo; because the old field is empty).</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.142</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Eagle LiDAR geometry:</strong> working distance is the scan <em>radius</em> 40&ndash;70 m (80&ndash;140 m is the diameter); capture area is the full-circle footprint at 70 m, FOV 360&deg;&times;59&deg;. <code>Eagle Max</code> added with 4&times;48 MP cameras.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.141</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Sermoon P1 rebuilt:</strong> 5 modes from the OCR&rsquo;d OEM spec table &mdash; single line, 7 parallel, 22 cross, close-range IR and long-range IR; the 7-line mode no longer carries a 550 mm area. Processor and operating temperature added.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.140</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Sermoon S1 rebuilt:</strong> 5 modes from the OEM spec table &mdash; single line, 7 parallel, 34 cross, close-range IR and long-range IR. Areas now sit inside each working distance and laser accuracy is 0.02 mm.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.139</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Trackit SR rebuilt:</strong> 3 modes from the OEM spec table &mdash; Fine (30 cross, 200&ndash;400 mm), Far (17 parallel, 250&ndash;500 mm) and Deep Hole (1 single line, 200&ndash;400 mm). The DB had one mode with the Far area at 500 mm outside its range.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.138</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>EinScan Libre full-document pass:</strong> object range 0.1&ndash;10 m added to all three modes and the 48 MP colour camera recorded (pp.4, 6) &mdash; both were outside the spec table.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.137</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>EinScan Libre rebuilt:</strong> 3 modes from the OEM spec sheet &mdash; Laser HD (101 blue lines, 0.05 mm, 200&ndash;500 mm), IR Adaptive (38 IR lines, 0.5 mm, 500&ndash;1200 mm) and the missing IR Rapid (IR VCSEL, 0.5 mm, 500&ndash;1500 mm). Capture areas now sit inside each working range.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.136</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>EinScan H point distance:</strong> White Light Mode 0.2 &rarr; 0.25 mm per the V1.0.3.0 manual p.26 (Standard/Body 0.25&ndash;3 mm, Face/IR 0.5&ndash;3 mm); IR Mode stays 0.5.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.135</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Ambiguous source removed:</strong> the shared Revopoint US collection page (many scanners in one table) is no longer cited by RANGE, RANGE 2 or POP 4 &mdash; its 0.05 mm fused figure could not be attributed to one model. Files quarantined in <code>scanners/_removed/</code>.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.134</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>EinScan H2 point distance:</strong> both modes now 0.2 mm &mdash; the OEM states "All Scan Modes Point Distance 0.2&ndash;3 mm"; the 3&times; IR VCSEL mode had 0.5.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.133</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Peel release years:</strong> Peel 1 &rarr; 2017, Peel 2 / 2.CAD &rarr; 2019, Peel 2-S / 2 CAD-S &rarr; 2021 (press releases).</li>
+            <li><strong>Volumetric base rule:</strong> a single published mm/m figure now pairs with the standard accuracy &mdash; Peel 2 0.1&plusmn;0.5, Peel 2.CAD 0.1&plusmn;0.3, Peel 1 0.25&plusmn;0.5 mm/m.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.132</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Peel family completed:</strong> Peel 2 corrected (accuracy 0.100 mm, no point spacing &mdash; mesh 0.500 mm is the fused value) and split into <code>Peel 2</code> / <code>Peel 2.CAD</code>; added <code>Peel 1</code>, <code>Peel 2-S</code> and <code>Peel 2 CAD-S</code> from the archived peel-3d.com spec table. All discontinued. Database now 87 scanners / 171 modes.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.131</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Otter source added:</strong> official Creality store page archived as source7 &mdash; confirms $899 list, 0.02 mm accuracy and 10&ndash;2000 mm object range; DB values unchanged.</li>
+            <li><strong>Consistency audit:</strong> every scanner cross-checked (mesh vs point spacing, FOV vs capture area, area distance vs working range, object range, laser lines vs light source, retired tracking labels, dimensions, ids) &mdash; see <code>tools/consistency_audit.txt</code>.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.130</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Additional Optical Specs:</strong> dropped <em>Measurement res.</em> &mdash; it duplicated the per-mode <em>Point spacing</em> column (measurement resolution = point spacing; fused point distance = mesh resolution).</li>
+            <li><strong>Source audit:</strong> all 289 saved sources re-extracted (15 image-only PDFs OCR'd) and checked for measurement resolution / point spacing / fused point distance &mdash; see <code>tools/resolution_audit.txt</code>.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.129</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Artec Eva light source:</strong> <code>Flashbulb</code> &rarr; <code>White LED</code> (the mode is white flash structured light). The taxonomy is now six families with no stray tags.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.128</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Lizard light source:</strong> <code>LED + NIR</code> &rarr; <code>NIR Structured Light</code> (the mode is NIR binocular structured light; there is no LED projector).</li>
+            <li><strong>Header version badge:</strong> was stuck at v3.5.107 &mdash; it now tracks the real version in all places (title, badge, changelog link, history heading).</li>
+          </ul>
+        </div>
+
         <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.90 (Current)</span>
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.126</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>EinScan H rebuilt from source:</strong> the OEM spec table, product page, EXScan H docs and the V1.0.3.0 manual show <em>two separate modes</em>, not one hybrid &mdash; <code>White Light Mode</code> (white LED, 0.05 mm, 200&ndash;700 mm, 420&times;440 mm) and <code>IR Mode</code> (IR VCSEL, 0.6 mm, 200&ndash;1500 mm, 780&times;900 mm). Power supply, cable notes and GPU requirements corrected; 4 sources archived.</li>
+            <li><strong>Mode sort level 3:</strong> capture-area distance now breaks working-distance ties before max distance and A&ndash;Z, so MIRACO Plus and Toucan order Near &rarr; Far. A&ndash;Z fallbacks: 2 &rarr; 0.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.125</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Optical-mode ordering:</strong> every scanner's modes now sort by light-source family (blue laser &rarr; IR laser &rarr; red laser &rarr; NIR/IR &rarr; blue LED &rarr; white LED), then mode type (single line &rarr; multi-line by line count &rarr; VCSEL &rarr; structured light &rarr; hybrid), then near-to-far working distance. Applied to the detailed list, the compare matrix and the CSV export from one array.</li>
+            <li><strong>Hybrid detection:</strong> any mode combining two light-source technologies is treated as a hybrid (POP 4 Hybrid HD, MIRACO 2 Hybrid HD, Lizard, MIRACO Plus photogrammetry).</li>
+            <li><strong>Toucan data fix:</strong> both modes were labelled <code>Blue Laser</code> with 0 laser lines &mdash; corrected to <code>Blue LED</code>.</li>
+            <li><strong>Sort warnings:</strong> 2 scanners needed the A-Z tiebreak (MIRACO Plus Near/Far, Toucan Near/Far &mdash; identical working distances in the DB); logged to the console.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.124</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Texture Cam:</strong> 3-tier resolution ranking (green/amber/red); red only for lowest of 3+ or no MP.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.123</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Texture Cam:</strong> lowest MP is amber; red only for no MP.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.122</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Texture Cam grading:</strong> type RGB &gt; Mono &gt; No; resolution higher MP &gt; lower &gt; none.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.121</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare groups:</strong> background set to #1a2434.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.120</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare groups:</strong> header background matches the previous style.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.119</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare groups:</strong> section titles now stay in the sticky first column.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.118</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Scrollbar corner:</strong> styled dark to remove the white square.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.117</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare scroll:</strong> horizontal scrollbar now visible at the bottom of the compare window.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.116</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Multi-area FOV:</strong> recalculated for all 54 multi-area modes and enabled per area.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.115</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Multi-area FOV:</strong> each area on its own line, separated by a newline.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.114</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Multi-area FOV:</strong> POP 4 30-line now shows FOV for both capture areas.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.113</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Amber note:</strong> now text only, no background or border.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.112</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Amber unit:</strong> “±” and “mm/m” now highlighted with the calculated drift.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.111</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Amber highlight:</strong> MIRACO/Pro now highlight only the drift, not the base.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.110</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Volumetric fill:</strong> 39 modes with null base now use accuracy (2× tolerance); MIRACO/Pro highlight the drift only.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.109</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Amber warning:</strong> added “Highlighted amber values are calculated” above the mode table; reverted the Volumetric subtitle.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.108</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Volumetric column:</strong> added subtitle “Highlighted values are calculated”.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.107</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Volumetric from accuracy:</strong> POP 4 VCSEL now 0.1 ± 0.2 mm/m (calculated), highlighted amber; rule added.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.106</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Build date:</strong> subtitle updated to 2026-12-06; rule added to use the user’s local GMT+2 date.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.105</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-06</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>NIR / IR filter:</strong> now matches “NIR Structured Light + IR VCSEL” (POP 4 Hybrid HD).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.104</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Compare hardware rows:</strong> removed RGB camera; renamed RGB resolution to Texture Cam; “—” is treated as negative.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.103</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Texture Cam format:</strong> all scanners now “RGB / &lt;MP&gt;”, “Mono / &lt;MP&gt;” or “—”.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.102</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Label:</strong> “RGB / colour res.” → “Texture Cam / Cam res.”.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.101</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Texture Cam filter:</strong> renamed from RGB Texture Cam; options All / RGB / Monochrome / No.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.100</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>RGB / colour res.:</strong> all 83 scanners normalised to “Yes / &lt;MP&gt;”, “Yes / —”, “Mono / &lt;MP&gt;” or “—”. M1 Ultra fill lights corrected to 8 white + 8 blue + 4 IR.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.99</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>M1 Ultra fill lights:</strong> exact rows — 8 white (RGB) + 8 blue/white + 4 IR (marker recognition).</li>
+            <li><strong>Rule:</strong> read every spec-table row; never merge values across documents.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.98</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Second full pass:</strong> all 83 scanners re-checked against saved sources; FOV recalculated, dimensions normalised, Miraco 2 accuracy and Plus area fixed.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.97</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>M1 Ultra:</strong> capture areas corrected (single 500@550, 7-line 144×128@160), processor/charging/display/fill lights added.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.96</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>M1 Ultra note:</strong> removed the duplicate filter sentence; the existing “Outdoor <=80,000lux with NIR filter” note remains.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.95</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Filter notes:</strong> Pika NIR and M1 Ultra NIR now state the lux value applies with the filter.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.94</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>POP 4 outdoor filter:</strong> multi-line modes note 50k without filter, up to 100k with the Outdoor Blue Filter.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.93</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>POP 4 controls:</strong> set to 4 buttons per the spec table.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.92</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>POP 4 software:</strong> removed “Revo Metro”; now Revo Scan 6 / Revo Design / Revo Measure per the OEM page.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.91</span>
+            <span class="font-mono text-[11px] text-slate-400">2026-12-05</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>POP 4 re-check:</strong> Hybrid HD corrected to 200–500 mm with 352×341 @ 500 mm area and 20 fps; Full-field/Hybrid outdoor 50k; source4 saved.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.90</span>
             <span class="font-mono text-[11px] text-slate-400">2026-12-04</span>
           </div>
           <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
@@ -1704,7 +2406,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="compareBody" class="p-5 m-2 overflow-auto flex-1"></div>
+      <div id="compareBody" class="p-5 m-2 flex-1 min-h-0 flex flex-col"></div>
       <div id="compareResize" title="Drag to resize" class="absolute -bottom-2.5 -right-2.5 w-5 h-5 cursor-nwse-resize touch-none text-slate-400 hover:text-cyan-300 drop-shadow">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M10 15L15 10M14 16L16 14"/></svg>
       </div>
@@ -1713,7 +2415,7 @@
 
 <script type="module">
 /**
- * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.5.90) — fact-check status tracked per scanner (verification.level)
+ * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.5.160) — fact-check status tracked per scanner (verification.level)
  * Includes dual currency (price_usd, price_eur), macOS support, standalone vs host post-processing,
  * nuanced GPU acceleration requirement, USB/power/cable length, and multi-software arrays.
  */
@@ -1743,7 +2445,121 @@ async function loadScanners() {
     });
   }
 }
+// ---- Optical-mode ordering (rules in DATA_CHANGES.md) --------------------------------
+// L1 light-source family : Blue laser > IR laser > Red laser > NIR/IR light > Blue LED > White LED > other
+// L2 mode type           : Single line > Multi-line (ascending line count) > VCSEL > Structured light > Hybrid > other
+// L3 near -> far         : min work distance asc, then capture-area distance asc, then max work distance asc, then mode name A-Z
+// A mode combining two or more light-source technologies is a Hybrid (L2), whatever the maker calls it,
+// and is filed under the earliest family in the L1 order.
+const MODE_FAMILY_ORDER = ["blue-laser", "ir-laser", "red-laser", "nir-ir", "blue-led", "white-led", "other"];
+const MODE_FAMILY_RANK = Object.fromEntries(MODE_FAMILY_ORDER.map((k, i) => [k, i]));
+
+function modeTechs(m) {
+  const s = ((m.light_source || "") + " " + (m.mode_name || "")).toLowerCase();
+  const t = new Set();
+  const has = re => re.test(s);
+  // \b matters: "infrared laser" contains the substring "red", which must not read as a red laser.
+  if (has(/\bblue\b[^a-z]{0,3}laser/)) t.add("blue-laser");
+  if (has(/\bred\b[^a-z]{0,3}laser/)) t.add("red-laser");
+  if (has(/\bir\s*laser|infrared\s*laser/)) t.add("ir-laser");
+  if (has(/vcsel/)) t.add("vcsel");
+  if (has(/photogrammetry/)) t.add("photogrammetry");
+  if (has(/\bnir\b|near[-\s]?infrared/)) t.add("nir-ir");
+  if (!t.has("vcsel") && !t.has("ir-laser") && has(/\bir\b|infrared/)) t.add("nir-ir");
+  if (has(/\bblue\b[^a-z]{0,3}(led|structured)/)) t.add("blue-led");
+  if (has(/\bwhite\b/)) t.add("white-led");
+  if (has(/flash/)) t.add("white-led"); // a flashbulb is a white source, not a second technology
+  if (has(/\bled\b/) && !t.has("blue-led") && !t.has("white-led")) t.add("led");
+  return t;
+}
+
+function modeIsHybrid(m) {
+  const t = modeTechs(m);
+  if (t.size >= 2) return true;
+  return /\bhybrid\b|fusion/.test((m.mode_name || "").toLowerCase());
+}
+
+function modeFamily(m) {
+  const t = modeTechs(m);
+  if (t.has("blue-laser")) return "blue-laser";
+  if (t.has("ir-laser")) return "ir-laser";
+  if (t.has("red-laser")) return "red-laser";
+  if (t.has("nir-ir") || t.has("vcsel")) return "nir-ir";
+  if (t.has("blue-led") || t.has("led")) return "blue-led";
+  if (t.has("white-led")) return "white-led";
+  return "other";
+}
+
+function modeKind(m) {
+  const t = modeTechs(m);
+  const lines = m.laser_lines || 0;
+  if (modeIsHybrid(m)) return { rank: 4, lines: 0, label: "Hybrid" };
+  if (m.single_line_deep_hole || lines === 1) return { rank: 0, lines: lines || 1, label: "Single line" };
+  if (lines >= 2) return { rank: 1, lines, label: "Multi-line" };
+  if (t.has("vcsel")) return { rank: 2, lines: 0, label: "VCSEL" };
+  if (t.has("nir-ir") || t.has("photogrammetry") || t.has("blue-led") || t.has("led") || t.has("white-led"))
+    return { rank: 3, lines: 0, label: "Structured light" };
+  return { rank: 5, lines: 0, label: "Other" };
+}
+
+const modeWd = (m, k) => (m[k] == null || !isFinite(m[k]) ? Infinity : m[k]);
+
+// Distance the capture area was measured at. Some makers publish one shared working-distance range
+// for a Near/Far mode pair but give each mode's area at its own distance (MIRACO Plus 100 vs 1000mm).
+const modeAreaDist = m => {
+  const a = (m.capture_areas || []).map(x => (x ? x.d : null)).filter(v => v != null && isFinite(v));
+  return a.length ? Math.min(...a) : Infinity;
+};
+
+function cmpModes(a, b) {
+  const fa = MODE_FAMILY_RANK[modeFamily(a)] - MODE_FAMILY_RANK[modeFamily(b)];
+  if (fa) return fa;
+  const ka = modeKind(a), kb = modeKind(b);
+  if (ka.rank !== kb.rank) return ka.rank - kb.rank;
+  if (ka.rank === 1 && ka.lines !== kb.lines) return ka.lines - kb.lines;
+  const wa = modeWd(a, "min_work_dist_mm"), wb = modeWd(b, "min_work_dist_mm");
+  if (wa !== wb) return wa - wb;
+  const aa = modeAreaDist(a), ab = modeAreaDist(b);
+  if (aa !== ab) return aa - ab;
+  const xa = modeWd(a, "max_work_dist_mm"), xb = modeWd(b, "max_work_dist_mm");
+  if (xa !== xb) return xa - xb;
+  return String(a.mode_name || "").localeCompare(String(b.mode_name || ""));
+}
+
+function sortModes(modes) { return [...(modes || [])].sort(cmpModes); }
+
+// Compare-matrix "Light sources" row: unique light_source values in L1 family order, A-Z inside a family.
+function sortLightSources(modes) {
+  const uniq = [...new Set((modes || []).map(m => m.light_source).filter(Boolean))];
+  return uniq.sort((a, b) => {
+    const fa = MODE_FAMILY_RANK[modeFamily({ light_source: a, mode_name: "" })] -
+               MODE_FAMILY_RANK[modeFamily({ light_source: b, mode_name: "" })];
+    return fa || a.localeCompare(b);
+  });
+}
+
+// Modes that only the A-Z tiebreak could separate are logged so the condition can be reviewed by hand.
+function auditModeSortTies() {
+  const seen = new Set();
+  for (const s of SCANNERS) {
+    const groups = new Map();
+    for (const m of (s.modes || [])) {
+      const k = [modeFamily(m), modeKind(m).rank, modeKind(m).lines,
+                 m.min_work_dist_mm ?? "n/a", modeAreaDist(m), m.max_work_dist_mm ?? "n/a"].join("|");
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(m.mode_name);
+    }
+    for (const [k, names] of groups) if (names.length > 1) seen.add(`${s.id}: ${names.join(" / ")} tie on ${k}`);
+  }
+  if (seen.size) console.warn("Mode sort fell through to A-Z for:\n" + [...seen].join("\n"));
+  return [...seen];
+}
+
 const SCANNERS = await loadScanners();
+
+// One ordering pass: the detailed list, the compare matrix and the CSV export all read this same array.
+SCANNERS.forEach(s => { if (Array.isArray(s.modes)) s.modes = sortModes(s.modes); });
+auditModeSortTies();
 
 // =========================================================================
 // APPLICATION STATE
@@ -1796,6 +2612,15 @@ const state = {
 };
 
 const CMP_STORAGE_KEY = "specmatrix.compareIds";
+// The sticky parameter column is outside the scrolling area, so its width is not part of the
+// 290px-per-scanner budget: the minimum window width has to cover it plus two scanner columns.
+const CMP_COL_W = 290;      // one scanner column
+const CMP_PARAM_W = 255;    // sticky parameter column + panel padding/border + horizontal-scrollbar allowance
+const CMP_GUTTER = 32;      // panel padding + borders
+let cmpScannerCount = 2;    // scanners in the current comparison (used for the computed minimum)
+let cmpSelectionKey = "";   // selection signature; a change re-applies the computed size
+const compareMinWidth = (n = cmpScannerCount) => Math.ceil(CMP_PARAM_W + n * CMP_COL_W + CMP_GUTTER);
+const compareMaxWidth = () => Math.min(2280, Math.max(760, window.innerWidth - 16));
 function saveCompareIds() {
   try { localStorage.setItem(CMP_STORAGE_KEY, JSON.stringify([...state.compareIds])); } catch {}
 }
@@ -1940,6 +2765,16 @@ function fmtWD(md) {
   return `${md.min_work_dist_mm ?? "?"}–${md.max_work_dist_mm ?? "?"}mm`;
 }
 function fmtFov(md) {
+  const areas = md.capture_areas || [];
+  if (md.multi_fov && areas.length > 1) {
+    return areas.map(a => {
+      if (!a.w || !a.d) return "—";
+      const hf = 2 * Math.atan(a.w / (2 * a.d)) * 180 / Math.PI;
+      if (a.h == null) return `${hf.toFixed(1)}°`;
+      const vf = 2 * Math.atan(a.h / (2 * a.d)) * 180 / Math.PI;
+      return `${hf.toFixed(1)}° × ${vf.toFixed(1)}°`;
+    }).join("<br>");
+  }
   if (md.h_fov_deg == null) return "—";
   return md.v_fov_deg == null ? `${md.h_fov_deg}°` : `${md.h_fov_deg}° × ${md.v_fov_deg}°`;
 }
@@ -2032,7 +2867,7 @@ function gpuBadgeHtml(s) {
 // JOINT OPTICAL MODE + MULTI-LIGHT EVALUATOR
 // =========================================================================
 function lightMatches(src, req) {
-  if (req === "NIR/IR light") return ["NIR Structured Light", "IR VCSEL", "IR Structured Light", "LED + NIR"].includes(src);
+  if (req === "NIR/IR light") return ["NIR Structured Light", "IR VCSEL", "NIR Structured Light + IR VCSEL"].includes(src);
   return src === req;
 }
 
@@ -2106,8 +2941,11 @@ function getScannerMatches(scanner) {
   if (state.minCable !== null && (scanner.cable_length_m == null || scanner.cable_length_m < state.minCable)) return null;
 
   // Features
-  if (state.rgb === "YES" && !scanner.rgbCamera) return null;
-  if (state.rgb === "NO" && scanner.rgbCamera) return null;
+  const camType = (scanner.rgbCameraResolution || "").startsWith("Mono") ? "MONO"
+    : scanner.rgbCamera ? "RGB" : "NO";
+  if (state.rgb === "RGB" && camType !== "RGB") return null;
+  if (state.rgb === "MONO" && camType !== "MONO") return null;
+  if (state.rgb === "NO" && camType !== "NO") return null;
   if (state.standalone === "YES" && !scanner.standalone_scan) return null;
   if (state.standalone === "NO" && scanner.standalone_scan) return null;
   if (state.trackingMode !== "ANY" && !scanner.modes.some(m => (m.trackingAlignmentMode || "").includes(state.trackingMode))) return null;
@@ -2255,50 +3093,68 @@ function renderBrandPills() {
 
 function renderActiveChips() {
   const chips = [];
-  if (state.search.trim()) chips.push(`Search: "${state.search}"`);
+  const add = (label, clear) => chips.push({ label, clear });
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const uncheck = cls => document.querySelectorAll("." + cls).forEach(el => { el.checked = false; });
+
+  if (state.search.trim()) add(`Search: "${state.search}"`, () => { state.search = ""; setVal("fSearch", ""); });
   if (state.selectedLights.size > 0) {
-    chips.push(`Lights (${state.lightMatchMode}): ${[...state.selectedLights].join(state.lightMatchMode === "AND" ? " + " : " / ")}`);
+    add(`Lights (${state.lightMatchMode}): ${[...state.selectedLights].join(state.lightMatchMode === "AND" ? " + " : " / ")}`,
+        () => { state.selectedLights.clear(); uncheck("f-light"); });
   }
-  if (state.minLines !== null) chips.push(`Lines >= ${state.minLines}`);
-  if (state.maxLines !== null) chips.push(`Lines <= ${state.maxLines}`);
-  if (state.lidarToF !== "ANY") chips.push(`LiDAR/ToF: ${state.lidarToF === "YES" ? "Yes" : "No"}`);
-  if (state.singleLine === "YES") chips.push(`1-Line Mode: Yes`);
-  if (state.singleLine === "NO") chips.push(`1-Line Mode: No`);
-  if (state.minHFov !== null) chips.push(`H-FOV >= ${state.minHFov}°`);
-  if (state.minVFov !== null) chips.push(`V-FOV >= ${state.minVFov}°`);
-  if (state.minPointRate !== null) chips.push(`Rate >= ${fmtRate(state.minPointRate)}`);
-  if (state.minFps !== null) chips.push(`FPS >= ${state.minFps}`);
-  if (state.maxAccuracy !== null) chips.push(`Acc <= ${state.maxAccuracy}mm`);
-  if (state.maxSpacing !== null) chips.push(`Spacing <= ${state.maxSpacing}mm`);
-  if (state.maxMinObj !== null) chips.push(`Min Obj <= ${state.maxMinObj}mm`);
-  if (state.minMaxObj !== null) chips.push(`Max Obj >= ${state.minMaxObj}mm`);
-  if (state.verify !== "ALL") chips.push(state.verify === "CHECKED" ? "Fully checked only" : state.verify === "UNVERIFIED" ? "Unverified only" : state.verify === "CONFLICTS" ? "Checked with conflicts" : "Partially checked only");
+  if (state.minLines !== null) add(`Lines >= ${state.minLines}`, () => { state.minLines = null; setVal("fMinLines", ""); });
+  if (state.maxLines !== null) add(`Lines <= ${state.maxLines}`, () => { state.maxLines = null; setVal("fMaxLines", ""); });
+  if (state.lidarToF !== "ANY") add(`LiDAR/ToF: ${state.lidarToF === "YES" ? "Yes" : "No"}`, () => { state.lidarToF = "ANY"; setVal("fLidarToF", "ANY"); });
+  if (state.singleLine === "YES") add(`1-Line Mode: Yes`, () => { state.singleLine = "ANY"; setVal("fSingleLine", "ANY"); });
+  if (state.singleLine === "NO") add(`1-Line Mode: No`, () => { state.singleLine = "ANY"; setVal("fSingleLine", "ANY"); });
+  if (state.minHFov !== null) add(`H-FOV >= ${state.minHFov}°`, () => { state.minHFov = null; setVal("fMinHFov", ""); });
+  if (state.minVFov !== null) add(`V-FOV >= ${state.minVFov}°`, () => { state.minVFov = null; setVal("fMinVFov", ""); });
+  if (state.minPointRate !== null) add(`Rate >= ${fmtRate(state.minPointRate)}`, () => { state.minPointRate = null; setVal("fMinPointRate", ""); });
+  if (state.minFps !== null) add(`FPS >= ${state.minFps}`, () => { state.minFps = null; setVal("fMinFps", ""); });
+  if (state.maxAccuracy !== null) add(`Acc <= ${state.maxAccuracy}mm`, () => { state.maxAccuracy = null; setVal("fMaxAccuracy", ""); });
+  if (state.maxSpacing !== null) add(`Spacing <= ${state.maxSpacing}mm`, () => { state.maxSpacing = null; setVal("fMaxSpacing", ""); });
+  if (state.maxMinObj !== null) add(`Min Obj <= ${state.maxMinObj}mm`, () => { state.maxMinObj = null; setVal("fMaxMinObj", ""); });
+  if (state.minMaxObj !== null) add(`Max Obj >= ${state.minMaxObj}mm`, () => { state.minMaxObj = null; setVal("fMinMaxObj", ""); });
+  if (state.verify !== "ALL") add(state.verify === "CHECKED" ? "Fully checked only" : state.verify === "UNVERIFIED" ? "Unverified only" : state.verify === "CONFLICTS" ? "Checked with conflicts" : "Partially checked only", () => { state.verify = "ALL"; setVal("fVerify", "ALL"); });
   if (state.maxPrice !== null) {
     const sym = state.currency === "EUR" ? "€" : "$";
-    chips.push(`Price <= ${sym}${fmtNum(state.maxPrice)}`);
+    add(`Price <= ${sym}${fmtNum(state.maxPrice)}`, () => { state.maxPrice = null; setVal("fMaxPrice", ""); });
   }
-  if (state.showIndustrial) chips.push(`Incl. Industrial > $20k`);
-  if (state.os.size > 0 && state.os.size < 5) chips.push(`OS: ${[...state.os].join(", ")}`);
-  if (state.gpuReq !== "ANY") chips.push(`CUDA GPU: ${state.gpuReq === "YES" ? "Yes" : "No"}`);
-  if (state.software !== "ANY") chips.push(`Software: ${state.software}`);
-  if (state.powerType !== "ANY") chips.push(`Power: ${state.powerType}`);
-  if (state.minCable !== null) chips.push(`Cable >= ${state.minCable}m`);
-  if (state.rgb !== "ANY") chips.push(`RGB: ${state.rgb}`);
-  if (state.standalone !== "ANY") chips.push(`Standalone: ${state.standalone}`);
-  if (state.trackingMode !== "ANY") chips.push(`Tracking: ${state.trackingMode}`);
-  if (state.multiTracking !== "ANY") chips.push(`Multi-tracking: ${state.multiTracking === "YES" ? "Yes" : "No"}`);
-  if (state.wirelessFilter !== "ANY") chips.push(`Wireless: ${state.wirelessFilter === "YES" ? "Yes" : "No"}`);
-  if (state.outdoorFilter !== "ANY") chips.push(`Outdoor: ${state.outdoorFilter === "YES" ? "Yes" : "No"}`);
-  if (state.brands.size < ALL_BRANDS.length) chips.push(`Brands: ${state.brands.size}/${ALL_BRANDS.length}`);
+  if (state.showIndustrial) add(`Incl. Industrial > $20k`, () => { state.showIndustrial = false; });
+  if (state.os.size > 0 && state.os.size < 5) add(`OS: ${[...state.os].join(", ")}`, () => {
+    state.os = new Set(["Windows", "macOS", "iOS", "Android", "Linux"]);
+    document.querySelectorAll(".f-os").forEach(el => { el.checked = true; });
+  });
+  if (state.gpuReq !== "ANY") add(`CUDA GPU: ${state.gpuReq === "YES" ? "Yes" : "No"}`, () => { state.gpuReq = "ANY"; setVal("fGpuReq", "ANY"); });
+  if (state.software !== "ANY") add(`Software: ${state.software}`, () => { state.software = "ANY"; setVal("fSoftware", "ANY"); });
+  if (state.powerType !== "ANY") add(`Power: ${state.powerType}`, () => { state.powerType = "ANY"; setVal("fPowerType", "ANY"); });
+  if (state.minCable !== null) add(`Cable >= ${state.minCable}m`, () => { state.minCable = null; setVal("fMinCable", ""); });
+  if (state.rgb !== "ANY") add(`RGB: ${state.rgb}`, () => { state.rgb = "ANY"; setVal("fRgb", "ANY"); });
+  if (state.standalone !== "ANY") add(`Standalone: ${state.standalone}`, () => { state.standalone = "ANY"; setVal("fStandalone", "ANY"); });
+  if (state.trackingMode !== "ANY") add(`Tracking: ${state.trackingMode}`, () => { state.trackingMode = "ANY"; setVal("fTrackingMode", "ANY"); });
+  if (state.multiTracking !== "ANY") add(`Multi-tracking: ${state.multiTracking === "YES" ? "Yes" : "No"}`, () => { state.multiTracking = "ANY"; setVal("fMultiTracking", "ANY"); });
+  if (state.wirelessFilter !== "ANY") add(`Wireless: ${state.wirelessFilter === "YES" ? "Yes" : "No"}`, () => { state.wirelessFilter = "ANY"; setVal("fWireless", "ANY"); });
+  if (state.outdoorFilter !== "ANY") add(`Outdoor: ${state.outdoorFilter === "YES" ? "Yes" : "No"}`, () => { state.outdoorFilter = "ANY"; setVal("fOutdoor", "ANY"); });
+  if (state.brands.size < ALL_BRANDS.length) add(`Brands: ${state.brands.size}/${ALL_BRANDS.length}`, () => {
+    state.brands = new Set(ALL_BRANDS);
+    renderBrandPills();
+  });
 
   const el = document.getElementById("activeChips");
   if (chips.length === 0) {
     el.innerHTML = `<span class="text-xs text-slate-400">Showing all scanners. Click any row to inspect optical modes, USB/power/cables, and post-processing requirements.</span>`;
-  } else {
-    el.innerHTML = chips.map(c =>
-      `<span class="chip-nowrap px-2 py-0.5 rounded-md text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">${esc(c)}</span>`
-    ).join("");
+    return;
   }
+  el.innerHTML = chips.map((c, i) =>
+    `<span class="chip-nowrap relative pl-2 pr-5 py-0.5 rounded-md text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">${esc(c.label)}<button type="button" data-chip="${i}" class="chip-x absolute top-0 right-0.5 px-0.5 text-[12px] leading-none text-cyan-400/80 hover:text-white" title="Remove this filter" aria-label="Remove filter: ${esc(c.label)}">&times;</button></span>`
+  ).join("");
+  el.querySelectorAll(".chip-x").forEach(btn => {
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const c = chips[Number(btn.dataset.chip)];
+      if (c) { c.clear(); renderApp(); }
+    });
+  });
 }
 
 function applySortUi() {
@@ -2323,6 +3179,8 @@ function applySortUi() {
 }
 
 function renderApp() {
+  // persist first: the render below can bail out early (e.g. zero matches)
+  saveState();
   document.getElementById("statTotal").textContent = SCANNERS.length;
   document.getElementById("statFilters").textContent = countActiveFilters();
 
@@ -2487,11 +3345,10 @@ function renderApp() {
                 <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
                   <div class="text-[10px] uppercase tracking-wider font-bold text-fuchsia-400">Additional Optical Specs</div>
                   <div class="text-[11px] text-slate-300 mt-1">Depth of field: <span class="mono text-white">${dofValues(s).length ? dofValues(s).map(v => fmtNum(v) + "mm").join(", ") : "—"}</span></div>
-                  <div class="text-[11px] text-slate-300 mt-1">Measurement res.: <span class="mono text-white">${s.measurementResolutionMm == null ? "—" : fmtNum(s.measurementResolutionMm) + "mm"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Fused point dist.: <span class="mono text-white">${s.meshResolutionMm == null ? "—" : fmtNum(s.meshResolutionMm) + "mm"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Volumetric accuracy with scale bar: <span class="mono text-white">${s.volumetricScaleBarMm ? esc(s.volumetricScaleBarMm) : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Controls: <span class="text-white">${s.controls ? esc(s.controls) : "—"}</span></div>
-                  <div class="text-[11px] text-slate-300 mt-1">RGB / colour res.: <span class="text-white">${s.rgbCameraResolution ? esc(s.rgbCameraResolution) : "—"}</span></div>
+                  <div class="text-[11px] text-slate-300 mt-1">Texture Cam / Cam res.: <span class="text-white">${s.rgbCameraResolution ? esc(s.rgbCameraResolution) : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Fill lights: <span class="text-white">${s.fillLights ? esc(s.fillLights) : "—"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Multi-tracking: <span class="text-white">${s.multiTrackingSupported ? "Yes" : "No"}</span></div>
                   <div class="text-[11px] text-slate-300 mt-1">Onboard: <span class="text-white">${s.onboardRamGb ? s.onboardRamGb + "GB RAM" : "—"}${s.onboardStorageGb ? " • " + (s.onboardStorageGb >= 1024 ? (s.onboardStorageGb / 1024) + "TB" : s.onboardStorageGb + "GB") + " storage" : ""}${s.processor ? " • " + esc(s.processor) : ""}</span></div>
@@ -2503,6 +3360,9 @@ function renderApp() {
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
+                    <tr>
+                      <td colspan="16" class="px-3 py-1 text-[10px] text-amber-300">Highlighted amber values are calculated</td>
+                    </tr>
                     <tr class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
                       <th class="py-2 px-2">Match</th>
                       <th class="py-2 px-2">Optical Mode</th>
@@ -2526,7 +3386,13 @@ function renderApp() {
                   <tbody class="divide-y divide-slate-800/60">
                     ${s.modes.map(md => {
                       const modeMatched = validModes.includes(md);
-                      const volStr = md.volumetric_base_mm !== null ? `${md.volumetric_base_mm}±${md.volumetric_drift_mm_m} mm/m` : "—";
+                      const volBase = md.volumetric_base_mm;
+                      const volDrift = md.volumetric_drift_mm_m;
+                      const baseSpan = md.volumetric_calculated ? `<span class="text-amber-300">${volBase}</span>` : `${volBase}`;
+                      const driftSpan = (md.volumetric_drift_calculated || md.volumetric_calculated)
+                        ? `<span class="text-amber-300">±${volDrift} mm/m</span>`
+                        : `±${volDrift} mm/m`;
+                      const volStr = volBase !== null ? `${baseSpan}${driftSpan}` : "—";
                       return `
                         <tr class="${modeMatched ? "bg-cyan-500/10" : "opacity-55"}">
                           <td class="py-2 px-2">
@@ -2639,12 +3505,78 @@ function updateCompareButton() {
 }
 
 function syncUiFromState() {
-  const searchEl = document.getElementById("fSearch");
-  if (searchEl) searchEl.value = state.search;
-  const maxPriceEl = document.getElementById("fMaxPrice");
-  if (maxPriceEl) maxPriceEl.value = state.maxPrice ?? "";
-  const includeTbaEl = document.getElementById("fIncludeTba");
-  if (includeTbaEl) includeTbaEl.checked = state.includeTba;renderBrandPills();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const check = (cls, values) => document.querySelectorAll("." + cls).forEach(el => { el.checked = values.includes(el.value); });
+
+  set("fSearch", state.search);
+  set("fMinLines", state.minLines ?? "");
+  set("fMaxLines", state.maxLines ?? "");
+  set("fLidarToF", state.lidarToF);
+  set("fSingleLine", state.singleLine);
+  set("fMinHFov", state.minHFov ?? "");
+  set("fMinVFov", state.minVFov ?? "");
+  set("fMinPointRate", state.minPointRate == null ? "" : state.minPointRate / 1000000);
+  set("fMinFps", state.minFps ?? "");
+  set("fMaxAccuracy", state.maxAccuracy ?? "");
+  set("fMaxSpacing", state.maxSpacing ?? "");
+  set("fMaxMinObj", state.maxMinObj ?? "");
+  set("fMinMaxObj", state.minMaxObj ?? "");
+  set("fVerify", state.verify);
+  set("fMaxPrice", state.maxPrice ?? "");
+  set("fGpuReq", state.gpuReq);
+  set("fSoftware", state.software);
+  set("fPowerType", state.powerType);
+  set("fMinCable", state.minCable ?? "");
+  set("fRgb", state.rgb);
+  set("fStandalone", state.standalone);
+  set("fTrackingMode", state.trackingMode);
+  set("fMultiTracking", state.multiTracking);
+  set("fWireless", state.wirelessFilter);
+  set("fOutdoor", state.outdoorFilter);
+  const inc = document.getElementById("fIncludeTba");
+  if (inc) inc.checked = state.includeTba;
+  check("f-light", [...state.selectedLights]);
+  check("f-os", [...state.os]);
+  check("f-status", [...state.statuses]);
+  check("f-form", [...state.forms]);
+  const so = document.getElementById("fSort");
+  if (so) so.value = state.sort;
+  applySortUi();
+  applyCurrencyUi();
+  applyLightModeUi();
+  renderBrandPills();
+}
+
+// ---- filter / sort persistence (compare selection has its own key) ----
+const STATE_STORAGE_KEY = "specmatrix.state.v1";
+const PERSIST_ARRAY = ["selectedLights", "os", "statuses", "forms", "brands"];
+
+function saveState() {
+  try {
+    const out = {};
+    for (const k of Object.keys(state)) {
+      // compare selection has its own key; expanded rows are transient UI state
+      if (k === "compareIds" || k === "expandedIds") continue;
+      const v = state[k];
+      out[k] = v instanceof Set ? [...v] : v;
+    }
+    localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(out));
+  } catch {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    for (const k of PERSIST_ARRAY) if (Array.isArray(saved[k])) state[k] = new Set(saved[k]);
+    for (const k of Object.keys(saved)) {
+      if (PERSIST_ARRAY.includes(k) || k === "compareIds" || k === "expandedIds") continue;
+      // never overwrite a Set with a plain array (that breaks .has() in render)
+      if (k in state && !(state[k] instanceof Set)) state[k] = saved[k];
+    }
+    state.brands = new Set([...state.brands].filter(b => ALL_BRANDS.includes(b)));
+  } catch {}
 }
 
 const initApp = () => {
@@ -2927,11 +3859,15 @@ syncUiFromState();
           { label: "Processor", get: s => s.processor },
         ]},
         { title: "Scanning hardware", rows: [
-          { label: "RGB camera", get: s => s.rgbCamera, val: s => s.rgbCamera ? 1 : 0, dir: "max", fmt: yesNo },
-          { label: "RGB resolution", get: s => s.rgbCameraResolution, val: s => { const m = /([\d.]+)\s*MP/i.exec(s.rgbCameraResolution || ""); return m ? parseFloat(m[1]) : null; }, dir: "max", fmt: v => v || "—" },
-          { label: "Light sources", get: s => [...new Set(s.modes.map(m => m.light_source).filter(Boolean))].sort().join(", ") },
+          { label: "Texture Cam", get: s => s.rgbCameraResolution, val: s => { const v = s.rgbCameraResolution || ""; if (v === "—") return 0; const m = /([\d.]+)\s*MP/i.exec(v); return m ? parseFloat(m[1]) : 0; }, dir: "max", fmt: v => v || "—" },
+          { label: "Light sources", get: s => sortLightSources(s.modes).join(", ") },
           { label: "Max laser lines", get: s => maxOf(s, "laser_lines"), dir: "max", fmt: v => n(v, "L") },
+          { label: "1-Line mode", get: s => s.modes.some(m => m.single_line_deep_hole || m.laser_lines === 1), val: s => s.modes.some(m => m.single_line_deep_hole || m.laser_lines === 1) ? 1 : 0, dir: "max", fmt: yesNo },
           { label: "LiDAR ToF", get: s => s.lidarToF, fmt: yesNo },
+          { label: "Texture", get: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Texture")), val: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Texture")) ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "Geometry", get: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Geometry")), val: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Geometry")) ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "Marker", get: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Marker")), val: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Marker")) ? 1 : 0, dir: "max", fmt: yesNo },
+          { label: "Global Marker", get: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Global Marker")), val: s => s.modes.some(m => (m.trackingAlignmentMode || "").includes("Global Marker")) ? 1 : 0, dir: "max", fmt: yesNo },
           { label: "Multi-tracking", get: s => s.multiTrackingSupported, val: s => s.multiTrackingSupported ? 1 : 0, dir: "max", fmt: yesNo },
           { label: "Calibration", get: s => s.calibrationType },
           { label: "Outdoor limit", get: s => s, val: s => { const vals = outdoorValues(s); const nums = vals.filter(v => typeof v === "number"); if (nums.length) return Math.max(...nums); return vals.includes("No") ? 0 : null; }, dir: "max", fmt: s => fmtOutdoorList(s) },
@@ -2940,7 +3876,7 @@ syncUiFromState();
           { label: "Best accuracy", get: s => { const v = getSummaryMetrics(s).bestAcc; return v === 999 ? null : v; }, dir: "min", fmt: v => v == null ? "—" : `${fmtNum(v)}mm` },
           { label: "Best volumetric base", get: s => { const v = getSummaryMetrics(s).bestVolAcc; return v === 999 ? null : v; }, dir: "min", fmt: v => v == null ? "—" : `${fmtNum(v)}mm` },
           { label: "Best volumetric drift", get: s => minOf(s, "volumetric_drift_mm_m"), dir: "min", fmt: v => v == null ? "—" : `${fmtNum(v)}mm/m` },
-          { label: "Measurement resolution", get: s => s.measurementResolutionMm, dir: "min", fmt: v => n(v, "mm") },
+          { label: "Best measurement resolution", get: s => minOf(s, "min_point_spacing_mm"), dir: "min", fmt: v => n(v, "mm") },
           { label: "Fused point distance", get: s => s.meshResolutionMm, dir: "min", fmt: v => n(v, "mm") },
           { label: "Depth of field", get: s => dofValues(s), val: s => { const d = dofValues(s); return d.length ? Math.max(...d) : null; }, dir: "max", fmt: v => v && v.length ? v.map(x => `${fmtNum(x)}mm`).join(", ") : "—" },
         ]},
@@ -2980,9 +3916,35 @@ syncUiFromState();
             if (best === worst) { best = null; worst = null; }
           }
           const cells = vals.map((v, i) => {
+            if (r.label === "Texture Cam") {
+              const type = (v || "").startsWith("RGB") ? "RGB" : (v || "").startsWith("Mono") ? "Mono" : "No";
+              const mm = /([\d.]+)\s*MP/i.exec(v || "");
+              const mp = mm ? parseFloat(mm[1]) : null;
+              const allMp = selected.map(s => { const m = /([\d.]+)\s*MP/i.exec(s.rgbCameraResolution || ""); return m ? parseFloat(m[1]) : null; }).filter(x => x != null);
+              const maxMp = allMp.length ? Math.max(...allMp) : null;
+              const minMp = allMp.length ? Math.min(...allMp) : null;
+              const typeCls = type === "RGB" ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"
+                : type === "Mono" ? "bg-amber-500/15 text-amber-300 border border-amber-500/40"
+                : "bg-rose-500/10 text-rose-300 border border-rose-500/30";
+              let resCls = "bg-rose-500/10 text-rose-300 border border-rose-500/30";
+              if (mp != null) {
+                const allVals = selected.map(s => { const m = /([\d.]+)\s*MP/i.exec(s.rgbCameraResolution || ""); return m ? parseFloat(m[1]) : 0; }).sort((a,b)=>b-a);
+                const rank = allVals.indexOf(mp);
+                if (rank === 0 && allVals.length > 1) resCls = "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
+                else if (rank === allVals.length - 1 && allVals.length >= 3) resCls = "bg-rose-500/10 text-rose-300 border border-rose-500/30";
+                else resCls = "bg-amber-500/15 text-amber-300 border border-amber-500/40";
+              }
+              const resText = mp != null ? `${fmtNum(mp)}MP` : "—";
+              const typeText = type === "No" ? "—" : type;
+              return `<td class="px-3 py-1.5 text-[11px] mono border-l border-slate-800/50"><span class="inline-block rounded px-1.5 py-0.5 ${typeCls}">${typeText}</span> / <span class="inline-block rounded px-1.5 py-0.5 ${resCls}">${resText}</span></td>`;
+            }
             const cv = cmpVals[i];
             let cls = "", arrow = "";
-            if (best != null && cv === best) {
+            const isBase = r.label.toLowerCase().includes("base");
+            const calc = selected[i].modes.some(m => isBase ? m.volumetric_calculated : (m.volumetric_drift_calculated || m.volumetric_calculated));
+            if (r.label.toLowerCase().includes("volumetric") && calc) {
+              cls = "bg-amber-500/15 text-amber-300 border border-amber-500/40";
+            } else if (best != null && cv === best) {
               cls = "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
               arrow = " ▲";
               winCount[i]++;
@@ -2998,12 +3960,12 @@ syncUiFromState();
             ${cells}
           </tr>`;
         }).join("");
-        bodyRows.push(`<tr class="bg-slate-800/50"><td class="px-3 py-1.5 text-[10px] uppercase tracking-wider text-cyan-300 font-bold border-t border-slate-700" colspan="${selected.length + 1}">${esc(g.title)}</td></tr>${rowsHtml}`);
+        bodyRows.push(`<tr class="bg-[#1a2434]"><td class="sticky left-0 z-10 bg-[#1a2434] px-3 py-1.5 text-[10px] uppercase tracking-wider text-cyan-300 font-bold border-t border-slate-700">${esc(g.title)}</td><td colspan="${selected.length}" class="bg-[#1a2434] border-t border-slate-700"></td></tr>${rowsHtml}`);
       }
 
       const head = `<thead><tr class="bg-slate-900/95 backdrop-blur sticky top-0 z-20">
-        <th class="sticky left-0 z-30 bg-slate-900 px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-400 border-r border-slate-700">Parameter</th>
-        ${selected.map((s, i) => `<th class="px-3 py-2 text-left min-w-[220px] border-l border-slate-800">
+        <th class="sticky left-0 z-30 w-[220px] bg-slate-900 px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-400 border-r border-slate-700">Parameter</th>
+        ${selected.map((s, i) => `<th class="w-[290px] px-3 py-2 text-left border-l border-slate-800">
           <div class="text-[10px] font-bold uppercase text-cyan-400">${esc(s.brand)}</div>
           <div class="text-sm font-extrabold text-white">${esc(s.model)}</div>
           <div class="mono text-[11px] text-emerald-400">${fmtPricePlain(s)}</div>
@@ -3013,46 +3975,70 @@ syncUiFromState();
 
       const totalRows = groups.reduce((a, g) => a + g.rows.length, 0);
       const panel = document.getElementById("comparePanel");
-      if (panel) {
-        // 290px per scanner column + fixed parameter column / padding / borders.
-        const target = Math.min(2280, Math.max(760, 290 * selected.length + 180));
-        panel.style.width = target + "px";
-      }
       compareBody.innerHTML = `
         <div class="text-[11px] text-slate-400 mb-2">${totalRows} parameters · ${selected.length} scanners · green = best, red = weakest (numeric rows only)</div>
-        <div class="overflow-auto rounded-xl border border-slate-800">
-          <table class="w-full border-collapse">
+        <div class="overflow-auto flex-1 min-h-0 rounded-xl border border-slate-800">
+          <table class="w-full table-fixed border-collapse">
             ${head}
             <tbody>${bodyRows.join("")}</tbody>
           </table>
         </div>`;
+
+      // Size the panel only when the scanner selection changed (or on first open after a refresh).
+      // Reopening with the same selection keeps whatever size the user dragged it to.
+      const selKey = selected.map(s => s.id).sort().join(",");
+      if (panel && selKey !== cmpSelectionKey) {
+        cmpSelectionKey = selKey;
+        cmpScannerCount = selected.length;
+        panel.style.maxWidth = "";
+        panel.style.maxHeight = "";
+        panel.style.width = Math.min(compareMaxWidth(), compareMinWidth(selected.length)) + "px";
+        panel.style.height = "";
+      }
       compareModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
     });
   }
 
   if (btnCloseCompare && compareModal) {
-    btnCloseCompare.addEventListener("click", () => compareModal.classList.add("hidden"));
+    btnCloseCompare.addEventListener("click", () => {
+      compareModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    });
   }
 
   const comparePanel = document.getElementById("comparePanel");
   const compareResize = document.getElementById("compareResize");
   if (comparePanel && compareResize) {
+    // Keep an open window inside the viewport when the browser itself is resized.
+    const clampCompareToViewport = () => {
+      if (compareModal.classList.contains("hidden")) return;
+      const maxW = compareMaxWidth();
+      const maxH = Math.max(520, window.innerHeight - 16);
+      const w = parseFloat(comparePanel.style.width) || comparePanel.getBoundingClientRect().width;
+      const h = parseFloat(comparePanel.style.height) || comparePanel.getBoundingClientRect().height;
+      const nw = Math.min(w, maxW), nh = Math.min(h, maxH);
+      if (nw < w) comparePanel.style.width = nw + "px";
+      if (nh < h) comparePanel.style.height = nh + "px";
+    };
+    window.addEventListener("resize", clampCompareToViewport);
+
     let sx = 0, sy = 0, sw = 0, sh = 0;
     compareResize.addEventListener("pointerdown", e => {
       e.preventDefault();
       const rect = comparePanel.getBoundingClientRect();
       sx = e.clientX; sy = e.clientY;
       sw = rect.width; sh = rect.height;
-      comparePanel.style.maxWidth = "none";
-      comparePanel.style.maxHeight = "none";
+      // Free resize within the viewport: the computed minimum only applies when the
+  // selection changes, not while the user is dragging.
       document.documentElement.classList.add("resizing");
       try { compareResize.setPointerCapture(e.pointerId); } catch {}
       const move = ev => {
         // Window stays centred, so each edge moves half the size change:
         // double the pointer displacement to keep the corner under the cursor.
-        const maxW = Math.max(760, window.innerWidth - 16);
+        const maxW = compareMaxWidth();
         const maxH = Math.max(520, window.innerHeight - 16);
-        comparePanel.style.width = Math.max(760, Math.min(sw + 2 * (ev.clientX - sx), maxW)) + "px";
+        comparePanel.style.width = Math.max(520, Math.min(sw + 2 * (ev.clientX - sx), maxW)) + "px";
         comparePanel.style.height = Math.max(520, Math.min(sh + 2 * (ev.clientY - sy), maxH)) + "px";
       };
       const up = ev => {
@@ -3203,7 +4189,10 @@ syncUiFromState();
     if (m) m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); });
   });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") ["changelogModal", "compareModal"].forEach(id => { const m = document.getElementById(id); if (m) m.classList.add("hidden"); });
+    if (e.key === "Escape") {
+      ["changelogModal", "compareModal"].forEach(id => { const m = document.getElementById(id); if (m) m.classList.add("hidden"); });
+      if (document.getElementById("compareModal")?.classList.contains("hidden")) document.body.classList.remove("overflow-hidden");
+    }
   });
   const btnFilterToggle = document.getElementById("btnFilterToggle");
   const filterSidebar = document.getElementById("filterSidebar");
@@ -3226,6 +4215,7 @@ syncUiFromState();
   if (typeof ResizeObserver !== "undefined" && hdr) new ResizeObserver(setHdr).observe(hdr);
 
   loadCompareIds();
+  loadState();
   syncUiFromState();
   bindRowExpandDelegation();
   renderApp();
