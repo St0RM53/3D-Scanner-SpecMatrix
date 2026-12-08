@@ -195,10 +195,10 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://bambulab.com/en/s1/specs (table pasted by user)",
-    "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/",
-    "https://forum.bambulab.com/t/bambu-lab-s1-easy-in-hand-pro-in-every-scan/263398",
-    "scanners/bambu-lab/s1/source4/S1 - Bambu US store - source4.mhtml"
+     "https://bambulab.com/en/s1/specs",
+     "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/",
+     "https://forum.bambulab.com/t/bambu-lab-s1-easy-in-hand-pro-in-every-scan/263398",
+     "https://eu.store.bambulab.com/products/s1"
    ],
    "notes": "Cross-checked against Bambu's official spec table (supplied by the user; bambulab.com is not reachable by the fetch tool), launch article and forum announcement. All spec-table values match: accuracy, volumetric, fps, point spacing, min scan volume, scan areas, working distances, laser classes, 710g, 233×160×77mm, 2×4800mAh / 3.5h / 1.5h charge, Windows now / macOS \"coming soon\" (listed as supported with a coming-soon flag), NVIDIA RTX 2060+/3060+ requirements. Point rates (108k / 756k / 1.836M / 2.88M pts/s) are NOT on the spec page; they come from the launch article. Cable length, USB type, outdoor lux and max object size are not published and were cleared. EUR price not verified ($1,699 confirmed).",
    "uncertain": [
@@ -405,10 +405,10 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.elegoo.com/pages/elegoo-m1-ultra-3d-scanner#specs",
-    "https://us.elegoo.com/products/elegoo-m1-ultra-3d-scanner",
-    "https://download.elegoo.com/m1-ultra/user-manual/",
-    "scanners/elegoo/m1-ultra/source4/M1 Ultra - ELEGOO press release - source4.mhtml"
+     "https://www.elegoo.com/pages/elegoo-m1-ultra-3d-scanner#specs",
+     "https://us.elegoo.com/products/elegoo-m1-ultra-3d-scanner",
+     "https://download.elegoo.com/m1-ultra/user-manual/",
+     "https://www.elegoo.com/blogs/news/elegoo-unveils-all-in-one-smart-3d-scanner-m1-ultra-delivering-precision-and-versatility-for-creators"
    ],
    "notes": "Rebuilt from Elegoo's spec table and user manual (weight, dimensions, battery, ports, OS/PC requirements match). Software confirmed as ELEGOO Scan (Windows + macOS 14+). Price: $1,699 regular, $1,599 Black Friday promo on Elegoo US (the earlier $2,999 figure was not found); pre-order, ships before Dec 15 so status set to Announced. EUR price not verified.",
    "uncertain": []
@@ -497,8 +497,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creaform/peel3/source4/Peel 3 - store - source4.mhtml",
-    "https://store.peel-3d.com/products/peel-3/"
+     "https://store.peel-3d.com/products/peel-3/"
    ],
    "notes": "Price from peel-3d.com official store ($6,170 / EUR 5,860). Other specs carried over from v3.3.1; not independently fact-checked.",
    "uncertain": [
@@ -588,8 +587,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creaform/peel3-cad/source4/Peel 3.CAD - store - source4.mhtml",
-    "https://store.peel-3d.com/products/peel-3-cad/"
+     "https://store.peel-3d.com/products/peel-3-cad/"
    ],
    "notes": "Price from peel-3d.com official store ($9,260 / EUR 8,795). Other specs carried over from v3.3.1; not independently fact-checked.",
    "uncertain": [
@@ -679,8 +677,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creaform/peel2/source4/Peel 2 is here - launch - source4.mhtml",
-    "scanners/creaform/peel2/source5/Peel 2 - archived product page - source5.mhtml"
+     "https://www.youtube.com/watch?v=2SQw2FDFQKo",
+     "https://web.archive.org/web/20220811062426/https://peel-3d.com/products/peel-2?variant=33046758522903"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -772,7 +770,8 @@
     "level": "checked",
     "checked_on": null,
     "sources": [
-     "scanners/creaform/peel2/source5/Peel 2 - archived product page - source5.mhtml"
+      "https://www.youtube.com/watch?v=2SQw2FDFQKo",
+      "https://web.archive.org/web/20220811062426/https://peel-3d.com/products/peel-2?variant=33046758522903"
     ],
     "notes": "Same hardware as Peel 2 with the CAD software bundle; the only spec difference is volumetric accuracy 0.300 mm/m instead of 0.500 mm/m. Price from the archived peel-3d.com store (2022).",
     "uncertain": [
@@ -860,7 +859,8 @@
     "level": "checked",
     "checked_on": null,
     "sources": [
-     "scanners/creaform/peel1/source1/Peel 1 - archived product page - source1.mhtml"
+      "https://www.youtube.com/watch?v=2SQw2FDFQKo",
+      "https://web.archive.org/web/20220811062426/https://peel-3d.com/products/peel-2?variant=33046758522903"
     ],
     "notes": "Original peel 3d scanner. Texture resolution is N/A and positioning is geometry/targets only, so no colour camera. Price from the archived peel-3d.com store (2022).",
     "uncertain": [
@@ -948,7 +948,8 @@
     "level": "checked",
     "checked_on": null,
     "sources": [
-     "scanners/creaform/peel2-s/source1/Peel 2-S - archived product page - source1.mhtml"
+      "https://www.youtube.com/watch?v=2SQw2FDFQKo",
+      "https://web.archive.org/web/20220811062426/https://peel-3d.com/products/peel-2?variant=33046758522903"
     ],
     "notes": "Small-part version of Peel 2: 143x108 mm field of view, 0.100 mm mesh resolution, 50-500 mm object range. Price from the archived peel-3d.com store (2022).",
     "uncertain": [
@@ -1036,7 +1037,8 @@
     "level": "checked",
     "checked_on": null,
     "sources": [
-     "scanners/creaform/peel2-s/source1/Peel 2-S - archived product page - source1.mhtml"
+      "https://www.youtube.com/watch?v=2SQw2FDFQKo",
+      "https://web.archive.org/web/20220811062426/https://peel-3d.com/products/peel-2?variant=33046758522903"
     ],
     "notes": "CAD bundle of Peel 2-S; the only spec difference is volumetric accuracy 0.300 mm/m instead of 0.500 mm/m. Price from the archived peel-3d.com store (2022).",
     "uncertain": [
@@ -1163,10 +1165,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creaform/handyscan-black-elite/source2/HandySCAN BLACK Series - Creaform OEM - source2.mhtml",
-    "scanners/creaform/handyscan-black-elite/source3/HandySCAN BLACK Series brochure - source3.pdf",
-    "scanners/creaform/handyscan-black-elite/source4/blackseries1.pdf",
-    "scanners/creaform/handyscan-black-elite/source4/blackseries2.pdf"
+     "https://www.creaform3d.com/en/products/portable-3d-scanners/portable-3d-scanner-handyscan-3d",
+     "https://www.creaform3d.com/en/resources/promotional-documentation/handyscan-3d-black-series-brochure"
    ],
    "notes": "Specs from EMS3D HandySCAN Black / Black+ Elite comparison (source4) and the Creaform technical-specifications page. 22 blue laser lines, 1,300,000 pts/s, 0.020 mm + 0.040 mm/m volumetric. WD 200-450 mm = 200 mm min + 250 mm DoF; stand-off 300 mm.",
    "uncertain": [
@@ -1327,8 +1327,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creaform/handyscan-black-plus-elite/source4/blackseries1.pdf",
-    "scanners/creaform/handyscan-black-plus-elite/source4/blackseries2.pdf"
+     "https://www.creaform3d.com/en/resources/promotional-documentation/handyscan-3d-black-series-brochure"
    ],
    "notes": "Specs from EMS3D HandySCAN Black / Black+ Elite comparison (source4) and the Creaform technical-specifications page. 30 blue laser lines, 1,800,000 pts/s, 0.020 mm + 0.015 mm/m volumetric; 0.020 mm + 0.015 mm/m with MaxSHOT. Standard 200-450 mm (250 mm DoF); Far 200-700 mm (500 mm DoF). Stand-off 300 mm.",
    "uncertain": [
@@ -1419,8 +1418,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creaform/goscan-spark/source2/GoSCAN SPARK - Creaform OEM - source2.mhtml",
-    "https://topotronix.com/en/product/ko587194"
+     "https://topotronix.com/en/product/ko587194",
+     "https://www.creaform3d.com/en/products/portable-3d-scanners/handheld-portable-3d-scanner-goscan-3d/technical-specifications"
    ],
    "notes": "Price estimated from EMS3D/Topotronix showroom basis. Other specs carried over from v3.3.1; not independently fact-checked.",
    "uncertain": [
@@ -1510,10 +1509,9 @@
    "level": "checked",
    "checked_on": "2026-12-03",
    "sources": [
-    "scanners/creality/lizard/source4/Lizard - source4.mhtml",
-    "scanners/creality/lizard/source4/Creality Lizard blog.mhtml",
-    "scanners/creality/lizard/source4/Lizard spec table.jpg",
-    "scanners/creality/lizard/source5/All3DP Lizard review.mhtml"
+     "https://www.creality.com/blog/creality-cr-scan-lizard-features-professional-grade-accuracy-to-the-consumer-grade-market",
+     "https://www.creality.com/blog/cr-scan-lizard-affordable-3d-scanner-to-capture-the-finest-detail",
+     "https://all3dp.com/1/creality-cr-scan-lizard-3d-scanner-review-specs/"
    ],
    "notes": "Price USD 599 MSRP converted to EUR at 1.08163.",
    "uncertain": [
@@ -1603,7 +1601,7 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://creality3dofficial.com/blogs/news/cr-scan-otter-a-deep-dive-into-precision-3d-scanning"
+     "https://creality3dofficial.com/blogs/news/cr-scan-otter-a-deep-dive-into-precision-3d-scanning"
    ],
    "notes": "Only WD and series max area confirmed; accuracy/fps/point rate in v3.3.1 unverified -> removed.",
    "uncertain": [
@@ -1694,9 +1692,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.galaxus.nl/en/s1/producttype/toplist/affordable/3d-scanner-2840",
-    "scanners/creality/ferret-se/source7/Ferret SE - Creality store - source7.mhtml",
-    "scanners/creality/ferret-se/source8/Ferret SE - Reddit user test - source8.mhtml"
+     "https://store.creality.com/products/cr-scan-ferret-se-3d-scanner",
+     "https://www.reddit.com/r/3DScanning/comments/1it4cak/example_of_a_very_challenging_scan_with_the/?solution=6c458ce133bb62ac6c458ce133bb62ac&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c3313e460631c134ab3362f7eea8b32e5b5b&jsc_orig_r="
    ],
    "notes": "Re-evaluated 2026-12-04 against the Creality store page (source7). 0.1 mm accuracy, 50-2000 mm object range, USD 299 (was 319). The 150 mm minimum in the page copy is wrong; 50x50x50 mm is correct.",
    "uncertain": [
@@ -1790,7 +1787,7 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://store.creality.com/de/blogs/tutorial/creality-cr-scan-serie-parameterubersicht"
+     "https://store.creality.com/de/blogs/tutorial/creality-cr-scan-serie-parameterubersicht"
    ],
    "notes": "Price: EUR 469 on Creality DE vs EUR 379in v3.3.1.",
    "uncertain": [
@@ -1878,10 +1875,10 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.matterhackers.com/store/l/creality-cr-scan-otter-3d-scanner/sk/M5XL0M9L",
-    "https://creality3dofficial.com/blogs/news/cr-scan-otter-a-deep-dive-into-precision-3d-scanning",
-    "scanners/creality/otter/source6/Otter - source6.mhtml",
-    "scanners/creality/otter/source7/CR-Scan Otter - Creality store - source7.mhtml"
+     "https://www.matterhackers.com/store/l/creality-cr-scan-otter-3d-scanner/sk/M5XL0M9L",
+     "https://creality3dofficial.com/blogs/news/cr-scan-otter-a-deep-dive-into-precision-3d-scanning",
+     "https://store.creality.com/collections/scanners",
+     "https://store.creality.com/products/cr-scan-otter-3d-scanner"
    ],
    "notes": "Volumetric figure and 1.6 M pts/s removed (not found). $799 matches Newegg listing.",
    "uncertain": [
@@ -2021,8 +2018,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.creality.com/uk/products/creality-cr-otter-lite-3d-scanner",
-    "scanners/creality/otter-lite/source5/Otter Lite - source5.mhtml"
+     "https://www.creality.com/uk/products/creality-cr-otter-lite-3d-scanner",
+     "https://store.creality.com/collections/scanners"
    ],
    "notes": "v3.3.1 had copied the Otter's 1350×840 @ 1000mm area onto the Otter Lite - corrected to the Otter Lite's own close/long-range table. Price: Galaxus EUR 659 vs EUR 569in v3.3.1.",
    "uncertain": [
@@ -2142,8 +2139,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.matterhackers.com/store/l/creality3d-cr-scan-raptor-3d-scanner/sk/MX425GDT",
-    "scanners/creality/raptor/source6/Raptor - source6.mhtml"
+     "https://www.matterhackers.com/store/l/creality3d-cr-scan-raptor-3d-scanner/sk/MX425GDT",
+     "https://store.creality.com/collections/scanners"
    ],
    "notes": "Line count for the blue mode not confirmed (v3.3.1 said 7). Point rates and volumetric specs removed (not found).",
    "uncertain": [
@@ -2306,9 +2303,9 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.matterhackers.com/r/cflFrr",
-    "https://sparklab.unbc.ca/?p=935",
-    "scanners/creality/raptor-pro/source5/Raptor Pro - source5.mhtml"
+     "https://www.matterhackers.com/store/l/creality-raptor-pro-3d-scanner/sk/M6P3HF8V",
+     "https://sparklab.unbc.ca/courses/creality-raptor-pro-3d-scanner/creality-raptor-pro-3d-scanner-beginner/creality-raptor-pro-3d-scanner-beginner-official-raptor-pro-materials-and-specifications/",
+     "https://store.creality.com/collections/scanners"
    ],
    "notes": "NIR row is LOW confidence (see note). v3.3.1 WD 150-400 for 22-line mode and 930×580 NIR area were not supported.",
    "uncertain": [
@@ -2476,7 +2473,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/raptor-pro-max/source4/Raptor Pro Max Manual.mhtml"
+     "https://wiki.creality.com/en/3d-scanner/raptor_series/raptor-pro-max/user-manual"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -2643,8 +2640,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/raptorx/source4/RaptorX - source4.mhtml",
-    "scanners/creality/raptorx/source5/RaptorX - Creality EU store - source5.mhtml"
+     "https://www.creality.com/products/creality-raptorx-3d-scanner",
+     "https://store.creality.com/eu/products/creality-raptorx-3d-scanner"
    ],
    "notes": "Re-evaluated 2026-12-04 against the Creality EU store page (source5). 0.02 mm accuracy / 0.02 mm + 0.06 mm/m volumetric; 34 + 7 blue laser lines; up to 1,020,000 pts/s in 34-line mode; EUR 3,699 (was EUR 4,699). NIR mode accuracy 0.05 mm confirmed; the 0.1 mm reseller figure is rejected.",
    "uncertain": [
@@ -2776,8 +2773,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/pika/source2/Pika - source2.mhtml",
-    "scanners/creality/pika/source3/Pika - source3.mhtml"
+     "https://www.creality.com/products/creality-pika",
+     "https://store.creality.com/collections/scanners"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -3031,8 +3028,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/sermoon-p1/source5/Sermoon P1 - source5.mhtml",
-    "scanners/creality/sermoon-p1/source10/Sermoon P1 - spec table - source10.jpg"
+     "https://store.creality.com/collections/scanners",
+     "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/PC-EN.jpg"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -3224,8 +3221,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/sermoon-p1s/source5/Sermoon P1S - source5.mhtml",
-    "scanners/creality/sermoon-p1s/source6/P1S spec table.webp"
+     "https://store.creality.com/collections/scanners",
+     "https://compress-file.creality.com/images/cms/f987ac5b-1c71-4d63-a495-ef451647c764.webp"
    ],
    "notes": "Re-evaluated 2026-12-04 from the OEM spec-table image (source6, OCR). Single 0.02 mm / 0.02+0.08; 7/34/NIR 0.075 mm / 0.075+0.1. WD 200-550 / 160-400 / 200-550 / 170-1200 mm. 807 g, 209x129x53 mm, 16GB LPDDR5X, Qualcomm 8-core 3.36GHz + Adreno 740 + FPGA, 6-inch touchscreen, PD3.0, per-mode lux 110/80/80/80k (80k with filter / 50k without).",
    "uncertain": [
@@ -3478,11 +3475,10 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/sermoon-s1/source5/Sermoon S1 - source5.mhtml",
-    "scanners/creality/sermoon-s1/source6/Sermoon S1 - source6.mhtml",
-    "scanners/creality/sermoon-s1/source7/Sermoon S1 - source7.mhtml",
-    "scanners/creality/sermoon-s1/source8/Sermoon S1 - Creality store - source8.mhtml",
-    "scanners/creality/sermoon-s1/source9/Sermoon S1 - Creality EU store - source9.mhtml"
+     "https://www.creality.com/products/sermoon-s1-3d-scanner",
+     "https://3dprintlab.co.za/product/creality-sermoon-s1-3d-scanner",
+     "https://store.creality.com/collections/scanners",
+     "https://store.creality.com/eu/products/creality-sermoon-s1-3d-scanner"
    ],
    "notes": "Re-evaluated 2026-12-04 against the Creality store page (source8). Single 0.02 mm / 0.02+0.08; 7-line and 34-line 0.075 mm / 0.075+0.1; NIR 0.075 mm / 0.075+0.1. WD 200-600 / 150-400 / 200-600 / 170-1200 mm. 508 g, 225x53x76 mm, per-mode lux 100/50/100/30k.",
    "uncertain": [
@@ -3665,9 +3661,9 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/creality/sermoon-x1/source5/Sermoon X1 - source5.mhtml",
-    "scanners/creality/sermoon-x1/source6/Sermoon X1 - source6.mhtml",
-    "scanners/creality/sermoon-x1/source7/Sermoon X1 - Creality store - source7.mhtml"
+     "https://www.3djake.com/creality-3d-printers-spare-parts/sermoon-x1",
+     "https://store.creality.com/collections/scanners",
+     "https://www.creality.com/products/sermoon-x1"
    ],
    "notes": "Re-evaluated 2026-12-04 against the Creality store page (source7) and the user manual PDF. 4 modes: single/7/34 accuracy 0.02 mm; NIR 0.05 mm. Blue-laser volumetric 0.02+0.04 (0.02+0.03 with scale bar); NIR 0.05+0.1. Spacing 0.05 mm laser / 0.1 mm NIR. 7-line 90 fps, 434×394@400; 34-line 85 fps, 650×531@600. Cable 4.5m USB 3.0 Type-C/Type-A. 530 g, 216×74×51 mm.",
    "uncertain": [
@@ -3757,9 +3753,9 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/pop1/source2/pop-usermanual-en-v3.0.pdf",
-    "scanners/revopoint/pop1/source3/revopoint-pop-kickstarter-faq.mhtml",
-    "scanners/revopoint/pop2/source3/revopoint-crowdfunding-store.mhtml"
+     "https://dl.revopoint3d.com/document/pop/pop-usermanual-en-v3.0.pdf",
+     "https://www.kickstarter.com/projects/revopoint3d/revopoint-pop-high-precision-3d-scanner-for-3d-printing/faqs",
+     "https://crowdfunding.revopoint3d.com/collections/all"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -3852,10 +3848,10 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/pop2/source2/pop2-quickstartguide-en-v4.0.pdf",
-    "scanners/revopoint/pop2/source3/3dprintingindustry-pop2-launch.mhtml",
-    "scanners/revopoint/pop2/source3/revopoint-crowdfunding-store.mhtml",
-    "scanners/revopoint/range/source3/3dprintingindustry-range-launch.mhtml"
+     "https://dl.revopoint3d.com/document/pop2/pop2-quickstartguide-en-v4.0-2023.4.14.pdf",
+     "https://3dprintingindustry.com/news/revopoint-3d-raises-over-1-5m-to-smash-kickstarter-goal-with-new-pop-2-3d-scanner-201409",
+     "https://crowdfunding.revopoint3d.com/collections/all",
+     "https://3dprintingindustry.com/news/revopoint-launches-its-new-revopoint-range-3d-scanner-technical-specifications-and-pricing-220812"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -3953,16 +3949,15 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.revopoint3d.com/pages/pop3",
-    "https://forum.revopoint3d.com/t/everything-you-need-to-know-about-the-revopoint-pop-3/21260",
-    "scanners/revopoint/pop3/source3/revopoint-pop3-official-page.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-pop3-alt-page.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-pop3-support-faq.mhtml",
-    "scanners/revopoint/pop3/source3/3dprinternational-revopoint.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-global-search-pop3.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-eu-catalog.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-comparison-page.mhtml",
-    "scanners/revopoint/pop3/source4/POP 3 - Center3DPrint - source4.mhtml"
+     "https://www.revopoint3d.com/pages/pop3",
+     "https://forum.revopoint3d.com/t/everything-you-need-to-know-about-the-revopoint-pop-3/21260",
+     "https://www.revopoint3d.com/pages/portable-3d-scanner-pop3?msged=1",
+     "https://www.revopoint3d.com/pages/support-pop3?msged=1",
+     "https://www.3dprinternational.com/collections/revopoint",
+     "https://global.revopoint3d.com/en-eur/search?q=pop+3&type=product&msged=1",
+     "https://global.revopoint3d.com/en-eur/collections/3d-scanners-series?msged=1",
+     "https://www.revopoint3d.com/pages/3d-scanners-comparison?msged=1",
+     "https://center3dprint.com/en/shop/3d-scanners/revopoint-pop-3-3d-scanner"
    ],
    "notes": "Price USD 599 converted to EUR at 1.08163.",
    "uncertain": [
@@ -4062,14 +4057,14 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.revopoint3d.com/products/portable-3d-scanner-pop3",
-    "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
-    "scanners/revopoint/pop3-plus/source3/matterhackers-pop3-plus.mhtml",
-    "scanners/revopoint/pop3-plus/source3/ultimate3dprintingstore-pop3-plus.mhtml",
-    "scanners/revopoint/pop3-plus/source3/3dwithus-pop3-plus-review.mhtml",
-    "scanners/revopoint/pop3-plus/source3/revopoint-global-pop3-plus-product.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-pop3-official-page.mhtml",
-    "scanners/revopoint/pop3/source3/revopoint-eu-catalog.mhtml"
+     "https://www.revopoint3d.com/products/portable-3d-scanner-pop3",
+     "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
+     "https://www.matterhackers.com/store/l/revopoint-pop3-plus-3d-scanner/sk/MPSF854D",
+     "https://ultimate3dprintingstore.com/products/revopoint-pop-3-plus-3d-scanner",
+     "https://3dwithus.com/revopoint-pop-3-plus-3d-scanner-review-zoom-in-on-the-detail",
+     "https://global.revopoint3d.com/en-eur/products/portable-3d-scanner-pop3?msged=1",
+     "https://www.revopoint3d.com/pages/portable-3d-scanner-pop3?msged=1",
+     "https://global.revopoint3d.com/en-eur/collections/3d-scanners-series?msged=1"
    ],
    "notes": "Accuracy corrected to 0.08 (precision 0.04in note). Volumetric spec and point rate not published -> removed. $619 sale price matches Revopoint US.",
    "uncertain": [
@@ -4288,9 +4283,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/pop4/source3/revopoint-global-pop4.mhtml",
-    "scanners/revopoint/pop4/source1/POP 4 - source1.pdf",
-    "scanners/revopoint/pop4/source4/POP 4 - OEM global pages - source4.mhtml"
+     "https://global.revopoint3d.com/en-eur/products/pop4-wireless-hybrid-3d-scanner?msged=1",
+     "https://global.revopoint3d.com/en-eur/pages/pop4-wireless-hybrid-3d-scanner?msged=1"
    ],
    "notes": "Re-evaluated 2026-12-04 against OEM global pages (source4). 5 modes: 30 cross (170-370, 0.03, 105fps, 2M), single line, Full-field HD (200-500, 0.08, 20fps, 5M, 352x341@500), Hybrid HD (200-500), VCSEL (300-800, 0.10/0.20). Software corrected to Revo Scan 6 / Revo Design / Revo Measure (no Revo Metro in source). Buttons: 4 (spec table). Multi-line outdoor 50k (100k with Outdoor Blue Filter).",
    "uncertain": [
@@ -4384,12 +4378,12 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/mini/source2/mini-quickstartguide-en-v3.0.pdf",
-    "scanners/revopoint/mini/source3/revopoint-crowdfunding-store-mini.mhtml",
-    "scanners/revopoint/mini/source3/3dwithus-mini-review-price.mhtml",
-    "scanners/revopoint/range/source3/revopoint-range-support-faq.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-eu-all-products-p2.mhtml",
-    "scanners/revopoint/mini/source4/MINI - Center3DPrint - source4.mhtml"
+     "https://dl.revopoint3d.com/document/mini/mini-quickstartguide-en-v3.0-2023.7.27.pdf",
+     "https://crowdfunding.revopoint3d.com/collections/all",
+     "https://3dwithus.com/revopoint-mini-3d-scanner-review-small-size-high-definition",
+     "https://www.revopoint3d.com/pages/support-range?msged=1",
+     "https://global.revopoint3d.com/en-eur/collections/all?page=2&msged=1",
+     "https://center3dprint.com/en/revopoint-mini-3d-scanner"
    ],
    "notes": "Status Discontinued: authorized distributor Center3DPrint lists MINI as Discontinued (source4); OEM sells refurbished only.",
    "uncertain": [
@@ -4487,11 +4481,9 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://global.revopoint3d.com/re5",
-    "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
-    "https://all3dp.com/2/revopoint-buyers-guide-3d-scanners/",
-    "scanners/revopoint/mini2/source3/mini2-brochure-en.pdf",
-    "scanners/revopoint/mini2/source3/revopoint-eu-store-mini2.mhtml"
+     "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
+     "https://all3dp.com/2/revopoint-buyers-guide-3d-scanners/",
+     "https://global.revopoint3d.com/en-eur/products/industry-3d-scanner-mini?msged=1"
    ],
    "notes": "Capture areas near/far added from Revopoint spec page; point rate removed (not published).",
    "uncertain": [
@@ -4588,11 +4580,11 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/range/source2/range-quickstartguide-en-2.0.pdf",
-    "scanners/revopoint/range/source3/3dprintingindustry-range-launch.mhtml",
-    "scanners/revopoint/range/source3/3dwithus-range-review.mhtml",
-    "scanners/revopoint/range/source3/revopoint-range-support-faq.mhtml",
-    "scanners/revopoint/range/source4/RANGE - Geekmaxi - source4.mhtml"
+     "https://dl.revopoint3d.com/document/range/range-quickstartguide-en-2.0-2023.8.21.pdf",
+     "https://3dprintingindustry.com/news/revopoint-launches-its-new-revopoint-range-3d-scanner-technical-specifications-and-pricing-220812",
+     "https://3dwithus.com/revopoint-range-3d-scanner-review-large-object-scanning",
+     "https://www.revopoint3d.com/pages/support-range?msged=1",
+     "https://www.geekmaxi.com/en/3d-scanner-revopoint-range-3d-scanner-standard-edition-3486.html"
    ],
    "notes": "Re-evaluated 2026-12-05: dimensionsMm = 295x41.5x28.2mm per the saved source (source4).",
    "uncertain": [
@@ -4691,18 +4683,17 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://global.revopoint3d.com/pages/support-range2",
-    "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
-    "https://www.revopoint3d.com/blogs/blog/best-revopoint-3d-scanners-guide",
-    "scanners/revopoint/range2/source4/revopoint-range2-official-page.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-range2-launch-blog.mhtml",
-    "scanners/revopoint/range2/source4/3dprintingindustry-range2-specs.mhtml",
-    "scanners/revopoint/range2/source4/digitalcameraworld-range2-review.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-eu-all-products-p2.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-eu-all-products.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-eu-search-range.mhtml",
-    "scanners/revopoint/range2/source5/RANGE 2 - OEM EU - source5.mhtml",
-    "scanners/revopoint/range2/source6/RANGE 2 - Center3DPrint - source6.mhtml"
+     "https://global.revopoint3d.com/pages/support-range2",
+     "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
+     "https://www.revopoint3d.com/blogs/blog/best-revopoint-3d-scanners-guide",
+     "https://www.revopoint3d.com/pages/handheld-3d-scanner-range2?msged=1",
+     "https://www.revopoint3d.com/blogs/news/revopoint-range-2-3d-scanner-launches?msged=1",
+     "https://3dprintingindustry.com/news/revopoint-unveils-its-new-revopoint-range-2-3d-scanner-technical-specifications-and-pricing-227571",
+     "https://www.digitalcameraworld.com/tech/scanners/revopoint-range-2-review",
+     "https://global.revopoint3d.com/en-eur/collections/all?page=2&msged=1",
+     "https://global.revopoint3d.com/en-eur/search?q=range&type=product&msged=1",
+     "https://global.revopoint3d.com/en-eur/pages/handheld-3d-scanner-range2?msged=1",
+     "https://center3dprint.com/en/shop/3d-scanners/revopoint-range-2"
    ],
    "notes": "Status Discontinued: authorized distributor Center3DPrint lists RANGE 2 as Discontinued (source6); OEM sells refurbished only.",
    "uncertain": [
@@ -4802,14 +4793,11 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.revopoint3d.com/range3lk",
-    "https://makers101.com/revopoint-miraco-2-range-3/",
-    "https://www.fabbaloo.com/?p=241599",
-    "scanners/revopoint/range3/source3/revopoint-global-range3.mhtml",
-    "scanners/revopoint/range3/source3/revopoint-range3-official-page.mhtml",
-    "scanners/revopoint/range3/source1/RANGE 3 - source1.mhtml",
-    "scanners/revopoint/range3/source2/RANGE 3 - source2.mhtml",
-    "scanners/revopoint/range3/source4/RANGE 3 - OEM - source4.mhtml"
+     "https://makers101.com/revopoint-miraco-2-range-3/",
+     "https://www.fabbaloo.com/news/revopoint-broadens-3d-scanning-range-with-miraco-2-and-range-3",
+     "https://global.revopoint3d.com/en-eur/products/range3-wireless-handheld-3d-scanner?msged=1",
+     "https://www.revopoint3d.com/products/range3-wireless-handheld-3d-scanner?msged=1",
+     "https://www.revopoint3d.com/pages/range3-wireless-handheld-3d-scanner"
    ],
    "notes": "Re-evaluated 2026-12-03 against the OEM RANGE 3 / RANGE 3 Pro page (source4). 200-1000 mm WD, 20-30 fps, 113×134@200 to 687×672@1000, 218 g, 163×57×32 mm, 100,000 lux, 1.3 MP RGB, 4 buttons. EUR 369 is the Black Friday Encore sale; USD 369 retained from launch.",
    "uncertain": [
@@ -4942,14 +4930,10 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.revopoint3d.com/range3lk",
-    "https://makers101.com/revopoint-miraco-2-range-3/",
-    "scanners/revopoint/range3-pro/source3/revopoint-global-range3-pro.mhtml",
-    "scanners/revopoint/range3/source3/revopoint-range3-official-page.mhtml",
-    "scanners/revopoint/range3/source1/RANGE 3 - source1.mhtml",
-    "scanners/revopoint/range3-pro/source2/RANGE 3 Pro - source2.mhtml",
-    "scanners/revopoint/range3-pro/source4/RANGE 3 Pro - OEM - source4.mhtml",
-    "scanners/revopoint/range3-pro/source5/RANGE 3 Pro - OEM global - source5.mhtml"
+     "https://makers101.com/revopoint-miraco-2-range-3/",
+     "https://global.revopoint3d.com/en-eur/products/range3-wireless-handheld-3d-scanner?msged=1",
+     "https://www.revopoint3d.com/products/range3-wireless-handheld-3d-scanner?msged=1",
+     "https://www.revopoint3d.com/pages/range3-wireless-handheld-3d-scanner?msged=1"
    ],
    "notes": "Re-evaluated 2026-12-03 against the OEM page (source4). Two optical modes: VCSEL 200-1000 mm, 20-30 fps, 0.05+1 mm; 11-line infrared laser 200-600 mm, 80-105 fps (NVIDIA), 0.03+0.2 mm. 220 g, 163×57×32 mm, 100,000 lux, 1.3 MP RGB, 4 buttons. EUR 455 is the Black Friday Encore sale; USD 459 retained. Re-checked 2026-12-04 against the global OEM page (source5): VCSEL 200-1000 mm and 11-line laser 200-600 mm split confirmed.",
    "uncertain": [
@@ -5051,15 +5035,14 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/inspire/source2/revopoint-inspire-official-page.mhtml",
-    "scanners/revopoint/inspire/source2/revopoint-inspire-support-faq.mhtml",
-    "scanners/revopoint/inspire/source2/inspire-brochure-en.pdf",
-    "scanners/revopoint/inspire/source2/revopedia-comparison-faq.mhtml",
-    "scanners/revopoint/inspire/source2/revopoint-forum-inspire-kickstarter.mhtml",
-    "scanners/revopoint/inspire/source2/geekbuying-inspire.mhtml",
-    "scanners/revopoint/inspire/source2/3dmag-inspire-vs-inspire2.mhtml",
-    "scanners/revopoint/inspire/source2/revopoint-global-search-inspire.mhtml",
-    "scanners/revopoint/range2/source4/revopoint-eu-all-products.mhtml"
+     "https://www.revopoint3d.com/pages/cost-effective-3d-scanner-inspire?msged=1",
+     "https://www.revopoint3d.com/pages/support-inspire?msged=1",
+     "https://www.3dmag.com/3d-scanners/revopoint-inspire-2-vs-pop-3/",
+     "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
+     "https://forum.revopoint3d.com/t/inspire-is-available-on-kickstarter-now/21773",
+     "https://www.geekbuying.com/item/Revopoint-INSPIRE-3D-Scanner-Standard-Edition-522225.html",
+     "https://global.revopoint3d.com/en-eur/search?q=inspire&type=product&msged=1",
+     "https://global.revopoint3d.com/en-eur/collections/all?msged=1"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -5196,8 +5179,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/revopoint/inspire2/source2/revopoint-global-inspire2.mhtml",
-    "scanners/revopoint/inspire/source1/INSPIRE - source1.mhtml"
+     "https://global.revopoint3d.com/en-eur/products/infrared-laser-3d-scanner-inspire2?msged=1",
+     "https://www.revopoint3d.com/products/infrared-laser-3d-scanner-inspire2"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -5328,11 +5311,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.revopoint3d.com/products/revopoint-miraco-pro-3d-scanner",
-    "https://revopedia.revopoint3d.com/en/FAQ/Comparison1",
-    "_extract/evidence/revopoint/new/miraco-family-prices.txt",
-    "scanners/revopoint/miraco/source1/MIRACO - source1.mhtml",
-    "scanners/revopoint/miraco/source2/MIRACO - source2.mhtml"
+     "https://global.revopoint3d.com/en-eur/products/standalone-3d-scanner-miraco?variant=44377664454891",
+     "https://revopedia.revopoint3d.com/en/FAQ/Comparison1"
    ],
    "notes": "Accuracy 0.05 / precision 0.02 per Revopoint. Price conflict: $1,424 sale / $1,499 regular on Revopoint vs $1,299in v3.3.1. Status conflict: still sold on Revopoint (v3.3.1 says Discontinued).",
    "uncertain": [
@@ -5462,10 +5442,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.revopoint3d.com/products/revopoint-miraco-pro-3d-scanner",
-    "_extract/evidence/revopoint/new/miraco-family-prices.txt",
-    "scanners/revopoint/miraco-pro/source1/MIRACO Pro - source1.pdf",
-    "scanners/revopoint/miraco-pro/source2/MIRACO Pro - source2.mhtml"
+     "https://global.revopoint3d.com/en-eur/products/standalone-3d-scanner-miraco?variant=44377664454891",
+     "https://revopedia.revopoint3d.com/en/FAQ/Comparison1"
    ],
    "notes": "Price conflict: $1,999 on Revopoint vs $1,599in v3.3.1.",
    "uncertain": [
@@ -5591,11 +5569,9 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://www.matterhackers.com/store/l/revopoint-miraco-plus-3d-scanner/sk/MWP6GL6X",
-    "_extract/evidence/revopoint/new/miraco-family-prices.txt",
-    "scanners/revopoint/miraco-plus/source1/MIRACO Plus - source1.mhtml",
-    "scanners/revopoint/miraco-plus/source2/MIRACO Plus - source2.mhtml",
-    "scanners/revopoint/miraco-plus/source4/MIRACO Plus - OEM - source4.mhtml"
+     "https://www.matterhackers.com/store/l/revopoint-miraco-plus-3d-scanner/sk/MWP6GL6X",
+     "https://global.revopoint3d.com/en-eur/products/standalone-3d-scanner-miraco?msged=1",
+     "https://www.revopoint3d.com/pages/all-in-one-3d-scanner-miracoplus?msged=1"
    ],
    "notes": "Re-evaluated 2026-12-04 against the OEM MIRACO Plus page (source4). Near and Far optical modes split: 28x53 @ 100 mm (40x30 deg) and 975x775 @ 1000 mm (56x42 deg). 0.04 mm single-frame accuracy, 0.02 mm + 0.05 mm/m photogrammetric length accuracy, 750 g, 200x50x110 mm, 32GB RAM / 256GB storage.",
    "uncertain": [
@@ -5859,16 +5835,9 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://makers101.com/revopoint-miraco-2-range-3/",
-    "https://menafn.com/1111851074/From-All-In-One-Scanning-To-Smart-3D-Workflows-Revopoint-Unveils-MIRACO-2-Launches-RANGE-3-Series-Starting-At-369",
-    "_extract/evidence/revopoint/new/miraco-2-launch.txt",
-    "scanners/revopoint/miraco-2/source1/MIRACO 2 - source1.mhtml",
-    "scanners/revopoint/miraco-2/source2/MIRACO 2 - source2.mhtml",
-    "scanners/revopoint/miraco-2/source5/MIRACO 2 spec table.jpg",
-    "scanners/revopoint/miraco-2/source5/MIRACO 2 - Kickstarter - source5.mhtml",
-    "scanners/revopoint/miraco-2/source4/spectablemiraco2.avif",
-    "scanners/revopoint/miraco-2/source4/featurecomparisonmiraco2.png",
-    "scanners/revopoint/miraco-2/source4/modecomparisonmiraco2.png"
+     "https://makers101.com/revopoint-miraco-2-range-3/",
+     "https://menafn.com/1111851074/From-All-In-One-Scanning-To-Smart-3D-Workflows-Revopoint-Unveils-MIRACO-2-Launches-RANGE-3-Series-Starting-At-369",
+     "https://www.kickstarter.com/projects/revopoint3d/revopoint-miraco-2-standalone-3d-scanner"
    ],
    "notes": "Re-evaluated 2026-12-05 from the Kickstarter spec table (source5, OCR). 32GB/512GB tier: MSRP ,999; flash sale ,099; limited offer ,189; launch offer ,399; super early bird ,859; early bird ,949. EUR converted from USD at 1.08163. FAQ (source6) confirms WD 200–500 / 200–600 / 300–1000 mm and areas 137×138@200, 411×345@500, 467×414@600, 692×690@1000.",
    "uncertain": [
@@ -6133,16 +6102,9 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://makers101.com/revopoint-miraco-2-range-3/",
-    "https://menafn.com/1111851074/From-All-In-One-Scanning-To-Smart-3D-Workflows-Revopoint-Unveils-MIRACO-2-Launches-RANGE-3-Series-Starting-At-369",
-    "_extract/evidence/revopoint/new/miraco-2-launch.txt",
-    "scanners/revopoint/miraco-2/source1/MIRACO 2 - source1.mhtml",
-    "scanners/revopoint/miraco-2/source2/MIRACO 2 - source2.mhtml",
-    "scanners/revopoint/miraco-2/source5/MIRACO 2 spec table.jpg",
-    "scanners/revopoint/miraco-2/source5/MIRACO 2 - Kickstarter - source5.mhtml",
-    "scanners/revopoint/miraco-2/source4/spectablemiraco2.avif",
-    "scanners/revopoint/miraco-2/source4/featurecomparisonmiraco2.png",
-    "scanners/revopoint/miraco-2/source4/modecomparisonmiraco2.png"
+     "https://makers101.com/revopoint-miraco-2-range-3/",
+     "https://menafn.com/1111851074/From-All-In-One-Scanning-To-Smart-3D-Workflows-Revopoint-Unveils-MIRACO-2-Launches-RANGE-3-Series-Starting-At-369",
+     "https://www.kickstarter.com/projects/revopoint3d/revopoint-miraco-2-standalone-3d-scanner"
    ],
    "notes": "Re-evaluated 2026-12-05 from the Kickstarter spec table (source5, OCR). 16GB/256GB tier: MSRP ,299; super early bird ,425; early bird ,494; launch offer ,839. EUR converted from USD at 1.08163. FAQ (source6) confirms WD 200–500 / 200–600 / 300–1000 mm and areas 137×138@200, 411×345@500, 467×414@600, 692×690@1000.",
    "uncertain": [
@@ -6313,8 +6275,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/metrox-family-official.txt",
-    "scanners/revopoint/metrox/source1/MetroX - source1.mhtml"
+     "https://www.revopoint3d.com/products/3d-laser-scanner-metrox",
+     "https://www.revopoint3d.com/pages/3d-laser-scanner-metrox?msged=1"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -6451,8 +6413,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/metrox-family-official.txt",
-    "scanners/revopoint/metrox-pro/source1/MetroX Pro - source1.mhtml"
+     "https://www.revopoint3d.com/products/3d-laser-scanner-metrox",
+     "https://www.revopoint3d.com/pages/3d-laser-scanner-metrox?msged=1"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -6613,8 +6575,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/metroy-family-official.txt",
-    "scanners/revopoint/metroy/source1/MetroY - source1.mhtml"
+     "https://www.revopoint3d.com/products/blue-laser-3d-scanner-metroy",
+     "https://www.revopoint3d.com/pages/metroy-3d-laser-scanner?msged=1"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -6813,8 +6775,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/metroy-family-official.txt",
-    "scanners/revopoint/metroy-pro/source1/MetroY Pro - source1.mhtml"
+     "https://www.revopoint3d.com/products/blue-laser-3d-scanner-metroy",
+     "https://www.revopoint3d.com/pages/metroy-3d-laser-scanner?msged=1"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -6976,9 +6938,9 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/metroy-ultra-official.txt",
-    "scanners/revopoint/metroy-ultra/source1/MetroY Ultra - source1.mhtml",
-    "scanners/revopoint/metroy-ultra/source2/MetroY Ultra - source2.mhtml"
+     "https://www.revopoint3d.com/products/metroy-ultra-metrology-solution",
+     "https://www.revopoint3d.com/pages/metroy-3d-laser-scanner?msged=1",
+     "https://www.revopoint3d.com/blogs/news"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7111,8 +7073,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/trackit-official.txt",
-    "scanners/revopoint/trackit/source1/Trackit - source1.mhtml"
+     "https://www.revopoint3d.com/pages/trackit-optical-tracking-3d-scanner?msged=1"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7268,10 +7229,9 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/evidence/revopoint/new/trackit-sr-official.txt",
-    "scanners/revopoint/trackit-sr/source1/Trackit SR - source1.mhtml",
-    "scanners/revopoint/trackit-sr/source4/Trackit SR - OEM product page - source4.mhtml",
-    "scanners/revopoint/trackit-sr/source2/Trackit SR - source2.mhtml"
+     "https://www.revopoint3d.com/pages/trackit-optical-tracking-3d-scanner?msged=1",
+     "https://www.revopoint3d.com/products/wireless-tracking-3d-scanner-trackit-sr?msged=1",
+     "https://www.revopoint3d.com/blogs/news"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7364,8 +7324,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einstar-specs.txt",
-    "_extract/reports3/_sources/shining-3d/us-einstar-einstar2.txt"
+     "https://www.einstar.com/pages/einstar-specs",
+     "https://us.einstar.com/products/einstar-2"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7490,9 +7450,9 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einstar2-specs.txt",
-    "_extract/reports3/_sources/shining-3d/us-einstar-einstar2.txt",
-    "_extract/reports3/_sources/shining-3d/3dwonders-einstar2.txt"
+     "https://www.einstar.com/pages/einstar-2-specs",
+     "https://us.einstar.com/products/einstar-2",
+     "https://3dwonders.com/products/einstar-2"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7618,8 +7578,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/us-einstar-vega.txt",
-    "_extract/reports3/_sources/shining-3d/3dwonders-einstar-vega.txt"
+     "https://us.einstar.com/products/einstar-vega",
+     "https://3dwonders.com/products/einstar-vega-handheld-wireless-3d-scanner"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7757,8 +7717,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einstar-rockit-specs.txt",
-    "_extract/reports3/_sources/shining-3d/3dwonders-einstar-rockit.txt"
+     "https://www.einstar.com/pages/einstar-rockit-specs",
+     "https://3dwonders.com/products/einstar-rockit"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7853,8 +7813,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-se-v2-specs.txt",
-    "_extract/reports3/_sources/shining-3d/price-einscan-se-sp.txt"
+     "https://www.einstar.com/pages/einscan-se-v2-specs"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -7944,9 +7903,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-sp-v2-specs.txt",
-    "_extract/reports3/_sources/shining-3d/price-einscan-se-sp.txt",
-    "scanners/shining-3d/einscan-sp/source4/EinScan SP V2 - OEM - source4.mhtml"
+     "https://www.einstar.com/pages/einscan-sp-v2-specs"
    ],
    "notes": "Re-evaluated 2026-12-05: weightGrams = 2500 per the saved source (source4).",
    "uncertain": [
@@ -8040,7 +7997,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-pro-2x-2020-specs.txt"
+     "https://www.einscan.com/de/handheld-3d-scanner/einscan-pro-hd/"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -8132,8 +8089,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-pro-hd-specs.txt",
-    "_extract/reports3/_sources/shining-3d/price-h2-hx2-prohd.txt"
+     "https://www.einscan.com/de/handheld-3d-scanner/einscan-pro-hd/"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -8256,12 +8212,10 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/shining-3d/einscan-h/source5/EinScan H - specs - source5.pdf",
-    "scanners/shining-3d/einscan-h/source6/EinScan H - product - source6.mhtml",
-    "scanners/shining-3d/einscan-h/source7/EinScan H - docs device - source7.mhtml",
-    "scanners/shining-3d/einscan-h/source8/Shining3D-EinScan-H-User-Manual-V1-0-3-0.pdf",
-    "scanners/shining-3d/einscan-h/source4/EinScan H - OEM - source4.mhtml",
-    "_extract/reports3/_sources/shining-3d/einscan-h-specs.txt"
+     "https://www.einscan.com/einscan-h/",
+     "https://docs.shining3d.com/einscan-h/1.3.0/en-us/device/",
+     "https://3dscan-shop.de/wp-content/uploads/2021/03/Shining3D-EinScan-H-User-Manual-V1-0-3-0.pdf",
+     "https://www.einscan.com/einscan-h/einscan-h-specs"
    ],
    "notes": "Re-evaluated 2026-12-06 against the OEM spec table (source5), product page (source6), EXScan H docs (source7) and the V1.0.3.0 user manual (source8). The device carries TWO light sources (white LED + infrared VCSEL) used in SEPARATE modes - it is not a hybrid-scan mode. OEM White Light Mode = the manual's Standard Scan + Body Scan (both LED); OEM IR Mode = the manual's Face Scan (invisible infrared). Per-mode split: accuracy 0.05 / 0.6 mm, volumetric 0.05+/-0.1 / 0.1+/-0.3 mm/m, 1.2M / 720k pts/s at 20fps, DOF 200-700 / 200-1500 mm, max FOV 420x440 / 780x900 mm, point distance 0.2-3 / 0.5-3 mm.",
    "uncertain": [
@@ -8386,8 +8340,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://matterhackers.com/store/l/einscan-h2-handheld-hybrid-3d-scanner",
-    "_extract/reports3/_sources/shining-3d/einscan-h2-brochure.txt"
+     "https://matterhackers.com/store/l/einscan-h2-handheld-hybrid-3d-scanner",
+     "https://www.einscan.com/handheld-3d-scanner/einscan-h2/"
    ],
    "notes": "IR accuracy corrected 0.05 -> 0.10mm; v3.3.1's 780×900 @ 1500mm distance was an assumption. v3.4.1: first mode light_source corrected Blue LED -> White LED (name said White LED).",
    "uncertain": [
@@ -8511,8 +8465,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-hx-specs.txt",
-    "scanners/shining-3d/einscan-hx/source4/EinScan HX - OEM - source4.mhtml"
+     "https://www.shining3d.com/professional-solutions/hybrid-light-source-handheld-3d-scanners/einscan-hx"
    ],
    "notes": "Status Active: official OEM page live with no discontinued label (source4); HX2 is the model marked discontinued.",
    "uncertain": [
@@ -8635,7 +8588,7 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-hx2-specs.txt"
+     "https://www.shining3d.com/professional-solutions/hybrid-light-source-handheld-3d-scanners/einscan-hx2"
    ],
    "notes": "Laser accuracy 0.04mm, 0.04+0.06mm/m, 420×440mm FOV and 470mm WD match Shining pages. Other fields (line count 13, fps 120/55, rates) not verified.",
    "uncertain": [
@@ -8792,14 +8745,11 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://einstar.com/pages/einscan-rigil-specs",
-    "https://all3dp.com/4/shining-3ds-handheld-rigil-3d-scanner-blends-laser-infrared-for-about-5k/",
-    "https://www.matterhackers.com/store/l/einscan-rigil-wireless-handheld-3d-scanner/sk/MHZ21UAA",
-    "_extract/reports3/_sources/shining-3d/einscan-rigil-brochure.txt",
-    "_extract/reports3/_sources/shining-3d/prices-rigil-libre-hd-2x.txt",
-    "scanners/shining-3d/einscan-rigil/source4/EinScan Rigil brochure.pdf",
-    "scanners/shining-3d/einscan-rigil/source5/VisionMiner Rigil.mhtml",
-    "scanners/shining-3d/einscan-rigil/source6/Einstar Rigil specs.mhtml"
+     "https://all3dp.com/4/shining-3ds-handheld-rigil-3d-scanner-blends-laser-infrared-for-about-5k/",
+     "https://www.matterhackers.com/store/l/einscan-rigil-wireless-handheld-3d-scanner/sk/MHZ21UAA",
+     "https://drive.google.com/file/d/1zYgMkm8OTWU3xBJ2V15TFQtJQYCdYNSL/view",
+     "https://visionminer.com/products/einscan-rigil",
+     "https://www.einstar.com/pages/einscan-rigil-specs"
    ],
    "notes": "Latest FW v1.2 specs: 25+25=50 cross lines, 4.8M/1.62M/16M pts/s; FOV/capture from VisionMiner (380×300@400 laser, 983×979@1500 IR)."
   },
@@ -8975,11 +8925,9 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://admasys.hu/wp-content/uploads/2024/07/EN-FreeScan-Combo-3D-szkennerek-FreeDee-Kft.pdf",
-    "https://www.shining3d.com/metrology-solutions/hybrid-light-source-metrology-3d-scanner/freescan-combo-series",
-    "_extract/reports3/_sources/shining-3d/freescan-combo-series.txt",
-    "scanners/shining-3d/freescan-combo/source3/FreeScan Combo brochure.pdf",
-    "scanners/shining-3d/freescan-combo/source3/FreeScan Combo - VisionMiner - source3.mhtml"
+     "https://admasys.hu/wp-content/uploads/2024/07/EN-FreeScan-Combo-3D-szkennerek-FreeDee-Kft.pdf",
+     "https://www.shining3d.com/metrology-solutions/hybrid-light-source-metrology-3d-scanner/freescan-combo-series",
+     "https://visionminer.com/products/freescan-combo"
    ],
    "notes": "Re-checked 2026-12-05 against the VisionMiner brochure (source3). Fine mode WD 200 mm confirmed; no separate fine-mode capture area/FOV is published (laser max FOV 520×510).",
    "uncertain": [
@@ -9160,10 +9108,8 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "https://admasys.hu/wp-content/uploads/2024/07/EN-FreeScan-Combo-3D-szkennerek-FreeDee-Kft.pdf",
-    "_extract/reports3/_sources/shining-3d/freescan-combo-series.txt",
-    "scanners/shining-3d/freescan-combo-plus/source3/FreeScan Combo brochure.pdf",
-    "scanners/shining-3d/freescan-combo-plus/source3/FreeScan Combo - VisionMiner - source3.mhtml"
+     "https://admasys.hu/wp-content/uploads/2024/07/EN-FreeScan-Combo-3D-szkennerek-FreeDee-Kft.pdf",
+     "https://visionminer.com/products/freescan-combo"
    ],
    "notes": "Re-checked 2026-12-05 against the VisionMiner brochure (source3). Fine mode WD 200 mm confirmed; no separate fine-mode capture area/FOV is published (laser max FOV 520×510).",
    "uncertain": [
@@ -9340,9 +9286,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "_extract/reports3/_sources/shining-3d/einscan-libre-datasheet.txt",
-    "_extract/reports3/_sources/shining-3d/prices-rigil-libre-hd-2x.txt",
-    "scanners/shining-3d/einscan-libre/source2/EinScan Libre - spec sheet - source2.pdf"
+     "https://drive.google.com/file/d/1wTbrRrljwu9DbEisHbcXJpNRcHzEwWMz/view"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -9442,7 +9386,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/mole/source2/Mole - source2 (official store).txt"
+     "https://store.3dmakerpro.com/products/mole"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -9538,7 +9482,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/seal/source2/Seal - source2 (official store).txt"
+     "https://store.3dmakerpro.com/products/seal"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -9631,7 +9575,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/seal-lite/source4/Seal Lite - source4 (official store).txt"
+     "https://store.3dmakerpro.com/products/seal-lite"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -9725,7 +9669,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/lynx/source2/Lynx - source2 (official store).txt"
+     "https://store.3dmakerpro.com/products/lynx"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -9820,7 +9764,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/moose/source4/Moose - source4 (official store).txt"
+     "https://store.3dmakerpro.com/products/moose"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -9914,7 +9858,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/moose-lite/source4/Moose Lite - source4 (official store).txt"
+     "https://store.3dmakerpro.com/products/moose-lite"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -10037,7 +9981,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/whale/source2/Whale - source2 (official store).txt"
+     "https://store.3dmakerpro.com/products/whale"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -10132,7 +10076,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/eagle/source2/Eagle - source2 (official store).txt"
+     "https://store.3dmakerpro.com/products/eagle"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -10230,7 +10174,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/eagle/source2/Eagle - source2 (official store).txt"
+     "https://store.3dmakerpro.com/products/eagle"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -10358,9 +10302,9 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3dmakerpro/toucan/source2/Toucan - source2 (official store).txt",
-    "scanners/3dmakerpro/toucan/source4/Toucan - OEM store - source4.mhtml",
-    "scanners/3dmakerpro/toucan/source5/Toucan - 3DLabStore - source5.mhtml"
+     "https://store.3dmakerpro.com/products/toucan",
+     "https://store.3dmakerpro.com/pages/toucan-3d-scanner",
+     "https://3dlabstore.com.hk/3dmakerpro/toucan-3d-scanner?lang=en"
    ],
    "notes": "Re-evaluated 2026-12-05 from the OEM store (source4) and 3DLabStore (source5). 2 Blue LED structured-light modes: Near 135×185 @ 200 mm (0.03 mm), Far 1000×750 @ 1000 mm (0.10 mm). WD 200–1000 mm, 15 fps, 735 g, 200×93×37.5 mm, 32GB/256GB, 8-core 2.4GHz + Mali-G52, 48MP RGB.",
    "uncertain": [
@@ -10521,7 +10465,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3devok/mt/source2/MT - source2 (official).txt"
+     "https://www.3devok.com/products-3devok-mt-3d-scanner"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -10649,8 +10593,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/3devok/mq/source2/MQ - source2 (official).txt",
-    "scanners/3devok/mq/source4/MQ - OEM - source4.mhtml"
+     "https://3devok.com/3devok-mq-3d-color-scanner",
+     "https://www.3devok.com/products-3devok-mq-3d-scanner"
    ],
    "notes": "Re-evaluated 2026-12-05: weightGrams = 620 per the saved source (source4).",
    "uncertain": [
@@ -10745,7 +10689,7 @@
    "level": "checked",
    "checked_on": "2026-11-29",
    "sources": [
-    "scanners/artec-3d/eva/source2/Eva - source2 (official).txt"
+     "https://www.artec3d.com/portable-3d-scanners/artec-eva"
    ],
    "notes": "Linear FOV (536×371 @ 1000mm), accuracy, volumetric spec and 30°×21° match Artec/MatterHackers. fps/point rate not verified.",
    "uncertain": [
@@ -10838,7 +10782,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/artec-3d/spider2/source2/Spider II - source2 (official).txt"
+     "https://www.artec3d.com/portable-3d-scanners/artec-spider"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -10934,7 +10878,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/artec-3d/leo/source2/Leo - source2 (official).txt"
+     "https://www.artec3d.com/portable-3d-scanners/artec-leo"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -11028,7 +10972,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/matter-and-form/three/source2/THREE - official store - source2.mhtml"
+     "https://www.matterandform.net/products/three"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -11149,8 +11093,8 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/scantech/ireal-m3/source2/iReal M3 - IBS Quality - source2.mhtml",
-    "scanners/scantech/ireal-m3/source3/iReal M3 - SCANOLOGY - source3.mhtml"
+     "https://www.ibs-quality.de/product-page/ireal-m3",
+     "https://www.3d-scantech.com/product/ireal-m3/"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -11246,7 +11190,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/thor3d/calibry/source2/Calibry - Thor3D official - source2.mhtml"
+     "https://thor3dscanner.com/en/products/calibry/"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -11339,7 +11283,7 @@
    "level": "checked",
    "checked_on": null,
    "sources": [
-    "scanners/thor3d/calibry-mini/source2/Calibry Mini - Thor3D official - source2.mhtml"
+     "https://thor3dscanner.com/en/products/calibry-mini/"
    ],
    "notes": "Carried over from v3.3.1; not independently fact-checked. Treat every number as unconfirmed.",
    "uncertain": [
@@ -11494,10 +11438,9 @@
    "checked_on": "2026-12-03",
    "conflicts": false,
    "sources": [
-    "scanners/shining-3d/einscan-rigil-lite/source1/VisionMiner Rigil & Lite.mhtml",
-    "https://visionminer.com/products/einscan-rigil",
-    "https://www.einstar.com/pages/einscan-rigil-specs",
-    "scanners/shining-3d/einscan-rigil-lite/source2/Rigil Lite - EU store - source2.mhtml"
+     "https://visionminer.com/products/einscan-rigil",
+     "https://www.einstar.com/pages/einscan-rigil-specs",
+     "https://eu.einstar.com/products/einscan-rigil-lite"
    ],
    "notes": "Price EUR 3,479 (sale; regular EUR 3,959) from the EU store (source2).",
    "uncertain": [

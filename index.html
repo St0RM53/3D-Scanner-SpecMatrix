@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Scanner SpecMatrix v3.5.160 — Multidimensional Commercial 3D Scanner Database</title>
+  <title>3D Scanner SpecMatrix v3.6.0 — Multidimensional Commercial 3D Scanner Database</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,11 +96,11 @@
             <button id="btnOpenChangelog" title="View Version History & Changelog"
               class="chip-nowrap gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              v3.5.160
-              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.5.160)</span>
+              v3.6.0
+              <span class="text-[10px] underline decoration-emerald-400/60 ml-0.5">Changelog (v1.0 &rarr; v3.6.0)</span>
             </button>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database by <a href="https://github.com/St0RM53" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">St0RM53</a>, 07-12-2026</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Full-Width Multidimensional 3D Scanner Database by <a href="https://github.com/St0RM53" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">St0RM53</a>, 08-12-2026</p>
         </div>
       </div>
 
@@ -647,7 +647,7 @@
     <div class="bg-[#0F1522] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
         <div>
-          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.5.160)</h3>
+          <h3 class="text-base font-bold text-white">3D Scanner SpecMatrix — Version History (v1.0 &rarr; v3.6.0)</h3>
           <p class="text-xs text-slate-400">Complete schema, dataset coverage, UI responsiveness, and OEM verification audit log</p>
         </div>
         <button id="btnCloseChangelog" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
@@ -655,9 +655,104 @@
         </button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
-                                                                                                                                                                                                                                                                        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+                                                                                                                                                                                                                                                                                                                                                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/40 p-4">
           <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.160 (Current)</span>
+            <span class="font-mono font-bold text-emerald-300 text-sm">Version v3.6.0 (Current)</span>
+            <span class="font-mono text-[11px] text-slate-400">08-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Public source provenance.</strong> <code>scanners.json</code> now ships public URLs only; the 230+ saved local archive copies moved to a local index and are merged in at load for development. Provenance cards link only public pages.</li>
+            <li><strong>Every source URL resolved and verified.</strong> 215 public URLs, each with a saved local copy; short links replaced by their canonical targets; duplicates removed; two dead OEM links repaired.</li>
+            <li><strong>Database rebuilt from sources:</strong> EinScan H (two modes), EinScan Libre (3 modes), Trackit SR (3 modes), Sermoon S1 and P1 (5 modes each), 3DMakerpro Eagle (LiDAR radius) plus Eagle Max, and the full peel family (Peel 1, Peel 2, Peel 2.CAD, Peel 2-S, Peel 2 CAD-S). Now 88 scanners / 177 modes.</li>
+            <li><strong>Optical-mode ordering:</strong> modes sort by light-source family, then mode type, then near-to-far working distance.</li>
+            <li><strong>Compare window:</strong> table fills the panel and resizes freely, equal-width columns, sticky headers, 1-Line and per-mode tracking rows, best measurement resolution, size remembered per selection.</li>
+            <li><strong>Filters:</strong> individual chips can be cleared with an &times;, and filter/sort/currency state persists between visits.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.168</span>
+            <span class="font-mono text-[11px] text-slate-400">08-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Two dead OEM links fixed:</strong> EinScan HX2 pointed at a retired page (now the live product page, archived); EinScan Libre's retired page dropped, its official spec-sheet PDF remains.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.167</span>
+            <span class="font-mono text-[11px] text-slate-400">08-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Source archive complete:</strong> the three bot-blocked pages were saved and registered &mdash; every public source URL now has a local copy.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.166</span>
+            <span class="font-mono text-[11px] text-slate-400">08-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Source list tidied:</strong> Fabbaloo short link stores its resolved article URL; the Galaxus marketplace listing (which ranks many scanners) removed from Ferret SE.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.165</span>
+            <span class="font-mono text-[11px] text-slate-400">08-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Short links resolved:</strong> four redirect URLs replaced with their canonical targets (tracking params stripped); six previously unarchived pages saved locally. 216 of 217 public sources now have a local copy.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.164</span>
+            <span class="font-mono text-[11px] text-slate-400">08-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Source provenance cleaned:</strong> duplicate URLs removed (27 exact & 5x near &rarr; 0) and the sibling-inheritance bug that gave three scanners an unrelated Einstar Rockit link is fixed. 220 public URLs remain; 8 internal price notes stay local-only.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.163</span>
+            <span class="font-mono text-[11px] text-slate-400">07-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Dead source links fixed:</strong> POP 4's 404 removed, the dead MIRACO link replaced with the live family page, Bambu S1 URL trimmed. 165 public URLs checked &mdash; 152 OK, 11 bot-blocked (403, pages live).</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.162</span>
+            <span class="font-mono text-[11px] text-slate-400">07-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Source URLs recovered:</strong> every local archive path now has a public URL &mdash; 256 public sources in <code>scanners.json</code>, all 222 local paths still in <code>sources.local.json</code>.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.161</span>
+            <span class="font-mono text-[11px] text-slate-400">07-12-2026</span>
+          </div>
+          <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Public source provenance:</strong> <code>scanners.json</em> now carries only public http(s) URLs; the 222 local archive paths moved to <code>sources.local.json</code> (gitignored) and are merged in at load for local development. The provenance card links only public URLs.</li>
+          </ul>
+        </div>
+
+<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/40 p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-cyan-300 text-sm">Version v3.5.160</span>
             <span class="font-mono text-[11px] text-slate-400">07-12-2026</span>
           </div>
           <ul class="mt-2 space-y-1.5 text-slate-200 list-disc list-inside">
@@ -2415,7 +2510,7 @@
 
 <script type="module">
 /**
- * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.5.160) — fact-check status tracked per scanner (verification.level)
+ * Scanner data now lives in scanners.json (same folder). Commercial 3D Scanners (v3.6.0) — fact-check status tracked per scanner (verification.level)
  * Includes dual currency (price_usd, price_eur), macOS support, standalone vs host post-processing,
  * nuanced GPU acceleration requirement, USB/power/cable length, and multi-software arrays.
  */
@@ -2556,6 +2651,29 @@ function auditModeSortTies() {
 }
 
 const SCANNERS = await loadScanners();
+
+// Local-only archive references (gitignored, never pushed). Merged in for development so
+// audits can open the saved MHTML/PDF directly; absent in production, where the public
+// URLs in scanners.json are used on their own.
+const LOCAL_SOURCES_URL = "sources.local.json";
+async function loadLocalSources() {
+  // Skip on GitHub Pages: the file is never deployed there, so don't log a 404.
+  if (/(^|\.)github\.io$/i.test(location.hostname)) return null;
+  try {
+    const res = await fetch(LOCAL_SOURCES_URL, { cache: "no-cache" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch { return null; }
+}
+const LOCAL_SOURCES = await loadLocalSources();
+if (LOCAL_SOURCES) {
+  for (const s of SCANNERS) {
+    const extra = LOCAL_SOURCES[s.id];
+    if (!Array.isArray(extra) || !extra.length) continue;
+    s.verification = s.verification || { level: "unverified", sources: [] };
+    s.verification.sources = [...(s.verification.sources || []), ...extra];
+  }
+}
 
 // One ordering pass: the detailed list, the compare matrix and the CSV export all read this same array.
 SCANNERS.forEach(s => { if (Array.isArray(s.modes)) s.modes = sortModes(s.modes); });
@@ -2804,7 +2922,10 @@ function verifBadge(s) {
 }
 function provenanceHtml(s) {
   const v = s.verification || { level: "unverified", sources: [], notes: "" };
-  const src = (v.sources || []).map(u => `<a class="text-cyan-400 underline break-all" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 80))}</a>`).join("<br>");
+  // Only http(s) sources become links; local archive paths render as plain text.
+  const src = (v.sources || []).map(u => /^https?:\/\//i.test(u)
+    ? `<a class="text-cyan-400 underline break-all" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 80))}</a>`
+    : `<span class="text-slate-500 break-all" title="Local archive copy — not published">${esc(u)}</span>`).join("<br>");
   return `<div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3 text-xs">
     <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Data provenance</div>
     <div class="mt-1">${verifBadge(s)} <span class="text-slate-400">${v.checked_on ? "checked " + esc(v.checked_on) : ""}</span></div>
